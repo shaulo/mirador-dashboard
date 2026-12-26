@@ -1,0 +1,61 @@
+# Tarjetas independientes; añade cada una a un panel de pruebas.
+- type: custom:mirador-facade-card
+  title: Mi casa
+  image_day: /local/casa-dia.jpg
+  image_night: /local/casa-noche.jpg
+  sun: sun.sun
+  weather: weather.casa
+  weather_effects: true
+  points:
+    - name: Garaje
+      entity: binary_sensor.garaje
+      opener: button.mando_garaje
+      x: 25
+      y: 70
+      width: 20
+      height: 28
+      open_day_image: /local/casa-dia-garaje-abierto.jpg
+      open_night_image: /local/casa-noche-garaje-abierto.jpg
+- type: custom:mirador-lights-card
+  title: Luces
+  items:
+    - entity: light.salon
+      art: "0-5"
+    - entity: light.arbol
+      name: Árbol de Navidad
+      image: /local/arbol.jpg
+      start: "12-05"
+      end: "01-09"
+- type: custom:mirador-climate-card
+  title: Clima
+  average: sensor.temperatura_media
+  items:
+    - entity: sensor.temperatura_salon
+    - entity: climate.aire
+      art: "1-1"
+    - entity: script.calefaccion
+      art: "1-0"
+      action_1h: script.calefaccion_una_hora
+      action_2h: script.calefaccion_dos_horas
+      action_off: script.calefaccion_apagar
+- type: custom:mirador-consumption-card
+  title: Consumos
+  items:
+    - entity: sensor.lavadora_w
+      daily: sensor.lavadora_kwh_hoy
+      switch: switch.lavadora
+      name: Lavadora
+      group: Electrodomésticos
+      art: "2-2"
+- type: custom:mirador-tank-card
+  title: Gasoil
+  percent: sensor.gasoil_porcentaje
+  liters: sensor.gasoil_litros
+  capacity: 1000
+- type: custom:mirador-cameras-card
+  title: Cámaras
+  items:
+    - entity: camera.frente
+    - entity: camera.garaje
+  event: image.ultimo_evento
+  event_time: sensor.fecha_ultimo_evento

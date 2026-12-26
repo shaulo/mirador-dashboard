@@ -1,0 +1,11 @@
+type: custom:mirador-energy-card
+home: sensor.casa_w
+grid: sensor.red_w
+show_inverter: false
+microinverters:
+  - entity: sensor.micro_1_w
+    name: Terraza
+    daily: sensor.micro_1_hoy_kwh
+  - entity: sensor.micro_2_w
+    name: Garaje
+    daily: sensor.micro_2_hoy_kwh

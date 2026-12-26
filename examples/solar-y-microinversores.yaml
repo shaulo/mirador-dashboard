@@ -1,0 +1,17 @@
+type: custom:mirador-energy-card
+solar: sensor.solar_principal_w
+home: sensor.casa_w
+grid: sensor.red_w
+battery: sensor.bateria_w
+soc: sensor.bateria_porcentaje
+battery_sign: charge_positive
+estimate_inverter: true
+microinverters:
+  - entity: sensor.micro_1_w
+    name: Terraza
+    daily: sensor.micro_1_hoy_kwh
+  - entity: sensor.micro_2_w
+    name: Garaje
+    daily: sensor.micro_2_hoy_kwh
+solar_today: sensor.solar_principal_hoy_kwh
+home_today: sensor.casa_hoy_kwh

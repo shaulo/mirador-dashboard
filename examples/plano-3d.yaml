@@ -1,0 +1,61 @@
+type: custom:mirador-plan-card
+title: Mi vivienda
+angle: 38
+show_labels: true
+floors:
+  - name: Planta principal
+    width: 13
+    depth: 10
+    # Opcional: reference: /local/plano.jpg
+    rooms:
+      - {name: Salón, x: 0, y: 0, width: 7, depth: 4.8, color: "#c5b49b", walls: false}
+      - {name: Cocina, x: 7, y: 0, width: 6, depth: 4.8, color: "#b9c9cc", walls: false}
+      - {name: Dormitorio, x: 0, y: 4.8, width: 4, depth: 5.2, color: "#c7b0aa", walls: false}
+      - {name: Baño, x: 4, y: 4.8, width: 2.5, depth: 5.2, color: "#a7bdc8", walls: false}
+      - {name: Garaje, x: 6.5, y: 4.8, width: 6.5, depth: 5.2, color: "#8e9ba3", walls: false}
+    # Muros independientes: los huecos entre tramos actúan como pasos.
+    walls:
+      - {x: 0, y: 0, x2: 13, y2: 0}
+      - {x: 0, y: 0, x2: 0, y2: 10}
+      - {x: 13, y: 0, x2: 13, y2: 10}
+      - {x: 0, y: 10, x2: 8, y2: 10}
+      - {x: 11.5, y: 10, x2: 13, y2: 10}
+      - {x: 7, y: 0, x2: 7, y2: 2.9}
+      - {x: 7, y: 4.1, x2: 7, y2: 4.8}
+      - {x: 0, y: 4.8, x2: 2.5, y2: 4.8}
+      - {x: 3.5, y: 4.8, x2: 5, y2: 4.8}
+      - {x: 6, y: 4.8, x2: 7, y2: 4.8}
+      - {x: 8.2, y: 4.8, x2: 13, y2: 4.8}
+      - {x: 4, y: 4.8, x2: 4, y2: 10}
+      - {x: 6.5, y: 4.8, x2: 6.5, y2: 10}
+    furniture:
+      - {type: sofa, x: 0.6, y: 0.75, width: 2.8, depth: 1.1, color: "#667e93"}
+      - {type: tv, x: 0.75, y: 3.7, width: 2.4, depth: 0.6, rotation: 180}
+      - {type: table, x: 4.1, y: 1.1, width: 2.2, depth: 2.5, color: "#a89b8b"}
+      - {type: plant, x: 0.2, y: 3.5, width: 0.6, depth: 0.6}
+      - {type: kitchen, x: 7.4, y: 0.25, width: 5.2, depth: 0.65, color: "#bcc4c4"}
+      - {type: table, x: 9.1, y: 1.7, width: 2.7, depth: 1.9, color: "#788d91"}
+      - {type: bed, x: 0.55, y: 6.1, width: 1.9, depth: 2.4, color: "#8c7485"}
+      - {type: wardrobe, x: 2.9, y: 8, width: 0.75, depth: 1.7, color: "#b9a789", rotation: 0}
+      - {type: bath, x: 4.35, y: 7.7, width: 0.85, depth: 1.8}
+      - {type: toilet, x: 5.55, y: 8.65, width: 0.6, depth: 0.8}
+      - {type: car, x: 8.3, y: 5.25, width: 1.9, depth: 4.4, color: "#668eaf"}
+      - {type: car, x: 10.65, y: 5.25, width: 1.85, depth: 4.4, color: "#b2b3b3"}
+    devices:
+      - {entity: light.salon, name: Salón, x: 3, y: 2.2, height: 1.5}
+      - {entity: light.cocina, name: Cocina, x: 10, y: 3, height: 1.5}
+      - {entity: light.rgb, name: Dormitorio, x: 1.8, y: 6.3, height: 1.4}
+      - {entity: sensor.temperatura_bano, name: Baño, x: 5.1, y: 6.1, height: 0.8}
+      - {entity: binary_sensor.garaje, name: Garaje, x: 11, y: 9.4, height: 1.2}
+  - name: Planta superior
+    width: 8
+    depth: 5
+    rooms:
+      - {name: Estudio, x: 0, y: 0, width: 5, depth: 5, color: "#b2af9e"}
+      - {name: Terraza, x: 5, y: 0, width: 3, depth: 5, color: "#9cb59e", walls: false}
+    furniture:
+      - {type: desk, x: 0.5, y: 0.5, width: 2, depth: 0.75, color: "#8f969b"}
+      - {type: chair, x: 1.1, y: 1.5, width: 0.65, depth: 0.65}
+      - {type: plant, x: 6.4, y: 0.5, width: 0.7, depth: 0.7}
+    devices:
+      - {entity: light.estudio, name: Estudio, x: 2.5, y: 2.5, height: 1.5}

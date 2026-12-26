@@ -1,0 +1,13 @@
+# Archivos locales y datos de instancias
+.DS_Store
+__pycache__/
+*.pyc
+.env
+.env.*
+secrets.yaml
+*.log
+*.zip
+backups/
+private/
+.storage/
+tests/*-browser.html

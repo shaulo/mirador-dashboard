@@ -1,0 +1,7 @@
+type: custom:mirador-energy-card
+title: Potencia ahora
+generator: sensor.generador_w
+generator_sign: positive
+generator_today: sensor.generador_kwh_hoy
+home: sensor.casa_w
+show_inverter: false

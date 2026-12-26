@@ -1,0 +1,28 @@
+type: custom:mirador-main-card
+sections:
+  - id: inicio
+    name: Inicio
+    icon: mdi:home-outline
+    cards:
+      - type: custom:mirador-facade-card
+        title: Mi casa
+        image_day: /local/casa-dia.jpg
+        image_night: /local/casa-noche.jpg
+        span: half
+        pinned: true
+      - type: custom:mirador-energy-card
+        solar: sensor.solar
+        home: sensor.casa
+        span: half
+        pinned: true
+      - type: custom:mirador-tank-card
+        percent: sensor.nivel
+        span: half
+  - id: luces
+    name: Luces
+    icon: mdi:lightbulb-outline
+    cards:
+      - type: custom:mirador-lights-card
+        span: full
+        items:
+          - entity: light.salon

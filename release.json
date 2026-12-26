@@ -1,0 +1,229 @@
+{
+  "backup_schema": 1,
+  "files": {
+    ".github/workflows/validate.yaml": {
+      "bytes": 721,
+      "sha256": "a199612d1583a1f36d8ae35cf11a63e8a722003a19401117f45fecd696b98a4e"
+    },
+    ".gitignore": {
+      "bytes": 156,
+      "sha256": "7aad815fe20866cdc4f5b0facb478d236378a9087f80c3a47af7309efe153bc0"
+    },
+    "AUTHORS.md": {
+      "bytes": 172,
+      "sha256": "63a20361e547bd1604d291716c339c21e13a66930db0a561c84e95d6bcf56ca1"
+    },
+    "CHANGELOG.md": {
+      "bytes": 1793,
+      "sha256": "ef31788c464c30a0f3c111372627ba7e606add4035ac93c47781d0586987cebb"
+    },
+    "LICENSE": {
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    "NOTICE.md": {
+      "bytes": 2332,
+      "sha256": "4c69204cd527b021b6e8b5097868ac775a834384389cd598993f29b619352908"
+    },
+    "README.md": {
+      "bytes": 5042,
+      "sha256": "8303075653f6fc86bdca142cde9de9074a0a5932718d17dd1d1793ffaa92a183"
+    },
+    "SECURITY.md": {
+      "bytes": 728,
+      "sha256": "b9206bf92e174cd0c9e31218af79e766245ebb37e910ecb69da99c25ee0e493a"
+    },
+    "build.py": {
+      "bytes": 1376,
+      "sha256": "b346882d2a4487b2457572128bab1deda54f59b1ef0bb962b5070143940482fd"
+    },
+    "demo.html": {
+      "bytes": 2944867,
+      "sha256": "df99f5c5bbfaf4ce891187dc3e27ff814aa67aa4e85b0745e88e371dce8d4c6e"
+    },
+    "dist/assets/luces-mirador.jpg": {
+      "bytes": 337992,
+      "sha256": "0803292149add8461be4e7ec4025e9a0c85e9dcee91598a9c67860e417ae7b23"
+    },
+    "dist/assets/microinverter.png": {
+      "bytes": 128243,
+      "sha256": "1c599f243abcadb8c1ed1f8ac0cfbd6e92d52d281a795f69440fd8596b4db56c"
+    },
+    "dist/assets/power-atlas.png": {
+      "bytes": 328618,
+      "sha256": "5a40ed9cf675cf6feff1974ce65e22fcbcd0b1f2e3abd0a05a4d0df271716973"
+    },
+    "dist/assets/printer-3d.jpg": {
+      "bytes": 245366,
+      "sha256": "0873e2081e55a936586b48bbcd21e27853b5ad530a785689be9ec4374719f8c6"
+    },
+    "dist/assets/vistazo-clima-anime.jpg": {
+      "bytes": 327292,
+      "sha256": "b596600e68f12eed8d2fee13bd8f68fefd51e9a855a2136365210289e3fccfb3"
+    },
+    "dist/assets/vistazo-consumos-electrodomesticos.jpg": {
+      "bytes": 203144,
+      "sha256": "612dcb4805c3127a9af54e66c96b95af9c9bbfd92cf2a385e2cded326d641248"
+    },
+    "dist/assets/vistazo-consumos-equipos.jpg": {
+      "bytes": 152968,
+      "sha256": "3dc5ed058e916992b911f69c8069ec1a0ec1e23206c156c82e4d74462479c23b"
+    },
+    "dist/assets/vistazo-navidad.jpg": {
+      "bytes": 206343,
+      "sha256": "e8f88f0093621734c3de7dd10ecef8919ee08b2715eb5ad91dc0b427a7d9a484"
+    },
+    "dist/mirador-dashboard.js": {
+      "bytes": 2928780,
+      "sha256": "fe0f206405596123562abc8d22c4bbeab6e861b57378f0db185482c014eeaac9"
+    },
+    "docs/capturas/README.md": {
+      "bytes": 600,
+      "sha256": "9c13a1fbb935ca2a127f26c431e2a84667d0d1d07576a6998865455cd48220d6"
+    },
+    "docs/capturas/asistente.png": {
+      "bytes": 126938,
+      "sha256": "0466e92f69788c43834fdaf2cf7b388b4ae326d35959c7501514c47576b6ee30"
+    },
+    "docs/capturas/inicio.png": {
+      "bytes": 370107,
+      "sha256": "20fe5893c3148f263f1b76d17d9072e3b301304f48bb93b1193d0fe3c4bc04e5"
+    },
+    "docs/capturas/modulos.png": {
+      "bytes": 877309,
+      "sha256": "7e7985b2752b9d4bffcfb235208ed9e40da1094cf9c2811539691254b7ff2335"
+    },
+    "docs/estado-licencia.md": {
+      "bytes": 1868,
+      "sha256": "5d3893338688355a9a0990a8ea022a7da736c7de74817c971b2c252c4d7c03ae"
+    },
+    "docs/guia.md": {
+      "bytes": 24376,
+      "sha256": "cdb2d94d485aeed78d7a48daa77bd0c24f9927804ed58ac22cccc7622872c315"
+    },
+    "docs/migracion.md": {
+      "bytes": 1436,
+      "sha256": "7c38f3ac1a928dfbc7952256ee8aacfd3acb4fe6da5970836ec8ad425470fb33"
+    },
+    "examples/generador.yaml": {
+      "bytes": 193,
+      "sha256": "1041bff9783ebb7c75fceb668ae1f33abdb7a347d4c4d3576a5527ea952c8cc4"
+    },
+    "examples/impresora-3d.yaml": {
+      "bytes": 826,
+      "sha256": "aad95edebd41bcccec4002210073f79ae3e5a919c0bb77db30606cb25aa77ecd"
+    },
+    "examples/modulos.yaml": {
+      "bytes": 1674,
+      "sha256": "e9c9b07fd0dd8e9f5ec409e799a23d63a5172b1c949b5650c9f46cdae136cf0d"
+    },
+    "examples/plano-3d.yaml": {
+      "bytes": 3113,
+      "sha256": "4c7c69ff6801c32ffe5d9671704c3596bf8e3b62915e8ad60692025f9a552299"
+    },
+    "examples/principal.yaml": {
+      "bytes": 700,
+      "sha256": "2f3957f831b63f588ce3845a5678ca868e9ce30a919464715da56e041276cdfc"
+    },
+    "examples/resumen.yaml": {
+      "bytes": 659,
+      "sha256": "fab402e8402ebe374fed8c235194030a1ef17b5c6b6c6fd04f3fb208da0a20a8"
+    },
+    "examples/solar-sin-bateria.yaml": {
+      "bytes": 182,
+      "sha256": "f403ba1b5f078c7e188e7ef83f35e69da11130b3673efe28a833896c445e1fd2"
+    },
+    "examples/solar-y-microinversores.yaml": {
+      "bytes": 468,
+      "sha256": "c773dcbd6e0b33b8a1f0149ec7fc8b86cf23c0b62bf631b3eb548441270a9984"
+    },
+    "examples/solo-microinversores.yaml": {
+      "bytes": 270,
+      "sha256": "1a623d686a47cb0728dee84d516f4d704f1ef74d299542b6c98ab5f00f5b006f"
+    },
+    "hacs.json": {
+      "bytes": 84,
+      "sha256": "9e75d310a97f047d681295c407efe2906774173d4ae045648984e1fa83585b65"
+    },
+    "src/mirador-dashboard.js": {
+      "bytes": 355150,
+      "sha256": "76130ee28b5fde36887b257f98de718444a96a0edbc6664e43c88a288ab5f960"
+    },
+    "tests/backup-browser.js": {
+      "bytes": 16303,
+      "sha256": "82cc79ff546435dcea83f58f0715fdec5abf63194b27042302fcba48df2db979"
+    },
+    "tests/build_backup_test.py": {
+      "bytes": 1379,
+      "sha256": "f8bb0ba6b13f9b1ae6374ede1b0058269a38960fdb533d8fe90a685ca14077a1"
+    },
+    "tests/build_cameras_test.py": {
+      "bytes": 1365,
+      "sha256": "c99f425957d9ae73fb04406a2f9b3df380f64276ff4acba4502f0a9f4d168cc4"
+    },
+    "tests/build_facade_portable_test.py": {
+      "bytes": 1436,
+      "sha256": "201fbaa92fd8b829941781719d21013f1a74617c28eaffd9835bdeea092c0d51"
+    },
+    "tests/build_garage_test.py": {
+      "bytes": 1370,
+      "sha256": "15c82d8445e2c5b40b05ac7437563e02943133550be0c2ef723dd81190c295f5"
+    },
+    "tests/build_motion_plan_test.py": {
+      "bytes": 1397,
+      "sha256": "bdfaed936e74c22480ba83d6a3d80648338d2010d70e081ff0fc6d37bf4760cd"
+    },
+    "tests/build_scroll_test.py": {
+      "bytes": 1325,
+      "sha256": "0ebc07feb381811f0ceb8c551c842baf53981ab1604582c2c7a924cef9bf7adb"
+    },
+    "tests/build_weather_test.py": {
+      "bytes": 1456,
+      "sha256": "7e218191c5e32069445dd726b6f7ed60c7122211a4f658bd767ecb61ceb68f5c"
+    },
+    "tests/build_wizard_test.py": {
+      "bytes": 1364,
+      "sha256": "744e52e01aff5ed6d7b07cbfbab157d0cd161e81e98ca7a727b8c14964d66474"
+    },
+    "tests/cameras-browser.js": {
+      "bytes": 18903,
+      "sha256": "ef77618a49ec8e2c969bad2503332e580ea4da2a6371b782f5a18079eaa7ea7d"
+    },
+    "tests/energy.test.mjs": {
+      "bytes": 67998,
+      "sha256": "fec18ecb833116c633985f3b11f33403a203fe5123c7ad7a825d89f6a8a9ee1a"
+    },
+    "tests/facade-portable-browser.js": {
+      "bytes": 3464,
+      "sha256": "f48b6f9c2d9f8c659fc64357f00e4cf60d1f0cf34e0727b718baab77c62e558a"
+    },
+    "tests/garage-browser.js": {
+      "bytes": 2986,
+      "sha256": "c534981a682de1f187b465e421d09f1cadc28e48be54c5876ea91cd645151b1f"
+    },
+    "tests/motion-plan-browser.js": {
+      "bytes": 7703,
+      "sha256": "baadf389ae1264ae3412e2a9a5ba964f0eacc8a6a938b1669ef5550b6b2f656d"
+    },
+    "tests/scroll-browser.js": {
+      "bytes": 4593,
+      "sha256": "57c0b04ab41b087156b0ef5c2b25ad131bff138c6e6bdfaa4b5cbba0373960ac"
+    },
+    "tests/weather-browser.js": {
+      "bytes": 2014,
+      "sha256": "d5d50daf9411c9ccf804ea8156fb9ddc4f535b6966a76131a71c685babd76d52"
+    },
+    "tests/wizard-browser.js": {
+      "bytes": 6661,
+      "sha256": "12f06e0688b86b4790eeab28d50455bf798917d3d42f8c08e1b994f0902e03ab"
+    },
+    "verify_release.py": {
+      "bytes": 1250,
+      "sha256": "08bb12329c8e62e680f28d0e240551a68bdc80a2e8cb16fdf04c76097334e268"
+    }
+  },
+  "format": "mirador-release",
+  "resource": "dist/mirador-dashboard.js",
+  "schema": 1,
+  "version": "0.37.1-preview"
+}

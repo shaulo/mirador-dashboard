@@ -1,0 +1,74 @@
+# Mirador Dashboard
+
+**Tu casa, a primera vista.**
+
+Proyecto de **Shaulo**.
+
+Mirador reúne los dispositivos de Home Assistant en tarjetas visuales, con ilustraciones, animaciones, un plano interactivo y un asistente de configuración. Úsalo como un panel integrado o elige las tarjetas que necesites.
+
+> **0.37.1-preview** · Candidato privado. Probado mediante instalación manual en Home Assistant OS 2026.12.3. La distribución mediante Marketplace todavía no está habilitada.
+
+![Mirador: ejemplo de inicio integrado con energía, luces y equipos activos](docs/capturas/inicio.png)
+
+*Captura del propio componente en modo demostración. Las entidades, valores y viviendas del ejemplo son ficticios.*
+
+## Qué puedes hacer
+
+- **Energía:** visualiza solar, batería, red, consumo, microinversores y generador si están configurados.
+- **Tu vivienda:** plano 3D editable, plantas, habitaciones, muebles, sensores y controles asociados.
+- **Fachada:** utiliza tus propias imágenes de día y noche, estados de puertas, efectos meteorológicos y decoración LED.
+- **Dispositivos:** luces RGB, clima, consumo diario, equipos en marcha, interruptores y depósito.
+- **Cámaras:** vídeo en directo o imagen actualizada, Birdseye y último evento de Frigate cuando están disponibles.
+- **Impresión 3D:** progreso, tiempo, temperaturas, cabezales y cámaras configurables.
+
+![Ejemplo de plano 3D, luces y consumos](docs/capturas/modulos.png)
+
+## Configura sin editar YAML
+
+Añade la tarjeta principal, abre el asistente y selecciona tus entidades. Revisa las secciones propuestas y guarda el panel desde Home Assistant. También puedes utilizar las tarjetas individuales, reorganizar tamaños y posiciones o exportar tu configuración.
+
+![Asistente de configuración visual en cinco pasos con entidades ficticias](docs/capturas/asistente.png)
+
+No se asignan mandos peligrosos automáticamente. Al importar una copia se activa el modo de revisión y las acciones quedan bloqueadas hasta que las revises y decidas habilitarlas. Es una protección de interfaz, no un permiso de seguridad de HA ni una protección física.
+
+## Instalación manual de pruebas
+
+**Antes:** guarda una copia de Home Assistant. Si ya tienes Mirador, exporta la configuración y conserva el recurso anterior; no cargues dos versiones a la vez.
+
+1. Copia `dist/mirador-dashboard.js` a `/config/www/mirador-dashboard/mirador-dashboard.js`.
+2. En Ajustes → Paneles de control → Recursos, registra `/local/mirador-dashboard/mirador-dashboard.js?v=0.37.1-preview` como módulo JavaScript (activa modo avanzado si fuera necesario).
+3. Recarga el navegador y añade **Mirador · Tarjeta principal** a un panel nuevo.
+4. Abre el asistente y selecciona las entidades. Comprueba los estados, unidades, cámaras y controles antes de habilitarlos.
+
+Las ilustraciones de catálogo están incorporadas al JS. Las fotografías de la vivienda y la señal de cámara se configuran con tus propios recursos. Mirador no instala Frigate, MQTT ni crea automatizaciones por ti.
+
+## Documentación y demostración
+
+- [Guía completa de tarjetas y configuración](docs/guia.md)
+- [Actualización, migración y retirada](docs/migracion.md)
+- [Cambios y alcance de validación](CHANGELOG.md)
+- [Seguridad y privacidad](SECURITY.md)
+- [Ejemplos YAML opcionales](examples/)
+- `demo.html`: abre localmente en un navegador para explorar las tarjetas y sus editores con datos ficticios.
+
+## Desarrollo
+
+```sh
+python3 verify_release.py
+python3 build.py
+python3 verify_release.py
+node tests/energy.test.mjs
+python3 tests/build_cameras_test.py
+```
+
+Abre `tests/cameras-browser.html` en un navegador para la prueba de cámaras sin conexión. El JS incluido ha superado 158 pruebas lógicas y 58 comprobaciones de cámaras y eventos en Chrome; incluye validación real de instalación manual, Birdseye y actualización de eventos con Frigate. No se ha certificado compatibilidad con otras versiones de HAOS ni estabilidad durante horas. La validación oficial de Marketplace sigue pendiente.
+
+## English summary
+
+Mirador Dashboard is a collection of visual Lovelace cards for Home Assistant: energy, a configurable 3D floor plan, lights, climate, power consumption, cameras/Frigate, a fuel tank and 3D printing. The visual setup wizard is currently in Spanish. This is a private preview candidate, not yet published on Marketplace.
+
+## Licencia
+
+El titular ha elegido **GNU General Public License, versión 3 (GPL-3.0-only)** para el código original de Mirador. Consulta el [texto de la licencia](LICENSE) y el [alcance y avisos](NOTICE.md).
+
+Este candidato sigue siendo privado. Las ilustraciones de catálogo y las animaciones fueron generadas con ChatGPT para Mirador, según confirmación del titular. Antes de publicar el recurso completo se revisarán los avisos finales y el alcance de distribución. No se concede autorización sobre imágenes de terceros ni sobre archivos privados de instalaciones. No se ha hecho público el repositorio ni se ha solicitado su inclusión en Marketplace.

@@ -1,0 +1,23 @@
+# Ejemplos ficticios independientes
+- type: custom:mirador-running-card
+  title: En marcha
+  items:
+    - entity: binary_sensor.lavadora_funcionando
+      name: Lavadora
+      power_sensor: sensor.lavadora_potencia
+      status_label: Lavando
+    - entity: sensor.horno_potencia
+      name: Horno
+      power_threshold: 10
+    - entity: timer.calefaccion
+      name: Calefacción
+      active_state: active
+- type: custom:mirador-active-lights-card
+  items:
+    - entity: light.salon
+    - entity: light.cocina
+- type: custom:mirador-switches-card
+  items:
+    - entity: switch.proteccion_dns
+      name: Protección DNS
+      image: /local/mi-proteccion.jpg

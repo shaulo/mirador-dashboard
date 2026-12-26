@@ -1,0 +1,46 @@
+// Runs in a real browser, entirely offline with synthetic states. No service reaches HA.
+const results=document.getElementById('results');
+const check=(ok,message)=>{const li=document.createElement('li');li.textContent=(ok?'PASS · ':'FAIL · ')+message;li.style.color=ok?'#20864c':'#d22';results.append(li);if(!ok)failures++;};
+let failures=0;
+const photo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aTf0AAAAASUVORK5CYII=';
+const frame=document.getElementById('phone');
+const main=document.createElement('mirador-main-card');
+const lightIds=Array.from({length:24},(_,i)=>'light.demo_'+i);
+const config={type:'custom:mirador-main-card',presentation:'integrated',sections:[{id:'inicio',name:'Inicio',cards:[{type:'custom:mirador-facade-card',pinned:true,span:'half',image_day:'media-source://demo/facade',sun:'sun.sun',weather:'weather.demo',points:[{entity:'binary_sensor.demo',name:'Puerta',x:50,y:50}]},{type:'custom:mirador-energy-card',pinned:true,span:'half',solar:'sensor.solar',home:'sensor.home',microinverters:[{entity:'sensor.micro'}]}]},{id:'luces',name:'Luces',cards:[{type:'custom:mirador-lights-card',span:'full',items:lightIds.map((entity,i)=>({entity,name:'Luz '+i,group:'Estancias',art:'light',temperature:'sensor.temp'}))}]}]};
+let calls=0,more=0;
+main.addEventListener('hass-more-info',()=>more++);
+main.setConfig(config);frame.append(main);
+const state=(v,a={})=>({state:String(v),attributes:a});
+let states={...Object.fromEntries(lightIds.map(k=>[k,state('off')])), 'sun.sun':state('above_horizon'),'weather.demo':state('sunny',{temperature:20}),'binary_sensor.demo':state('off'),'sensor.temp':state(21,{unit_of_measurement:'°C'}),'sensor.solar':state(2400,{unit_of_measurement:'W'}),'sensor.home':state(1600,{unit_of_measurement:'W'}),'sensor.micro':state(385,{unit_of_measurement:'W'})};
+const hass=()=>({states,callWS:async()=>({url:photo}),hassUrl:x=>x,callService:()=>{calls++;return Promise.resolve();}});
+main.hass=hass();
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+await wait(250);
+main.shadowRoot.querySelector('[data-section="1"]').click();
+const lights=main.shadowRoot.querySelector('mirador-lights-card'),facade=main.shadowRoot.querySelector('mirador-facade-card');
+await wait(100);
+const tile=lights.shadowRoot.querySelector('[data-toggle="light.demo_20"]'),image=facade.shadowRoot.querySelector('img');
+check(!!tile&&!!image&&image.complete,'Tarjeta, luces e imagen cargadas');
+frame.scrollTop=frame.scrollHeight-frame.clientHeight-80;
+await wait(80);
+const y=frame.scrollTop;
+check(y>400,'Viewport móvil desplazado hacia las últimas luces');
+tile.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));
+for(let i=0;i<24;i++){
+ states={...states,'weather.demo':state(i%2?'sunny':'cloudy',{temperature:20+i/10}),'binary_sensor.demo':state(i%2?'on':'off'),'sensor.temp':state(21+i/10,{unit_of_measurement:'°C'}),'sensor.solar':state(2400+i*10,{unit_of_measurement:'W'}),'light.demo_20':state(i%2?'on':'off',{rgb_color:[20,60,220]})};
+ main.hass=hass();await wait(35);
+}
+tile.dispatchEvent(new PointerEvent('pointerup',{bubbles:true}));tile.click();
+check(main.shadowRoot.querySelector('mirador-lights-card')===lights,'La tarjeta Luces conserva su identidad');
+check(lights.shadowRoot.querySelector('[data-toggle="light.demo_20"]')===tile,'El botón pulsado no se reconstruye');
+check(facade.shadowRoot.querySelector('img')===image,'La foto de la cabecera permanece cargada');
+check(Math.abs(frame.scrollTop-y)<3,'Posición de scroll conservada tras 24 actualizaciones ('+y+' → '+frame.scrollTop+')');
+check(more===1&&calls===0,'Pulsación larga abre detalles una vez; no alterna la luz');
+tile.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));tile.dispatchEvent(new PointerEvent('pointerup',{bubbles:true}));tile.click();
+check(calls===1,'Una pulsación corta genera una única llamada simulada');
+check(tile.dataset.active==='true'&&tile.style.getPropertyValue('--light').includes('20,60,220'),'Estado RGB actualizado en el mismo botón');
+main.setConfig(JSON.parse(JSON.stringify(config)));
+check(main.shadowRoot.querySelector('mirador-lights-card')===lights,'Configuración idéntica no reconstruye el panel');
+const energy=main.shadowRoot.querySelector('mirador-energy-card');
+check(!energy.shadowRoot.querySelector('[data-node="battery"]')&&!energy.shadowRoot.querySelector('[data-node="generator"]'),'No aparecen fuentes no configuradas');
+document.getElementById('summary').textContent=failures?'FALLO: '+failures+' comprobaciones':'Todas las comprobaciones superadas';

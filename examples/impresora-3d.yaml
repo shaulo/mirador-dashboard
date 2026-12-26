@@ -1,0 +1,20 @@
+type: custom:mirador-printer-card
+title: Mi impresora 3D
+power_switch: switch.impresora
+printer_state: sensor.impresora_klipper
+print_state: sensor.impresora_estado
+progress: sensor.impresora_progreso
+filename: sensor.impresora_archivo
+time_left: sensor.impresora_tiempo_restante
+layer: sensor.impresora_capa
+total_layer: sensor.impresora_capas_totales
+speed: sensor.impresora_velocidad
+power: sensor.impresora_potencia
+bed: sensor.impresora_cama
+bed_target: number.impresora_cama_objetivo
+chamber: sensor.impresora_recinto
+camera: camera.impresora
+# image: /local/impresora.jpg
+items:
+  - {name: T0, entity: sensor.impresora_t0, target: number.impresora_t0_objetivo, heater: sensor.impresora_t0_potencia}
+  - {name: T1, entity: sensor.impresora_t1, target: number.impresora_t1_objetivo, heater: sensor.impresora_t1_potencia}

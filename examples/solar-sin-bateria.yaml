@@ -1,0 +1,7 @@
+type: custom:mirador-energy-card
+solar: sensor.solar_principal_w
+home: sensor.casa_w
+grid: sensor.red_w
+show_inverter: true
+estimate_inverter: true
+solar_today: sensor.solar_hoy_kwh

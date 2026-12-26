@@ -1,0 +1,20 @@
+# Revisión de procedencia — candidato privado
+
+El código original tiene GPL v3 elegida. Shaulo confirmó el 26 de diciembre de 2026 que las ocho ilustraciones estáticas del catálogo y las animaciones se generaron con ChatGPT para el proyecto. Las fotografías originales de su vivienda fueron hechas por él y quedan excluidas de la distribución.
+
+| Archivo | Estado |
+|---|---|
+| `dist/assets/luces-mirador.jpg` | Generada con ChatGPT para Mirador, según confirmación del titular |
+| `dist/assets/microinverter.png` | Generada con ChatGPT para Mirador, según confirmación del titular |
+| `dist/assets/power-atlas.png` | Generada con ChatGPT para Mirador, según confirmación del titular |
+| `dist/assets/printer-3d.jpg` | Generada con ChatGPT para Mirador, según confirmación del titular |
+| `dist/assets/vistazo-clima-anime.jpg` | Generada con ChatGPT para Mirador, según confirmación del titular |
+| `dist/assets/vistazo-consumos-electrodomesticos.jpg` | Generada con ChatGPT para Mirador, según confirmación del titular |
+| `dist/assets/vistazo-consumos-equipos.jpg` | Generada con ChatGPT para Mirador, según confirmación del titular |
+| `dist/assets/vistazo-navidad.jpg` | Generada con ChatGPT para Mirador, según confirmación del titular |
+
+Las imágenes de `docs/capturas` se generaron a partir del panel de demostración, sin datos ni imágenes de una vivienda real. Incorporan algunas de las ilustraciones genéricas confirmadas.
+
+No se incluye información privada de las instalaciones. Las imágenes de usuario que puedan cargarse al configurar Mirador no se licencian como parte de Mirador. No atribuir derechos de terceros sin comprobarlos.
+
+> La procedencia se documenta a partir de la declaración del titular; no es una certificación jurídica. La autorización pública de distribución y los avisos finales quedan pendientes.
