@@ -1,0 +1,30 @@
+name: Validate Marketplace package
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 verify_release.py
+      - run: python3 build.py
+      - run: python3 verify_release.py
+      - run: node tests/energy.test.mjs
+  validate-marketplace:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate dashboard package
+        uses: hacs/action@main
+        with:
+          category: plugin
+          comment: false
