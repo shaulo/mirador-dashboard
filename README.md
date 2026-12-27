@@ -6,7 +6,7 @@ Proyecto de **Shaulo**.
 
 Mirador reúne los dispositivos de Home Assistant en tarjetas visuales, con ilustraciones, animaciones, un plano interactivo y un asistente de configuración. Úsalo como un panel integrado o elige las tarjetas que necesites.
 
-> **0.37.1-preview** · Candidato privado. Probado mediante instalación manual en Home Assistant OS 2026.12.3. La distribución mediante Marketplace todavía no está habilitada.
+> **0.37.1-preview** · Candidato de prepublicación. Probado mediante instalación manual en Home Assistant OS 2026.12.3. La instalación mediante Marketplace está pendiente de validación pública.
 
 ![Mirador: ejemplo de inicio integrado con energía, luces y equipos activos](docs/capturas/inicio.png)
 
@@ -31,6 +31,13 @@ Añade la tarjeta principal, abre el asistente y selecciona tus entidades. Revis
 
 No se asignan mandos peligrosos automáticamente. Al importar una copia se activa el modo de revisión y las acciones quedan bloqueadas hasta que las revises y decidas habilitarlas. Es una protección de interfaz, no un permiso de seguridad de HA ni una protección física.
 
+<!-- ha-marketplace:exclude-start -->
+## Instalación desde Marketplace (cuando el repositorio sea público)
+
+[![Abrir Mirador Dashboard en Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=shaulo&repository=mirador-dashboard&category=plugin)
+
+Mientras sea un repositorio privado, este enlace no permitirá instalarlo. Una vez público, podrá añadirse desde un enlace como repositorio personalizado, aunque aún no esté en el catálogo.
+
 ## Instalación manual de pruebas
 
 **Antes:** guarda una copia de Home Assistant. Si ya tienes Mirador, exporta la configuración y conserva el recurso anterior; no cargues dos versiones a la vez.
@@ -41,6 +48,8 @@ No se asignan mandos peligrosos automáticamente. Al importar una copia se activ
 4. Abre el asistente y selecciona las entidades. Comprueba los estados, unidades, cámaras y controles antes de habilitarlos.
 
 Las ilustraciones de catálogo están incorporadas al JS. Las fotografías de la vivienda y la señal de cámara se configuran con tus propios recursos. Mirador no instala Frigate, MQTT ni crea automatizaciones por ti.
+
+<!-- ha-marketplace:exclude-end -->
 
 ## Documentación y demostración
 
@@ -65,10 +74,10 @@ Abre `tests/cameras-browser.html` en un navegador para la prueba de cámaras sin
 
 ## English summary
 
-Mirador Dashboard is a collection of visual Lovelace cards for Home Assistant: energy, a configurable 3D floor plan, lights, climate, power consumption, cameras/Frigate, a fuel tank and 3D printing. The visual setup wizard is currently in Spanish. This is a private preview candidate, not yet published on Marketplace.
+Mirador Dashboard is a collection of visual Lovelace cards for Home Assistant: energy, a configurable 3D floor plan, lights, climate, power consumption, cameras/Frigate, a fuel tank and 3D printing. The visual setup wizard is currently in Spanish. This is a preview candidate, not yet listed in the Marketplace catalog.
 
 ## Licencia
 
 El titular ha elegido **GNU General Public License, versión 3 (GPL-3.0-only)** para el código original de Mirador. Consulta el [texto de la licencia](LICENSE) y el [alcance y avisos](NOTICE.md).
 
-Este candidato sigue siendo privado. Las ilustraciones de catálogo y las animaciones fueron generadas con ChatGPT para Mirador, según confirmación del titular. Antes de publicar el recurso completo se revisarán los avisos finales y el alcance de distribución. No se concede autorización sobre imágenes de terceros ni sobre archivos privados de instalaciones. No se ha hecho público el repositorio ni se ha solicitado su inclusión en Marketplace.
+Las ocho ilustraciones de catálogo y las animaciones fueron generadas con ChatGPT para Mirador. Shaulo ha elegido GPL-3.0-only para el código y las ilustraciones genéricas, en la medida en que dispone de derechos para concederla. Las fotografías, configuraciones y señales de cámara de los usuarios quedan excluidas. Esta versión no está aprobada para el catálogo de Marketplace; requiere la validación pública y pruebas reales de su instalador.

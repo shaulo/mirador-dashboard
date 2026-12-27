@@ -1,1 +1,6 @@
-{"name":"Mirador Dashboard","render_readme":true,"filename":"mirador-dashboard.js"}
+{
+  "name": "Mirador Dashboard",
+  "render_readme": true,
+  "filename": "mirador-dashboard.js",
+  "homeassistant": "2026.12.3"
+}

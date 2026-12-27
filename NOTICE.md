@@ -1,18 +1,19 @@
 # Avisos de licencia — Mirador Dashboard
 
-**Licencia elegida para el código original: GPL-3.0-only.** Decisión confirmada por el titular.
+**Autor público:** Shaulo. Copyright (C) 2026 Shaulo, en la medida en que posea derechos sobre el material correspondiente.
 
-**Autor público del proyecto: Shaulo.** Copyright (C) 2026 Shaulo, para el código original sobre el que posea derechos. Se respetan los derechos y avisos de otros autores. El archivo [LICENSE](LICENSE) contiene la GNU General Public License v3 íntegra, sin modificaciones.
+**GPL-3.0-only:** por decisión expresa del titular, el código original, los scripts de compilación, las pruebas, los ejemplos, la documentación y las ocho ilustraciones genéricas de catálogo incluidas en el recurso se ofrecen bajo GNU General Public License versión 3, únicamente en la medida en que el titular disponga de derechos para concederla. El texto íntegro se incluye en [LICENSE](LICENSE). Las animaciones forman parte del código original.
 
-La elección alcanza al código original de las tarjetas, el generador del recurso, las pruebas y los ejemplos de código de Mirador, en la medida en que existan derechos para concederla. El JavaScript compilado incluye ilustraciones en base64, además del código. Las ocho ilustraciones de catálogo y las animaciones fueron generadas con ChatGPT para Mirador, según confirmación de Shaulo del 26 de diciembre de 2026. Las fotografías de su vivienda no se incluyen en el candidato. La distribución pública requiere la revisión final de los avisos y la autorización del titular. La presencia del texto de licencia no otorga por sí misma derechos sobre esas obras. Tampoco alcanza a Home Assistant, Frigate, marcas de terceros, fotografías ni configuraciones de los usuarios.
+## Ilustraciones y privacidad
 
-El texto de la licencia se obtuvo directamente de https://www.gnu.org/licenses/gpl-3.0.txt. El identificador SPDX de la versión elegida es GPL-3.0-only (no «or later»). Candidato para repositorio privado, pendiente de publicación.
+Según confirmación de Shaulo del 26 y 27 de diciembre de 2026, las ilustraciones y animaciones de catálogo fueron generadas con ChatGPT para Mirador. El catálogo no contiene las fotografías personales de su casa. No se atribuye autoría humana exclusiva a imágenes generadas por IA ni se garantiza que su contenido esté protegido por derechos de autor; se respetarán los derechos de terceros que correspondan. Los términos europeos de OpenAI explican la titularidad del resultado entre OpenAI y el usuario, con los límites de la ley aplicable: https://openai.com/policies/eu-terms-of-use/.
 
-## Antes de publicar
+No se conceden derechos sobre Home Assistant, Frigate, marcas de terceros, fotografías, configuraciones ni señales de cámaras de usuarios. Las imágenes personales que cada usuario cargue durante la configuración siguen siendo privadas y no integran la distribución de Mirador.
 
-- El seudónimo público confirmado es Shaulo. Completar los avisos de distribución del recurso final y preservar los avisos de autores de terceros que correspondan.
-- Procedencia de las ocho ilustraciones registrada en [docs/estado-licencia.md](docs/estado-licencia.md). Confirmar el alcance de la distribución pública y preservar los avisos que correspondan.
-- Añadir los avisos de licencia de código y el acceso al código fuente correspondiente en la distribución final del JS, cuando se conozca la URL pública. El candidato conserva el JS comprobado sin alterar.
-- Mantener accesible el código fuente correspondiente, las instrucciones de reconstrucción y el texto de licencia en cada release.
+## Código fuente correspondiente
 
-Este candidato documenta el origen de las imágenes, no contiene una licencia de imágenes independiente ni constituye autorización de publicación pública.
+El recurso generado incorpora las ilustraciones en base64. El código fuente modificable está en `src/`, las imágenes originales de catálogo en `dist/assets/`, y el script reproducible en `build.py`. Cada versión debe conservar su código fuente, sus avisos y la licencia.
+
+Para la release prevista `v0.37.1-preview`, el código fuente correspondiente y las instrucciones estarán disponibles en https://github.com/shaulo/mirador-dashboard/tree/v0.37.1-preview, una vez se publique dicha etiqueta. No se debe distribuir una release cuyo enlace de fuente correspondiente no esté accesible.
+
+Este aviso no autoriza por sí solo convertir el repositorio privado en público.

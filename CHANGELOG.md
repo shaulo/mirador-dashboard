@@ -1,6 +1,6 @@
 # Cambios
 
-## 0.37.1-preview — candidato local (26 de diciembre de 2026)
+## 0.37.1-preview — candidato de prepublicación (26–27 de diciembre de 2026)
 
 - Birdseye nativo: selección explícita de entidad y visualización continua; compatibilidad con configuraciones anteriores.
 - Migración y revisión: reasignación explícita de referencias de imagen, deduplicación y descarga, revisión de entidades y bloqueo de mandos tras importar.
@@ -16,6 +16,6 @@
 También se ha comprobado una nueva detección real, con miniatura y actualización automática sin recargar, y el ensayo de cámaras ampliado (58 comprobaciones en Chrome). No se ha verificado Marketplace mediante su instalador, la estabilidad prolongada del vídeo ni la migración de una instalación doméstica completa. No se accionaron mandos físicos durante las pruebas de migración.
 
 ### Preparación de licencia
-- GPL-3.0-only seleccionada para el código original. Se incorpora el texto oficial y un aviso de alcance. La publicación y revisión de derechos de las ilustraciones siguen pendientes; el JS de pruebas no se modifica.
+- GPL-3.0-only confirmada para código e ilustraciones genéricas. Se incorporan avisos de licencia a fuente y recurso; sin cambios funcionales respecto al JS probado.
 
-- Autor público confirmado: Shaulo. Se añade al README y a los avisos de autoría. El recurso JS probado se conserva intacto.
+- Autor público confirmado: Shaulo. Se añade al README y a los avisos de autoría. El cuerpo ejecutable del recurso se conserva intacto; solo cambia el comentario inicial.
