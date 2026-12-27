@@ -4,6 +4,10 @@
 
 Proyecto de **Shaulo**.
 
+[![Donar con PayPal](https://img.shields.io/badge/PayPal-Apoyar%20Mirador-003087?logo=paypal&logoColor=white)](https://paypal.me/Shaulo)
+
+Si Mirador te resulta útil, puedes apoyar voluntariamente su desarrollo con una donación. Mirador seguirá siendo gratuito y de código abierto (GPL v3).
+
 Mirador reúne los dispositivos de Home Assistant en tarjetas visuales, con ilustraciones, animaciones, un plano interactivo y un asistente de configuración. Úsalo como un panel integrado o elige las tarjetas que necesites.
 
 > **0.37.2-preview** · Candidato de actualización. La versión anterior se instaló, retiró y reinstaló desde Marketplace en Home Assistant OS 2026.12.3. La actualización entre versiones sigue pendiente de prueba.

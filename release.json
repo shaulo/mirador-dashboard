@@ -1,6 +1,10 @@
 {
   "backup_schema": 1,
   "files": {
+    ".github/FUNDING.yml": {
+      "bytes": 37,
+      "sha256": "491845dd566f1886ed314059ad76d1fa4ec2b41de57f6831cda1e18f2fe8c92e"
+    },
     ".github/workflows/validate.yaml": {
       "bytes": 721,
       "sha256": "a199612d1583a1f36d8ae35cf11a63e8a722003a19401117f45fecd696b98a4e"
@@ -26,8 +30,8 @@
       "sha256": "61d25cc8e36e67906e11e1c09a7e46e6c1fb8d9c8fdb1a4345d9f2101e371794"
     },
     "README.md": {
-      "bytes": 6396,
-      "sha256": "ef98058a2aa8a4df578f273283b3281e60ec08aecacbd09a0f8a80dacf1efe45"
+      "bytes": 6691,
+      "sha256": "ca15ce2aa9f5de5084deb18f23e6550804add05a2b213639fea3995b34df6405"
     },
     "SECURITY.md": {
       "bytes": 728,
