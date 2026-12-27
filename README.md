@@ -6,7 +6,7 @@ Proyecto de **Shaulo**.
 
 Mirador reúne los dispositivos de Home Assistant en tarjetas visuales, con ilustraciones, animaciones, un plano interactivo y un asistente de configuración. Úsalo como un panel integrado o elige las tarjetas que necesites.
 
-> **0.37.1-preview** · Candidato de prepublicación. Probado mediante instalación manual en Home Assistant OS 2026.12.3. La instalación mediante Marketplace está pendiente de validación pública.
+> **0.37.2-preview** · Candidato de actualización. La versión anterior se instaló, retiró y reinstaló desde Marketplace en Home Assistant OS 2026.12.3. La actualización entre versiones sigue pendiente de prueba.
 
 ![Mirador: ejemplo de inicio integrado con energía, luces y equipos activos](docs/capturas/inicio.png)
 
@@ -21,6 +21,12 @@ Mirador reúne los dispositivos de Home Assistant en tarjetas visuales, con ilus
 - **Cámaras:** vídeo en directo o imagen actualizada, Birdseye y último evento de Frigate cuando están disponibles.
 - **Impresión 3D:** progreso, tiempo, temperaturas, cabezales y cámaras configurables.
 
+### Tu fachada cambia con el tiempo
+
+![Fachada de día y noche con sol, lluvia, viento, niebla, nieve y tormenta nocturna](docs/capturas/fachada-climatologia.gif)
+
+*Demostración animada del motor meteorológico real de Mirador sobre imágenes de la fachada de Shaulo, con condiciones simuladas; sin datos de sensores ni cámaras reales. Las imágenes de su vivienda se muestran exclusivamente a modo de ejemplo, no forman parte del recurso instalable.*
+
 ![Ejemplo de plano 3D, luces y consumos](docs/capturas/modulos.png)
 
 ## Configura sin editar YAML
@@ -32,18 +38,18 @@ Añade la tarjeta principal, abre el asistente y selecciona tus entidades. Revis
 No se asignan mandos peligrosos automáticamente. Al importar una copia se activa el modo de revisión y las acciones quedan bloqueadas hasta que las revises y decidas habilitarlas. Es una protección de interfaz, no un permiso de seguridad de HA ni una protección física.
 
 <!-- ha-marketplace:exclude-start -->
-## Instalación desde Marketplace (cuando el repositorio sea público)
+## Instalación desde Marketplace
 
 [![Abrir Mirador Dashboard en Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=shaulo&repository=mirador-dashboard&category=plugin)
 
-Mientras sea un repositorio privado, este enlace no permitirá instalarlo. Una vez público, podrá añadirse desde un enlace como repositorio personalizado, aunque aún no esté en el catálogo.
+Añade el repositorio como repositorio personalizado. En el menú de Mirador, activa **Incluir versiones preliminares** si deseas instalar una preview. Todavía no figura en el catálogo público de Marketplace.
 
 ## Instalación manual de pruebas
 
 **Antes:** guarda una copia de Home Assistant. Si ya tienes Mirador, exporta la configuración y conserva el recurso anterior; no cargues dos versiones a la vez.
 
 1. Copia `dist/mirador-dashboard.js` a `/config/www/mirador-dashboard/mirador-dashboard.js`.
-2. En Ajustes → Paneles de control → Recursos, registra `/local/mirador-dashboard/mirador-dashboard.js?v=0.37.1-preview` como módulo JavaScript (activa modo avanzado si fuera necesario).
+2. En Ajustes → Paneles de control → Recursos, registra `/local/mirador-dashboard/mirador-dashboard.js?v=0.37.2-preview` como módulo JavaScript (activa modo avanzado si fuera necesario).
 3. Recarga el navegador y añade **Mirador · Tarjeta principal** a un panel nuevo.
 4. Abre el asistente y selecciona las entidades. Comprueba los estados, unidades, cámaras y controles antes de habilitarlos.
 
@@ -70,7 +76,7 @@ node tests/energy.test.mjs
 python3 tests/build_cameras_test.py
 ```
 
-Abre `tests/cameras-browser.html` en un navegador para la prueba de cámaras sin conexión. El JS incluido ha superado 158 pruebas lógicas y 58 comprobaciones de cámaras y eventos en Chrome; incluye validación real de instalación manual, Birdseye y actualización de eventos con Frigate. No se ha certificado compatibilidad con otras versiones de HAOS ni estabilidad durante horas. La validación oficial de Marketplace sigue pendiente.
+Abre `tests/cameras-browser.html` en un navegador para la prueba de cámaras sin conexión. El JS incluido ha superado 158 pruebas lógicas y 58 comprobaciones de cámaras y eventos en Chrome; incluye validación real de instalación manual, Birdseye y actualización de eventos con Frigate. No se ha certificado compatibilidad con otras versiones de HAOS ni estabilidad durante horas. El validador automático de Marketplace superó las comprobaciones en la versión anterior; también se verificó la instalación, retirada y reinstalación desde Marketplace. Queda por probar la actualización de esta nueva versión.
 
 ## English summary
 
@@ -80,4 +86,4 @@ Mirador Dashboard is a collection of visual Lovelace cards for Home Assistant: e
 
 El titular ha elegido **GNU General Public License, versión 3 (GPL-3.0-only)** para el código original de Mirador. Consulta el [texto de la licencia](LICENSE) y el [alcance y avisos](NOTICE.md).
 
-Las ocho ilustraciones de catálogo y las animaciones fueron generadas con ChatGPT para Mirador. Shaulo ha elegido GPL-3.0-only para el código y las ilustraciones genéricas, en la medida en que dispone de derechos para concederla. Las fotografías, configuraciones y señales de cámara de los usuarios quedan excluidas. Esta versión no está aprobada para el catálogo de Marketplace; requiere la validación pública y pruebas reales de su instalador.
+Las ocho ilustraciones de catálogo y las animaciones fueron generadas con ChatGPT para Mirador. Shaulo ha elegido GPL-3.0-only para el código y las ilustraciones genéricas, en la medida en que dispone de derechos para concederla. Las fotografías, configuraciones y señales de cámara de los usuarios quedan excluidas de la licencia de Mirador. El GIF de fachada es una excepción de presentación, con derechos separados (ver NOTICE.md). Esta versión no está aprobada para el catálogo de Marketplace; queda pendiente de candidatura al catálogo y prueba de actualización.

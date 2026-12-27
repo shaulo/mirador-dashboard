@@ -1,4 +1,4 @@
-# Mirador Dashboard — 0.37.1-preview (edición genérica)
+# Mirador Dashboard — 0.37.2-preview (edición genérica)
 
 Colección de tarjetas visuales para Home Assistant: 13 módulos y una tarjeta principal que los organiza. Es un recurso de frontend (tarjetas Lovelace), no una integración Python. No necesita escribir YAML para configurar las tarjetas.
 
@@ -6,7 +6,7 @@ Colección de tarjetas visuales para Home Assistant: 13 módulos y una tarjeta p
 
 ## Instalar en una instancia de pruebas
 1. Copia `dist/mirador-dashboard.js` a `/config/www/mirador-dashboard/mirador-dashboard.js`. Las ilustraciones están incluidas en el recurso.
-2. En Ajustes → Paneles de control → Recursos, añade `/local/mirador-dashboard/mirador-dashboard.js?v=0.37.1-preview` como módulo JavaScript (activa modo avanzado si es necesario).
+2. En Ajustes → Paneles de control → Recursos, añade `/local/mirador-dashboard/mirador-dashboard.js?v=0.37.2-preview` como módulo JavaScript (activa modo avanzado si es necesario).
 3. Si acabas de crear `www`, reinicia Home Assistant para servir los recursos locales. Recarga el navegador, edita un panel nuevo y añade **Mirador · Tarjeta principal** o cualquiera de las tarjetas individuales.
 4. Abre el editor y pulsa **Asistente de configuración**. Selecciona únicamente los dispositivos y sensores que quieras mostrar. Revisa las secciones y confirma; guarda la tarjeta desde Home Assistant.
 5. Comprueba los estados, unidades y dirección de flujos antes de confiar en las lecturas. El recurso no controla el flujo eléctrico ni sustituye las protecciones físicas.
@@ -88,7 +88,7 @@ Para llevarte las imágenes, abre **Descargar imágenes propias** en el origen y
 
 - **Primero:** guarda una copia completa de Home Assistant y, a partir de 0.29.0-preview, una copia JSON de cada tarjeta principal de Mirador. Comprueba también dónde están tus imágenes.
 - Descomprime la versión nueva en una carpeta local independiente. `python3 verify_release.py` (opcional, ejecutado localmente) verifica tamaños y SHA-256 de los archivos del paquete, no escribe ni conecta a Home Assistant. Comprueba que no hay errores.
-- Copia exclusivamente `dist/mirador-dashboard.js` al directorio dedicado de `www`, con nombre nuevo por versión, p. ej. `mirador-dashboard-v0.37.1-preview.js`. En Recursos sustituye la URL antigua por `/local/mirador-dashboard/mirador-dashboard-v0.37.1-preview.js?v=0.37.1-preview` como módulo JavaScript. **No añadas un segundo recurso Mirador**: los nombres de los elementos se registran una sola vez. Conserva el recurso anterior. Recarga el navegador.
+- Copia exclusivamente `dist/mirador-dashboard.js` al directorio dedicado de `www`, con nombre nuevo por versión, p. ej. `mirador-dashboard-v0.37.2-preview.js`. En Recursos sustituye la URL antigua por `/local/mirador-dashboard/mirador-dashboard-v0.37.2-preview.js?v=0.37.2-preview` como módulo JavaScript. **No añadas un segundo recurso Mirador**: los nombres de los elementos se registran una sola vez. Conserva el recurso anterior. Recarga el navegador.
 - La configuración Lovelace se conserva en Home Assistant al cambiar un recurso. Verifica las tarjetas y sus estados (sin accionar mandos físicos), imágenes, tamaños, acciones, modo móvil y ausencia de errores. Si algo falla, vuelve a la URL anterior y recarga; si guardaste un nuevo formato de configuración incompatible, recupera tu copia anterior.
 - Para retirar Mirador, guarda antes tus copias y quita las tarjetas de Mirador desde sus paneles. No borres entidades, automatizaciones ni imágenes compartidas. Quita el recurso de Mirador solo cuando no queden tarjetas que lo utilicen, y recarga. Conserva los archivos para una instalación posterior si lo deseas.
 - La instalación, actualización reversible y retirada manual se comprobaron en HAOS 2026.12.3. La instalación mediante Marketplace permanece pendiente. No se ha publicado ni se solicita ningún cambio de credenciales.

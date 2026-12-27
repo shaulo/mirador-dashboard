@@ -1,13 +1,13 @@
 /*
- * Mirador Dashboard v0.37.1-preview — Energy and modular cards.
+ * Mirador Dashboard v0.37.2-preview — Energy and modular cards.
  * Copyright (C) 2026 Shaulo (to the extent of applicable rights).
  * SPDX-License-Identifier: GPL-3.0-only
  * Distributed under the GNU General Public License, version 3 only.
- * License and notices: https://github.com/shaulo/mirador-dashboard/tree/v0.37.1-preview
+ * License and notices: https://github.com/shaulo/mirador-dashboard/tree/v0.37.2-preview
  * Corresponding source, bundled assets and build instructions:
- * https://github.com/shaulo/mirador-dashboard/tree/v0.37.1-preview
+ * https://github.com/shaulo/mirador-dashboard/tree/v0.37.2-preview
  */
-const VERSION = '0.37.1-preview';
+const VERSION = '0.37.2-preview';
 const ATLAS = new URL('./assets/power-atlas.png', import.meta.url).href;
 const MICRO_ART = new URL('./assets/microinverter.png', import.meta.url).href;
 const POWER_FIELDS = ['solar','battery','grid','home','inverter_power','generator'];

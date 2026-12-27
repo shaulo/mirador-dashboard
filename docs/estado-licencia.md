@@ -13,9 +13,9 @@ El código original tiene GPL v3 elegida. Shaulo confirmó el 26 de diciembre de
 | `dist/assets/vistazo-consumos-equipos.jpg` | Generada con ChatGPT para Mirador, según confirmación del titular |
 | `dist/assets/vistazo-navidad.jpg` | Generada con ChatGPT para Mirador, según confirmación del titular |
 
-Las imágenes de `docs/capturas` se generaron a partir del panel de demostración, sin datos ni imágenes de una vivienda real. Incorporan algunas de las ilustraciones genéricas confirmadas.
+Las tres capturas PNG de `docs/capturas` se generaron a partir del panel de demostración, sin datos ni imágenes de una vivienda real. Incorporan algunas de las ilustraciones genéricas confirmadas.
 
-No se incluye información privada de las instalaciones. Las imágenes de usuario que puedan cargarse al configurar Mirador no se licencian como parte de Mirador. No atribuir derechos de terceros sin comprobarlos.
+El GIF meteorológico se distingue de las tres capturas PNG: usa la fachada de Shaulo como ejemplo estático de día y noche, con efectos y rótulos simulados. Las imágenes de la vivienda no reciben una nueva licencia GPL; se mantienen derechos separados en NOTICE.md. No se incluyen las fotografías originales, configuraciones, ubicaciones exactas, identificadores privados ni señales de cámara. Las imágenes de usuario que puedan cargarse al configurar Mirador no se licencian como parte de Mirador. No atribuir derechos de terceros sin comprobarlos.
 
 Shaulo confirmó el 27 de diciembre de 2026 GPL-3.0-only para el código y estas ocho ilustraciones, en la medida en que tenga derechos para concederla. Se excluyen expresamente fotografías y configuraciones privadas. Véase [NOTICE](../NOTICE.md).
 
