@@ -18,8 +18,8 @@
       "sha256": "63a20361e547bd1604d291716c339c21e13a66930db0a561c84e95d6bcf56ca1"
     },
     "CHANGELOG.md": {
-      "bytes": 2364,
-      "sha256": "af0c5ef7667b1b7ef9bcda5336057632a2bd2e2e9260e619067e4538299b9ef7"
+      "bytes": 3171,
+      "sha256": "517dbe95b99536f09457a248e98dcc501e8d6b2f6fa5d99b4bdc3be0aeef0030"
     },
     "LICENSE": {
       "bytes": 35149,
@@ -30,8 +30,8 @@
       "sha256": "61d25cc8e36e67906e11e1c09a7e46e6c1fb8d9c8fdb1a4345d9f2101e371794"
     },
     "README.md": {
-      "bytes": 6691,
-      "sha256": "ca15ce2aa9f5de5084deb18f23e6550804add05a2b213639fea3995b34df6405"
+      "bytes": 7089,
+      "sha256": "e1749cc3151e1789f20bd23fc7b7a630c36498399c30ca969255560c972c807d"
     },
     "SECURITY.md": {
       "bytes": 728,
@@ -42,8 +42,8 @@
       "sha256": "b346882d2a4487b2457572128bab1deda54f59b1ef0bb962b5070143940482fd"
     },
     "demo.html": {
-      "bytes": 2945269,
-      "sha256": "bf0a130711a4af8e192105d36bef3c906c14e8e3b1cbb94421159ed2d5455dbe"
+      "bytes": 2946247,
+      "sha256": "8207f2508b1425721f8b6f1cb989a2a7427e73581a08a53ad66ade647b91a422"
     },
     "dist/assets/luces-mirador.jpg": {
       "bytes": 337992,
@@ -78,8 +78,8 @@
       "sha256": "e8f88f0093621734c3de7dd10ecef8919ee08b2715eb5ad91dc0b427a7d9a484"
     },
     "dist/mirador-dashboard.js": {
-      "bytes": 2929182,
-      "sha256": "78803db7f581ce15ed0e6db5be4c3e0e32051118bb0de89159a93c589e0d94a3"
+      "bytes": 2930160,
+      "sha256": "a4b1c97ba32cb1f69aa20cf322a4bd57331553e51bc60ffbdd8304938149e314"
     },
     "docs/capturas/README.md": {
       "bytes": 916,
@@ -154,8 +154,8 @@
       "sha256": "c584a39f89fc8f3c87a7d6f6352398909d68ae0c470f7cf5a1cf3074fdd06f64"
     },
     "src/mirador-dashboard.js": {
-      "bytes": 355552,
-      "sha256": "496970beb8b46203a7464db62dc11d8152b81ebde0c6b01cf81524f8c94f3ddb"
+      "bytes": 356530,
+      "sha256": "f0945ef45367c8ba3187f7d5a76dca4954955d429dc41730bb151d5ac892111d"
     },
     "tests/backup-browser.js": {
       "bytes": 16303,
@@ -181,6 +181,10 @@
       "bytes": 1397,
       "sha256": "bdfaed936e74c22480ba83d6a3d80648338d2010d70e081ff0fc6d37bf4760cd"
     },
+    "tests/build_responsive_test.py": {
+      "bytes": 887,
+      "sha256": "1c7bfdb6d913e362f0ebd66faa7ddc83e16e4988d9e84f5486ea730d15d7bebb"
+    },
     "tests/build_scroll_test.py": {
       "bytes": 1325,
       "sha256": "0ebc07feb381811f0ceb8c551c842baf53981ab1604582c2c7a924cef9bf7adb"
@@ -198,8 +202,8 @@
       "sha256": "ef77618a49ec8e2c969bad2503332e580ea4da2a6371b782f5a18079eaa7ea7d"
     },
     "tests/energy.test.mjs": {
-      "bytes": 67998,
-      "sha256": "fec18ecb833116c633985f3b11f33403a203fe5123c7ad7a825d89f6a8a9ee1a"
+      "bytes": 68030,
+      "sha256": "a1252ef7bbb269c610d79979ea410fd721c74c795f0273453a3a54763aa88c71"
     },
     "tests/facade-portable-browser.js": {
       "bytes": 3464,
@@ -209,9 +213,17 @@
       "bytes": 2986,
       "sha256": "c534981a682de1f187b465e421d09f1cadc28e48be54c5876ea91cd645151b1f"
     },
+    "tests/lights-responsive-browser.js": {
+      "bytes": 1515,
+      "sha256": "43c0d435cc15771e952ea86e3c05dc15c04ddca0e99d7acb99290522048dbc77"
+    },
     "tests/motion-plan-browser.js": {
       "bytes": 7703,
       "sha256": "baadf389ae1264ae3412e2a9a5ba964f0eacc8a6a938b1669ef5550b6b2f656d"
+    },
+    "tests/responsive-browser.js": {
+      "bytes": 2934,
+      "sha256": "a023cb0158bd9555cd449180ce92e7e82d56171a14b841ca2f80481c11cc3921"
     },
     "tests/scroll-browser.js": {
       "bytes": 4593,
@@ -233,5 +245,5 @@
   "format": "mirador-release",
   "resource": "dist/mirador-dashboard.js",
   "schema": 1,
-  "version": "0.37.2-preview"
+  "version": "0.37.4-preview"
 }

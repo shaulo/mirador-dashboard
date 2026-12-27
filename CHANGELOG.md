@@ -1,5 +1,16 @@
 # Cambios
 
+## 0.37.4-preview — anchura adaptable (27 de diciembre de 2026)
+
+- Panel principal sin límite fijo de anchura; las filas incompletas crecen hasta ocupar el espacio disponible, respetando la proporción preferida mientras cabe.
+- Cámaras, clima, consumos, plano 3D e impresora adaptados al ancho del contenedor. Etiquetas de luz compactas con temperatura en una línea separada.
+- 158 pruebas lógicas, 90 comprobaciones adaptables a cinco anchuras y 12 comprobaciones de iluminación, sin servicios de HA.
+- Donaciones voluntarias en README y botón Sponsor de GitHub, manteniendo GPL v3. Candidato local pendiente de publicación.
+
+## 0.37.3-preview — luces compactas (desarrollo local)
+
+- Una sección dedicada a luces usa todo el ancho y la selección de tamaño cambia la densidad de miniaturas.
+
 ## 0.37.2-preview — candidato de actualización (27 de diciembre de 2026)
 
 - Demostración meteorológica animada en la portada: siete estados, día y noche, con efectos reales de Mirador.

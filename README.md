@@ -10,7 +10,7 @@ Si Mirador te resulta útil, puedes apoyar voluntariamente su desarrollo con una
 
 Mirador reúne los dispositivos de Home Assistant en tarjetas visuales, con ilustraciones, animaciones, un plano interactivo y un asistente de configuración. Úsalo como un panel integrado o elige las tarjetas que necesites.
 
-> **0.37.2-preview** · Candidato de actualización. La versión anterior se instaló, retiró y reinstaló desde Marketplace en Home Assistant OS 2026.12.3. La actualización entre versiones sigue pendiente de prueba.
+> **0.37.4-preview** · Diseño adaptable a todo el ancho disponible. Las versiones 0.37.1 y 0.37.2 se probaron en HAOS; esta candidata incorpora las mejoras de anchura y está pendiente de publicación y prueba de actualización desde Marketplace.
 
 ![Mirador: ejemplo de inicio integrado con energía, luces y equipos activos](docs/capturas/inicio.png)
 
@@ -35,7 +35,7 @@ Mirador reúne los dispositivos de Home Assistant en tarjetas visuales, con ilus
 
 ## Configura sin editar YAML
 
-Añade la tarjeta principal, abre el asistente y selecciona tus entidades. Revisa las secciones propuestas y guarda el panel desde Home Assistant. También puedes utilizar las tarjetas individuales, reorganizar tamaños y posiciones o exportar tu configuración.
+Añade la tarjeta principal, abre el asistente y selecciona tus entidades. Revisa las secciones propuestas y guarda el panel desde Home Assistant. También puedes utilizar las tarjetas individuales, reorganizar tamaños y posiciones o exportar tu configuración. Las tarjetas llenan el ancho disponible y se redistribuyen según el espacio; si una sección solo tiene Luces, el tamaño elegido ajusta sus miniaturas. Para aprovechar toda la pantalla, utiliza una vista Panel con una sola tarjeta principal de Mirador.
 
 ![Asistente de configuración visual en cinco pasos con entidades ficticias](docs/capturas/asistente.png)
 
@@ -53,7 +53,7 @@ Añade el repositorio como repositorio personalizado. En el menú de Mirador, ac
 **Antes:** guarda una copia de Home Assistant. Si ya tienes Mirador, exporta la configuración y conserva el recurso anterior; no cargues dos versiones a la vez.
 
 1. Copia `dist/mirador-dashboard.js` a `/config/www/mirador-dashboard/mirador-dashboard.js`.
-2. En Ajustes → Paneles de control → Recursos, registra `/local/mirador-dashboard/mirador-dashboard.js?v=0.37.2-preview` como módulo JavaScript (activa modo avanzado si fuera necesario).
+2. En Ajustes → Paneles de control → Recursos, registra `/local/mirador-dashboard/mirador-dashboard.js?v=0.37.4-preview` como módulo JavaScript (activa modo avanzado si fuera necesario).
 3. Recarga el navegador y añade **Mirador · Tarjeta principal** a un panel nuevo.
 4. Abre el asistente y selecciona las entidades. Comprueba los estados, unidades, cámaras y controles antes de habilitarlos.
 
@@ -78,9 +78,10 @@ python3 build.py
 python3 verify_release.py
 node tests/energy.test.mjs
 python3 tests/build_cameras_test.py
+python3 tests/build_responsive_test.py
 ```
 
-Abre `tests/cameras-browser.html` en un navegador para la prueba de cámaras sin conexión. El JS incluido ha superado 158 pruebas lógicas y 58 comprobaciones de cámaras y eventos en Chrome; incluye validación real de instalación manual, Birdseye y actualización de eventos con Frigate. No se ha certificado compatibilidad con otras versiones de HAOS ni estabilidad durante horas. El validador automático de Marketplace superó las comprobaciones en la versión anterior; también se verificó la instalación, retirada y reinstalación desde Marketplace. Queda por probar la actualización de esta nueva versión.
+Abre `tests/cameras-browser.html` en un navegador para la prueba de cámaras sin conexión. El JS incluido ha superado 158 pruebas lógicas y 102 comprobaciones de distribución y luces en Chrome. La versión anterior superó 58 comprobaciones de cámaras y eventos; incluye validación real de instalación manual, Birdseye y actualización de eventos con Frigate. No se ha certificado compatibilidad con otras versiones de HAOS ni estabilidad durante horas. El validador automático de Marketplace superó las comprobaciones en la versión anterior; también se verificó la instalación, retirada y reinstalación desde Marketplace. Queda por probar la actualización de esta nueva versión.
 
 ## English summary
 
