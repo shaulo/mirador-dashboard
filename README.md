@@ -10,7 +10,7 @@ Si Mirador te resulta útil, puedes apoyar voluntariamente su desarrollo con una
 
 Mirador reúne los dispositivos de Home Assistant en tarjetas visuales, con ilustraciones, animaciones, un plano interactivo y un asistente de configuración. Úsalo como un panel integrado o elige las tarjetas que necesites.
 
-> **0.37.4-preview** · Diseño adaptable a todo el ancho disponible. Las versiones 0.37.1 y 0.37.2 se probaron en HAOS; esta candidata incorpora las mejoras de anchura y está pendiente de publicación y prueba de actualización desde Marketplace.
+> **0.37.5-preview** · Tarjeta de impresora con animación ilustrativa CoreXY, progreso por capas y modo directo nativo para las cámaras. Imagen/GIF de proporción constante y control de enchufe opcional con confirmación. Candidata local: queda por validar el vídeo con cámaras reales tras actualizar desde Marketplace.
 
 ![Mirador: ejemplo de inicio integrado con energía, luces y equipos activos](docs/capturas/inicio.png)
 
@@ -53,7 +53,7 @@ Añade el repositorio como repositorio personalizado. En el menú de Mirador, ac
 **Antes:** guarda una copia de Home Assistant. Si ya tienes Mirador, exporta la configuración y conserva el recurso anterior; no cargues dos versiones a la vez.
 
 1. Copia `dist/mirador-dashboard.js` a `/config/www/mirador-dashboard/mirador-dashboard.js`.
-2. En Ajustes → Paneles de control → Recursos, registra `/local/mirador-dashboard/mirador-dashboard.js?v=0.37.4-preview` como módulo JavaScript (activa modo avanzado si fuera necesario).
+2. En Ajustes → Paneles de control → Recursos, registra `/local/mirador-dashboard/mirador-dashboard.js?v=0.37.5-preview` como módulo JavaScript (activa modo avanzado si fuera necesario).
 3. Recarga el navegador y añade **Mirador · Tarjeta principal** a un panel nuevo.
 4. Abre el asistente y selecciona las entidades. Comprueba los estados, unidades, cámaras y controles antes de habilitarlos.
 
@@ -81,7 +81,7 @@ python3 tests/build_cameras_test.py
 python3 tests/build_responsive_test.py
 ```
 
-Abre `tests/cameras-browser.html` en un navegador para la prueba de cámaras sin conexión. El JS incluido ha superado 158 pruebas lógicas y 102 comprobaciones de distribución y luces en Chrome. La versión anterior superó 58 comprobaciones de cámaras y eventos; incluye validación real de instalación manual, Birdseye y actualización de eventos con Frigate. No se ha certificado compatibilidad con otras versiones de HAOS ni estabilidad durante horas. El validador automático de Marketplace superó las comprobaciones en la versión anterior; también se verificó la instalación, retirada y reinstalación desde Marketplace. Queda por probar la actualización de esta nueva versión.
+Abre `tests/cameras-browser.html` en un navegador para la prueba de cámaras sin conexión. El JS incluido ha superado 160 comprobaciones lógicas en JavaScriptCore y 21 comprobaciones de impresora en Chrome con datos simulados. Las pruebas de distribución y luces anteriores se realizaron en 0.37.4. Ejecuta `python3 tests/build_printer_test.py` y abre el HTML generado para comprobar ambas modalidades de tarjeta. La versión anterior superó 58 comprobaciones de cámaras y eventos; incluye validación real de instalación manual, Birdseye y actualización de eventos con Frigate. No se ha certificado compatibilidad con otras versiones de HAOS ni estabilidad durante horas. El validador automático de Marketplace superó las comprobaciones en la versión anterior; también se verificó la instalación, retirada y reinstalación desde Marketplace. Queda por probar la actualización de esta nueva versión.
 
 ## English summary
 

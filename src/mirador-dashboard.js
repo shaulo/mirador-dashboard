@@ -1,13 +1,13 @@
 /*
- * Mirador Dashboard v0.37.4-preview — Energy and modular cards.
+ * Mirador Dashboard v0.37.5-preview — Energy and modular cards.
  * Copyright (C) 2026 Shaulo (to the extent of applicable rights).
  * SPDX-License-Identifier: GPL-3.0-only
  * Distributed under the GNU General Public License, version 3 only.
- * License and notices: https://github.com/shaulo/mirador-dashboard/tree/v0.37.4-preview
+ * License and notices: https://github.com/shaulo/mirador-dashboard/tree/v0.37.5-preview
  * Corresponding source, bundled assets and build instructions:
- * https://github.com/shaulo/mirador-dashboard/tree/v0.37.4-preview
+ * https://github.com/shaulo/mirador-dashboard/tree/v0.37.5-preview
  */
-const VERSION = '0.37.4-preview';
+const VERSION = '0.37.5-preview';
 const ATLAS = new URL('./assets/power-atlas.png', import.meta.url).href;
 const MICRO_ART = new URL('./assets/microinverter.png', import.meta.url).href;
 const POWER_FIELDS = ['solar','battery','grid','home','inverter_power','generator'];
@@ -1681,13 +1681,20 @@ if(!window.customCards.some(c=>c.type==='mirador-plan-card'))window.customCards.
 
 // Mirador · Impresora 3D — visual monitoring, not a heater/motor controller.
 const PRINTER_FIELDS=[['power_switch','Enchufe / alimentación'],['printer_state','Estado Klipper'],['print_state','Estado de impresión'],['progress','Progreso (%)'],['filename','Archivo activo'],['time_left','Tiempo restante'],['eta','Hora estimada'],['layer','Capa actual'],['total_layer','Total de capas'],['speed','Velocidad'],['power','Consumo W'],['bed','Temperatura cama'],['bed_target','Objetivo cama'],['chamber','Temperatura recinto'],['chamber_target','Objetivo recinto'],['active_tool','Herramienta seleccionada (opcional)'],['camera','Cámara principal'],['camera_detail','Segunda cámara (opcional)'],['thumbnail','Imagen de pieza (opcional)']];
-MODULES.printer={name:'Impresora 3D',list:'items',fields:[...PRINTER_FIELDS.map(([k,l])=>[k,l,'entity']),['image','Ilustración de la impresora','image'],['image_off','Imagen apagada (opcional)','image'],['image_printing','Imagen imprimiendo (opcional)','image']],item:[['name','Nombre del cabezal','text'],['entity','Temperatura del extrusor','entity'],['target','Temperatura objetivo','entity'],['heater','Potencia calentador (%)','entity'],['led','LED del cabezal (opcional)','entity'],['tool_id','Valor exacto de herramienta activa (opcional)','text']]};
+MODULES.printer={name:'Impresora 3D',list:'items',fields:[...PRINTER_FIELDS.map(([k,l])=>[k,l,'entity']),['power_control','Permitir encender/apagar con confirmación','bool'],['camera_view','Visualización de las cámaras','camera-view'],['image','Ilustración de la impresora','image'],['image_off','Imagen apagada (opcional)','image'],['image_printing','Imagen o GIF imprimiendo (opcional)','image']],item:[['name','Nombre del cabezal','text'],['entity','Temperatura del extrusor','entity'],['target','Temperatura objetivo','entity'],['heater','Potencia calentador (%)','entity'],['led','LED del cabezal (opcional)','entity'],['tool_id','Valor exacto de herramienta activa (opcional)','text']]};
 export function normalizePrinter(input={}){
  const c={type:'custom:mirador-printer-card',title:planText(input.title,'Impresora 3D'),...motionValue(input.motion)};
  for(const [k] of PRINTER_FIELDS)if(validId(input[k]))c[k]=input[k];
  for(const k of ['image','image_off','image_printing']){const v=imagePath(input[k]);if(v)c[k]=v;}
+ c.camera_view=input.camera_view==='auto'?'auto':'live';
+ if(input.power_control===true)c.power_control=true;
  c.items=arr(input.items,16).filter(o=>validId(o.entity)).map((o,i)=>({name:planText(o.name,'T'+i),entity:o.entity,target:validId(o.target)?o.target:undefined,heater:validId(o.heater)?o.heater:undefined,led:validId(o.led)?o.led:undefined,tool_id:planText(o.tool_id)}));
  return c;
+}
+export function printerPowerCommand(input,states={}){
+ const id=input?.power_switch,state=states[id]?.state;
+ if(input?.power_control!==true||!validId(id)||!id.startsWith('switch.')||!['on','off'].includes(state))return null;
+ return {entity:id,previous:state,service:state==='on'?'turn_off':'turn_on'};
 }
 const pState=s=>known(s)&&typeof s.state==='string'?s.state.trim().toLowerCase():'';
 function printerTime(s){const n=numeric(s);if(n===null||n<0)return null;const u=s?.attributes?.unit_of_measurement;return u==='h'?n*60:u==='min'?n:u==='s'?n/60:null;}
@@ -1722,9 +1729,99 @@ export function printerModel(input,states={}){
 }
 const DEFAULT_PRINTER_ART=new URL('./assets/printer-3d.jpg',import.meta.url).href;
 const PRINT_STATUS={off:['Apagada','#788495','mdi:power-off'],idle:['En espera','#67b9d1','mdi:printer-3d-nozzle'],heating:['Calentando','#f6a858','mdi:fire'],printing:['Imprimiendo','#52d5ae','mdi:printer-3d-nozzle'],paused:['En pausa','#eac06d','mdi:pause-circle'],complete:['Terminada','#52d5ae','mdi:check-circle'],cancelled:['Cancelada','#b8a6e0','mdi:stop-circle'],error:['Error de impresora','#f1848b','mdi:alert-circle'],starting:['Iniciando','#75bee5','mdi:progress-clock'],unknown:['Sin estado disponible','#8d9aac','mdi:help-circle']};
+// An illustrative CoreXY scene, not telemetry for nozzle position or geometry.
+export function printerSceneState(model){
+ const status=model?.status||'unknown',progress=Number.isFinite(model?.progress)?Math.min(100,Math.max(0,model.progress)):null;
+ return {status,progress,tools:Math.min(4,Math.max(1,model?.items?.length||1)),active:Math.max(-1,(model?.items||[]).findIndex(i=>i.selected))};
+}
+class MiradorPrinterScene extends HTMLElement{
+ constructor(){super();this.attachShadow({mode:'open'});this.shadowRoot.innerHTML='<style>:host{display:block;width:100%;height:100%}canvas{display:block;width:100%;height:100%;object-fit:contain}</style><canvas width="840" height="520" aria-hidden="true"></canvas>';this.canvas=this.shadowRoot.querySelector('canvas');this.state={status:'unknown',progress:null,tools:1,active:-1};this.time=0;this._tick=this._tick.bind(this);this._visibility=()=>this._sync();}
+ connectedCallback(){this.media=window.matchMedia?.('(prefers-reduced-motion: reduce)');this.media?.addEventListener?.('change',this._visibility);document.addEventListener('visibilitychange',this._visibility);this._sync();}
+ disconnectedCallback(){cancelAnimationFrame(this.frame);this.frame=0;this.last=null;this.media?.removeEventListener?.('change',this._visibility);document.removeEventListener('visibilitychange',this._visibility);}
+ setModel(model,motion){this.state=printerSceneState(model);this.motion=motion;this._sync();}
+ _sync(){if(!this.isConnected)return;const animate=this.state.status==='printing'&&this.motion!=='off'&&(this.motion==='on'||!this.media?.matches)&&!document.hidden;this._draw();if(animate&&!this.frame){this.last=null;this.frame=requestAnimationFrame(this._tick);}else if(!animate&&this.frame){cancelAnimationFrame(this.frame);this.frame=0;this.last=null;}}
+ _tick(now){this.frame=0;if(!this.isConnected||this.state.status!=='printing'||document.hidden)return;let dt=this.last===null?0:Math.min(.08,(now-this.last)/1000);this.last=now;this.time+=dt;this._draw();this.frame=requestAnimationFrame(this._tick);}
+ _draw(){const ctx=this.canvas.getContext('2d');if(!ctx)return;const {progress,tools,active,status}=this.state,t=this.time;const W=840,H=520;ctx.clearRect(0,0,W,H);
+ const grad=(x,y,x2,y2,stops)=>{const g=ctx.createLinearGradient(x,y,x2,y2);stops.forEach(([p,c])=>g.addColorStop(p,c));return g;};
+ const poly=(pts,fill,stroke,width=1)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}};
+ const rect=(x,y,w,h,fill,r=0,stroke)=>{ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();}};
+ const line=(x,y,a,b,c,w=1)=>{ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap='round';ctx.stroke();};
+ const circle=(x,y,r,fill,stroke)=>{ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.stroke();}};
+ let bg=ctx.createRadialGradient(420,215,35,420,245,460);bg.addColorStop(0,'#2f4757');bg.addColorStop(.64,'#152630');bg.addColorStop(1,'#0c1720');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ // Workbench, soft shadow, frame depth and chamber.
+ poly([[0,460],[840,460],[840,520],[0,520]],grad(0,460,0,520,[[0,'#20343c'],[1,'#0e1920']]));
+ ctx.save();ctx.shadowColor='#000c';ctx.shadowBlur=18;poly([[165,462],[620,462],[741,422],[260,416]],'#091217');ctx.restore();
+ poly([[179,100],[277,48],[694,48],[595,100]],'#1b2c37','#52636a',2);
+ poly([[595,100],[694,48],[694,413],[595,469]],grad(595,100,694,413,[[0,'#263941'],[1,'#15232d']]),'#475661',2);
+ rect(179,100,416,369,'#101d27',7,'#586b74');
+ poly([[207,126],[283,86],[664,86],[571,126],[571,417],[207,417]],'#132b34');
+ rect(218,133,343,280,grad(218,133,560,414,[[0,'#1c3542'],[.56,'#12252e'],[1,'#20363b']]),2);
+ // Subtle chamber panels, back rail and illuminated ceiling.
+ for(let x=255;x<560;x+=42)line(x,138,x,409,'#30434c',.8);
+ line(223,139,554,139,'#516873',2);line(223,147,554,147,'#90eedc',4);ctx.save();ctx.shadowColor='#50ecd9';ctx.shadowBlur=18;line(235,147,543,147,'#cef9ed',2);ctx.restore();
+ for(const x of [236,542]){rect(x,160,8,251,'#52616a',2);for(let y=163;y<409;y+=7)line(x,y,x+8,y+3,'#9aa7ad',.8);}
+ const palette=['#e87b61','#5ab9d5','#e7b45b','#ad83d9'];
+ function head(x,y,color,scale=1,selected=false){ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);rect(-26,-23,52,48,'#0a1119',6,'#637580');poly([[-27,-20],[-16,-30],[20,-30],[28,-20],[28,22],[19,28],[-19,28],[-27,20]],color,'#111f28',2);rect(-19,-18,38,38,'#26343e',5,'#61737a');circle(0,1,16,'#111c25','#667780');for(let i=0;i<7;i++){const a=i*Math.PI*2/7;poly([[Math.cos(a)*4,Math.sin(a)*4],[Math.cos(a+.35)*13,Math.sin(a+.35)*13],[Math.cos(a+.85)*11,Math.sin(a+.85)*11]],'#42545e');}circle(0,1,4,'#74828b');rect(-14,21,28,5,selected?'#93ffda':'#718792',2);rect(-5,27,10,8,'#b3a5a0',1);poly([[-6,35],[6,35],[2,43],[-2,43]],'#eec379','#7d542d');ctx.restore();}
+ // Parked heads. A fourth tool is only drawn when configured; active tool is not inferred.
+ const moving=active>=0&&active<tools?active:0;
+ for(let i=0;i<tools;i++){if(i===moving)continue;const x=310+i*65;rect(x-25,153,50,53,'#15222c',4,'#384a52');head(x,174,palette[i],.67,false);}
+ // Layer height follows the job percentage, without claiming the actual printed geometry.
+ const p=progress===null?0.12:progress/100;const partHeight=12+94*p;const bedY=334+68*p;const topY=bedY-partHeight;
+ // XY gantry follows a raster path on the illustrative top layer.
+ const cycle=(t%5.6)/5.6,sweep=cycle*8,row=Math.min(7,Math.floor(sweep)),fraction=sweep-row;
+ const nozzleX=319+(row%2?1-fraction:fraction)*146;const nozzleY=topY+row*2.7;
+ const railY=nozzleY-42;
+ poly([[235,bedY],[548,bedY],[592,bedY-33],[274,bedY-33]],grad(0,bedY-35,0,bedY,[[0,'#33464d'],[1,'#566267']]),'#8a999b',1.8);
+ poly([[235,bedY],[548,bedY],[548,bedY+9],[235,bedY+9]],'#26323a','#68757d',1);
+ poly([[548,bedY],[592,bedY-33],[592,bedY-24],[548,bedY+9]],'#162730');
+ for(let i=0;i<8;i++){const xx=246+i*39;line(xx,bedY-1,xx+40,bedY-32,'#6a7b7f55',.7);}
+ // Printed part: rounded rectangular layer stack, visible extruded traces.
+ const x0=315,x1=470,depth=25;
+ poly([[x0,bedY-8],[x1,bedY-8],[x1,topY],[x0,topY]],grad(x0,0,x1,0,[[0,'#168f91'],[.48,'#43cdbc'],[1,'#187e82']]),'#83f3db',1);
+ poly([[x1,bedY-8],[x1+depth,bedY-22],[x1+depth,topY-14],[x1,topY]],'#106568','#50cbb9',1);
+ for(let y=topY+4;y<bedY-8;y+=4){line(x0+2,y,x1-2,y,'#073e4277',1);line(x1+2,y,x1+depth-2,y-13,'#0b383caa',.8);}
+ poly([[x0,topY],[x1,topY],[x1+depth,topY-14],[x0+depth,topY-14]],'#72ddc9','#adffe8',1.5);
+ for(let i=0;i<7;i++)line(x0+4+i*22,topY-1,x0+24+i*22,topY-13,'#1b8c89',1.1);
+ if(status==='printing'){ctx.save();ctx.shadowColor='#70ffdc';ctx.shadowBlur=8;line(Math.min(nozzleX,465),nozzleY,Math.max(320,nozzleX-17),nozzleY,'#b7ffe3',2);ctx.restore();}
+ // Front crossbar and toolhead: the nozzle visibly moves over the growing part.
+ rect(215,railY-7,355,12,grad(0,railY-7,0,railY+5,[[0,'#79858d'],[.5,'#303b44'],[1,'#0d1822']]),3,'#82909a');
+ line(227,railY-4,558,railY-4,'#b8c4c6',1.2);
+ ctx.beginPath();ctx.moveTo(500,151);ctx.bezierCurveTo(560,169,nozzleX+66,railY-65,nozzleX,railY-31);ctx.strokeStyle='#101822';ctx.lineWidth=10;ctx.stroke();ctx.lineWidth=2;ctx.strokeStyle='#79b8b9';ctx.stroke();
+ head(nozzleX,nozzleY-43,palette[moving%4],1,status==='printing');
+ // Dark aluminium extrusions, corner accents, fasteners, feet and glass highlights.
+ for(const [x,y,w,h] of [[179,99,416,20],[179,100,19,369],[576,100,19,369],[179,449,416,20]]){rect(x,y,w,h,grad(x,y,x+w,y+h,[[0,'#53636c'],[.23,'#25323c'],[.65,'#111b24'],[1,'#43525c']]),3,'#75818a');}
+ for(const [x,y] of [[189,108],[585,108],[189,459],[585,459]]){rect(x-8,y-8,16,16,'#bf5b49',3,'#ed9378');circle(x,y,2.4,'#26323a');}
+ poly([[596,101],[694,48],[694,65],[596,119]],'#293743','#6e7c84');
+ poly([[595,449],[694,396],[694,413],[595,469]],'#26343d','#69767d');
+ rect(195,475,29,8,'#111b22',3);rect(554,475,29,8,'#111b22',3);
+ line(386,120,386,443,'#cedfe61f',2);rect(379,261,8,39,'#9aaab0aa',2);rect(392,261,8,39,'#9aaab0aa',2);
+ line(205,123,238,123,'#ffffff28',2);line(204,123,204,182,'#ffffff30',2);
+ rect(304,452,163,13,'#0b151d',3);rect(310,456,63,5,'#31484e',2);rect(310,456,63*p,5,'#63ddbf',2);
+ ctx.font='600 12px system-ui';ctx.fillStyle='#92aab1';ctx.textAlign='center';ctx.fillText('CORE XY',386,496);
+ }
+}
+if(!customElements.get('mirador-printer-scene'))customElements.define('mirador-printer-scene',MiradorPrinterScene);
+
 const printerCss=`
 :host{display:block;color:var(--primary-text-color,#eaf1f7);font:14px/1.35 system-ui,sans-serif;--surface:var(--ha-card-background,var(--card-background-color,#151e28));--edge:var(--divider-color,#8198a940);--muted:var(--secondary-text-color,#a0acb9);--accent:var(--primary-color,#53aee6)}*{box-sizing:border-box}ha-card{display:block;container-type:inline-size;background:var(--surface);border:1px solid var(--ha-card-border-color,var(--edge));border-radius:var(--ha-card-border-radius,17px);padding:11px;overflow:hidden}header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}h2{font-size:17px;margin:0;font-weight:700}button{font:inherit;color:inherit;cursor:pointer;background:var(--surface);border:1px solid var(--edge);border-radius:9px;padding:6px 9px}button:focus-visible{outline:2px solid var(--accent)}.power{font-size:12px;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:4px}.power ha-icon{--mdc-icon-size:16px}.hero{position:relative;min-height:180px;aspect-ratio:1.75;background:radial-gradient(ellipse at 68% 47%,#324254,#101923 68%);border-radius:13px;overflow:hidden;isolation:isolate;color:#f0f3f5}.hero [hidden]{display:none!important}.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .6s ease}.hero .placeholder{position:absolute;inset:0;display:grid;place-items:center;opacity:.65}.hero .placeholder ha-icon{--mdc-icon-size:120px;color:#90b3cc}.hero:not([data-status=printing]) img{filter:saturate(.85)}.hero[data-status=off] img{filter:brightness(.37) saturate(.16)}.hero[data-status=idle] img{filter:brightness(.79) saturate(.75)}.hero[data-status=paused] img{filter:brightness(.77) saturate(.7)}.hero[data-status=unknown] img{filter:brightness(.45) saturate(.2)}.hero:after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#07101990,transparent 35%,transparent 57%,#081018c9)}.hero[data-status=printing] .scan{position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(to bottom,transparent 43%,#56dab62a 49%,#58e2be65 50%,transparent 52%);background-size:100% 160%;animation:printerScan 5s linear infinite;opacity:.55}.hero[data-status=heating] .scan{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 70%,#eeb05533,transparent 60%);animation:warmth 2s ease-in-out infinite alternate}.badge{position:absolute;z-index:2;top:10px;left:10px;display:flex;align-items:center;gap:5px;border:1px solid color-mix(in srgb,var(--state),transparent 25%);color:var(--state);background:#121c28e9;border-radius:20px;padding:5px 9px;font-size:12px;font-weight:700;box-shadow:0 2px 6px #0005}.badge ha-icon{--mdc-icon-size:16px}.job{position:absolute;z-index:2;bottom:10px;left:10px;right:10px;display:grid;gap:6px}.jobline{display:flex;justify-content:space-between;align-items:end;gap:8px}.file{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70%}.progress{font-size:24px;line-height:1;font-weight:800;letter-spacing:-.03em;color:#eef6f4}.track{height:6px;border-radius:7px;background:#d1dee644;overflow:hidden}.track span{display:block;height:100%;background:var(--state);border-radius:7px;transition:width .5s}.track[hidden]{display:none}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(90px,100%),1fr));gap:6px;margin-top:8px}.metric{border:1px solid var(--edge);border-radius:10px;padding:7px;min-width:0}.metric small{display:flex;align-items:center;gap:4px;color:var(--muted);font-size:10px;white-space:nowrap}.metric ha-icon{--mdc-icon-size:14px}.metric strong{display:block;font-size:16px;line-height:1.2;margin-top:3px;white-space:nowrap;font-variant-numeric:tabular-nums}.metric em{font-size:10px;font-style:normal;color:var(--muted);white-space:nowrap}.toolbank{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(96px,100%),1fr));gap:6px;margin:8px 0 0}.tool{--heater:#efb16b;position:relative;border:1px solid var(--edge);border-radius:10px;padding:7px 6px 6px;min-width:0;display:grid;grid-template-columns:26px minmax(0,1fr);gap:5px;align-items:center;background:color-mix(in srgb,var(--surface),var(--accent) 4%)}.tool[data-selected=true]{border:1px solid #53d5a8;background:color-mix(in srgb,var(--surface),#53d5a8 13%)}.tool[data-warming=true] .nozzle{color:var(--heater);filter:drop-shadow(0 0 6px #ffae62aa)}.nozzle{color:var(--muted);display:grid;place-items:center;position:relative}.nozzle ha-icon{--mdc-icon-size:27px}.led{position:absolute;width:7px;height:7px;top:0;right:0;border-radius:50%;background:var(--led);box-shadow:0 0 6px var(--led)}.tool strong{font-size:15px;display:block;font-variant-numeric:tabular-nums;white-space:nowrap}.tool small{font-size:10px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tool .heatbar{grid-column:1/-1;height:3px;background:var(--edge);border-radius:4px;overflow:hidden}.heatbar span{display:block;height:100%;background:var(--heater);border-radius:4px}.cameras{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.cameras button{display:flex;gap:5px;align-items:center;font-size:12px;flex:1;justify-content:center}.cameras ha-icon{--mdc-icon-size:17px}.empty{color:var(--muted);font-size:12px}@keyframes printerScan{from{background-position:0 -80%}to{background-position:0 160%}}@keyframes warmth{to{opacity:.3}}${motionRules(`.scan{animation:none!important}.hero img,.track span{transition:none}`)}@media(max-width:420px){.hero{aspect-ratio:1.45;min-height:160px}.toolbank{grid-template-columns:repeat(auto-fit,minmax(71px,1fr))}.tool{grid-template-columns:20px 1fr;padding:6px 4px;gap:3px}.nozzle ha-icon{--mdc-icon-size:20px}.tool strong{font-size:13px}.metric strong{font-size:14px}.progress{font-size:21px}}
 .printer-top{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:10px;align-items:stretch}.printer-top:not(:has(.cameras button)){grid-template-columns:1fr}.printer-top .hero{aspect-ratio:auto;min-height:290px}.printer-top .cameras{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:8px;margin:0;min-width:0}.printer-top .cameras:has(button:only-child){grid-template-rows:1fr}.cameras button{position:relative;display:grid;place-items:center;overflow:hidden;padding:0;min-height:115px;isolation:isolate;border-radius:12px;background:#14212b;color:#e9f4f7}.cam-image{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover}.cam-image[hidden]{display:none}.cam-placeholder{display:grid;justify-items:center;gap:4px;padding:12px;color:#a7bac7;font-size:11px;text-align:center}.cam-placeholder[hidden]{display:none}.cam-placeholder ha-icon{--mdc-icon-size:30px}.cam-label{position:absolute;z-index:2;bottom:0;left:0;right:0;padding:16px 8px 7px;background:linear-gradient(transparent,#07131bd9);font-size:11px;text-align:left;font-weight:650}.cam-label ha-icon{--mdc-icon-size:14px;margin-right:4px}.job{bottom:12px;left:12px;right:12px;gap:8px}.jobline{align-items:center}.progress{font-size:clamp(28px,5vw,47px);color:#e8fff7;text-shadow:0 2px 8px #000b}.jobtimes{display:flex;gap:8px;flex-wrap:wrap}.jobtime{padding:7px 10px;background:#0a1823df;border:1px solid #ffffff27;border-radius:9px;min-width:0;flex:1}.jobtime small{color:#b4cad5;display:block;font-size:10px}.jobtime strong{display:block;font-size:clamp(16px,2.4vw,25px);white-space:nowrap;line-height:1.15;font-variant-numeric:tabular-nums}.hero[data-status=printing] .badge ha-icon{animation:printerPulse 1.8s ease-in-out infinite}.hero[data-status=printing] .track span{background:repeating-linear-gradient(110deg,#3ab99b 0 12px,#8cf5d8 12px 23px);background-size:46px 100%;animation:printerFlow 1.6s linear infinite}.hero[data-status=printing] .scan{opacity:.75}.hero[data-status=printing] .badge{box-shadow:0 0 14px #52d5ae55}.piece-link{margin-top:8px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px}.piece-link[hidden]{display:none!important}.piece-link ha-icon{--mdc-icon-size:16px}@keyframes printerPulse{50%{opacity:.45;transform:scale(.85)}}@keyframes printerFlow{to{background-position:46px 0}}${motionRules(`.hero .badge ha-icon,.hero .track span{animation:none!important}`)}@container(max-width:600px){.printer-top{grid-template-columns:minmax(0,1fr)}.printer-top .hero{min-height:210px;aspect-ratio:1.4}.printer-top .cameras{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}.cameras button{min-height:100px;aspect-ratio:1.65}.jobtime strong{font-size:18px}.progress{font-size:34px}}
+
+.printer-top{align-items:start;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)}
+.printer-top:not(:has(.cam-frame)){grid-template-columns:minmax(0,1fr)}
+.printer-top .hero{display:flex;flex-direction:column;aspect-ratio:auto;min-height:0;background:#101b24}
+.hero:after{display:none}.printer-picture{position:relative;aspect-ratio:1400/788;overflow:hidden;background:radial-gradient(ellipse,#314450,#101923);isolation:isolate}
+.hero .printer-picture img{object-fit:contain;inset:0}.hero .placeholder{inset:0}.hero .scan{display:none!important}
+.printer-picture mirador-printer-scene{position:absolute;inset:0;display:block}.printer-picture mirador-printer-scene[hidden]{display:none}
+.printer-power-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}.printer-power-button{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--edge);border-radius:8px;background:var(--secondary-background-color,#23343c);color:var(--primary-text-color,#e4f0f3);padding:7px 10px;font-size:12px;cursor:pointer}.printer-power-button[hidden]{display:none}.printer-power-button:disabled{opacity:.5;cursor:default}.printer-power-button ha-icon{--mdc-icon-size:16px}.printer-power-feedback:empty{display:none}.printer-power-feedback{font-size:12px;padding:3px 0 7px;color:var(--secondary-text-color,#9baeb8)}
+.scene-label{position:absolute;right:9px;bottom:7px;z-index:2;border-radius:6px;padding:4px 7px;background:#0a1c24dc;color:#b9d1d6;font-size:10px;pointer-events:none}
+.hero .job{position:relative;inset:auto;padding:10px 12px 12px;min-height:0;background:#101b24}.hero .job:empty{display:none}.hero .badge{top:8px;left:8px}
+.printer-top .cameras{display:grid;grid-template-rows:none;grid-auto-rows:auto;gap:8px;margin:0;min-width:0}
+.cam-frame{position:relative;min-width:0;overflow:hidden;border:1px solid var(--edge);border-radius:11px;background:#14212b;color:#e9f4f7}
+.cam-frame .cam-live{display:block;width:100%;min-width:0}.cam-live:empty{display:none}.cam-live>hui-picture-entity-card{display:block;width:100%;min-width:0}
+.cam-frame .cam-fallback{display:grid;place-items:center;position:relative;width:100%;min-width:0;aspect-ratio:16/9;border:0;border-radius:0;padding:0;overflow:hidden;background:#14212b;color:#e9f4f7}.cam-frame .cam-fallback[hidden]{display:none}
+.cam-frame .cam-image{object-fit:contain}.cam-frame .cam-label{position:relative;display:flex;justify-content:space-between;align-items:center;padding:6px 9px;background:#14212b;gap:5px}.cam-mode{font-size:10px;color:#a6c4ca;font-weight:400}
+@container(max-width:600px){.printer-top{grid-template-columns:minmax(0,1fr)}.printer-top .hero{min-height:0;aspect-ratio:auto}.printer-top .cameras{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}.printer-top .cameras:has(.cam-frame:only-child){grid-template-columns:minmax(0,1fr)}.cam-frame .cam-fallback{min-height:0}}
+@container(max-width:330px){.printer-top .cameras{grid-template-columns:1fr}}
 ${integratedCardCSS}
 `;
 class MiradorPrinter extends HTMLElement{
@@ -1733,20 +1830,90 @@ class MiradorPrinter extends HTMLElement{
  static getStubConfig(){return {type:'custom:mirador-printer-card',title:'Impresora 3D',items:[]};}
  getCardSize(){return 5;}
  getGridOptions(){return {columns:12,min_columns:6,rows:'auto'};}
- setConfig(c){this._c=normalizePrinter(c);setMotion(this,c.motion);this._sig='';this._src='';this._camKey='';this.shadowRoot.innerHTML=`<style>${printerCss}</style><ha-card><header><h2>${esc(this._c.title)}</h2><span class="power" data-power></span></header><div class="printer-top"><div class="hero" data-status="unknown"><span class="placeholder"><ha-icon icon="mdi:printer-3d-nozzle"></ha-icon></span><img alt="" hidden><span class="scan" aria-hidden="true"></span><span class="badge" data-badge></span><div class="job" data-job></div></div><div class="cameras" data-cameras></div></div><div class="metrics" data-metrics></div><div class="toolbank" data-tools></div><button class="piece-link" data-piece hidden><ha-icon icon="mdi:cube-outline"></ha-icon>Ver pieza</button></ha-card>`;this._update();}
+ setConfig(c){this._c=normalizePrinter(c);setMotion(this,c.motion);this._sig='';this._src='';this._camKey='';this._camGeneration=(this._camGeneration||0)+1;this._camPending=null;this.shadowRoot.innerHTML=`<style>${printerCss}</style><ha-card><header><h2>${esc(this._c.title)}</h2><div class="printer-power-actions"><span class="power" data-power></span><button type="button" class="printer-power-button" data-power-control hidden></button></div></header><div class="printer-power-feedback" role="status" data-power-feedback></div><div class="printer-top"><div class="hero" data-status="unknown"><div class="printer-picture"><span class="placeholder"><ha-icon icon="mdi:printer-3d-nozzle"></ha-icon></span><img alt="" hidden><mirador-printer-scene hidden></mirador-printer-scene><span class="scene-label" hidden>Simulación visual</span><span class="badge" data-badge></span></div><div class="job" data-job></div></div><div class="cameras" data-cameras></div></div><div class="metrics" data-metrics></div><div class="toolbank" data-tools></div><button class="piece-link" data-piece hidden><ha-icon icon="mdi:cube-outline"></ha-icon>Ver pieza</button></ha-card>`;this._update();}
  set hass(h){this._hass=h;this._update();}
- connectedCallback(){this._sig='';this._update();}
+ connectedCallback(){this._motionMedia=window.matchMedia?.('(prefers-reduced-motion: reduce)');this._motionChange=()=>{this._sig='';this._update();};this._motionMedia?.addEventListener?.('change',this._motionChange);this._sig='';this._update();}
+ disconnectedCallback(){this._motionMedia?.removeEventListener?.('change',this._motionChange);this._camGeneration=(this._camGeneration||0)+1;this._camPending=null;this._camKey='';}
  _info(id){if(this.preview||controlsLocked(this)||!this._hass?.states?.[id])return;this.dispatchEvent(new CustomEvent('hass-more-info',{detail:{entityId:id},bubbles:true,composed:true}));}
- _update(){if(!this._c)return;const states=this._hass?.states||{},m=printerModel(this._c,states);this._updateCameras(m,states);const sig=JSON.stringify(m);if(sig===this._sig)return;this._sig=sig;const r=this.shadowRoot,c=m.c,hero=r.querySelector('.hero');if(!hero)return;const [status,color,icon]=PRINT_STATUS[m.status];hero.dataset.status=m.status;hero.style.setProperty('--state',color);const badge=r.querySelector('[data-badge]');badge.innerHTML=`<ha-icon icon="${icon}"></ha-icon>${esc(status)}`;const power=r.querySelector('[data-power]');power.innerHTML=c.power?`<ha-icon icon="mdi:lightning-bolt"></ha-icon>${watts(m.power)}`:'';
- let src=(m.status==='off'?c.image_off:m.status==='printing'?c.image_printing:null)||c.image||c.image_off||c.image_printing||DEFAULT_PRINTER_ART;if(this.preview&&typeof this.previewArt==='string'&&/^data:image\/(png|jpeg|webp);base64,/.test(this.previewArt))src=this.previewArt;
- if(src!==this._src||(src.startsWith('media-source://')&&!this._mediaRequested&&this._hass?.callWS)){this._src=src;this._mediaRequested=!!this._hass?.callWS;const img=hero.querySelector('img'),placeholder=hero.querySelector('.placeholder');img.hidden=true;placeholder.hidden=false;const assign=url=>{if(this._src!==src||!url)return;img.onload=()=>{img.hidden=false;placeholder.hidden=true;};img.onerror=()=>{img.hidden=true;placeholder.hidden=false;};img.src=url;};if(src.startsWith('media-source://'))this._hass?.callWS?.({type:'media_source/resolve_media',media_content_id:src}).then(v=>assign(this._hass.hassUrl?this._hass.hassUrl(v.url):v.url)).catch(()=>{});else if(src)assign(src);}
+ _syncPowerControl(){
+  const button=this.shadowRoot.querySelector('[data-power-control]');if(!button)return;
+  const c=this._c,cmd=printerPowerCommand(c,this._hass?.states||{});
+  if(this._pendingPower&&(!cmd||cmd.entity!==this._pendingPower.entity||cmd.previous!==this._pendingPower.previous))this._pendingPower=null;
+  button.hidden=c?.power_control!==true||!c.power_switch?.startsWith('switch.');
+  button.disabled=!!(this.preview||controlsLocked(this)||!cmd||this._powerBusy||this._pendingPower||typeof this._hass?.callService!=='function');
+  button.innerHTML='<ha-icon icon="mdi:power"></ha-icon>'+(cmd?cmd.service==='turn_on'?'Encender':'Apagar':'Sin conexión');
+  button.title=controlsLocked(this)?'Mandos bloqueados':cmd?'Requiere confirmación':'Estado del enchufe no disponible';
+  button.onclick=()=>this._confirmPower();
+ }
+ async _confirmPower(){
+  const c=this._c,h=this._hass,cmd=printerPowerCommand(c,h?.states||{});
+  if(this.preview||controlsLocked(this)||!cmd||this._powerBusy||this._pendingPower||typeof h?.callService!=='function')return;
+  const model=printerModel(c,h.states),off=cmd.service==='turn_off';
+  const warning=off?(['printing','paused','heating'].includes(model.status)?'\n\nLa impresora está imprimiendo, en pausa o calentando. Cortar la alimentación interrumpirá el trabajo y la refrigeración.': '\n\nComprueba que la impresora ha terminado y se ha enfriado antes de cortar la alimentación.'): '';
+  if(!window.confirm((off?'¿Apagar la impresora 3D?':'¿Encender la impresora 3D?')+warning))return;
+  const current=printerPowerCommand(this._c,this._hass?.states||{});
+  if(this.preview||controlsLocked(this)||this._c!==c||!current||current.entity!==cmd.entity||current.previous!==cmd.previous||this._powerBusy||this._pendingPower||printerModel(c,this._hass.states).status!==model.status)return;
+  this._powerBusy=true;this._pendingPower=cmd;this._syncPowerControl();
+  const feedback=this.shadowRoot.querySelector('[data-power-feedback]');if(feedback)feedback.textContent='';
+  try{await this._hass.callService('switch',cmd.service,{entity_id:cmd.entity});if(feedback)feedback.textContent='Orden enviada al enchufe.';}
+  catch{this._pendingPower=null;if(feedback)feedback.textContent='No se pudo enviar la orden al enchufe.';}
+  finally{this._powerBusy=false;this._syncPowerControl();setTimeout(()=>{if(this._pendingPower===cmd){this._pendingPower=null;this._syncPowerControl();}},10000);}
+ }
+ _update(){if(!this._c)return;const states=this._hass?.states||{},m=printerModel(this._c,states);this._syncPowerControl();this._updateCameras(m,states);const sig=JSON.stringify(m);if(sig===this._sig)return;this._sig=sig;const r=this.shadowRoot,c=m.c,hero=r.querySelector('.hero');if(!hero)return;const [status,color,icon]=PRINT_STATUS[m.status];hero.dataset.status=m.status;hero.style.setProperty('--state',color);const badge=r.querySelector('[data-badge]');badge.innerHTML=`<ha-icon icon="${icon}"></ha-icon>${esc(status)}`;const power=r.querySelector('[data-power]');power.innerHTML=c.power?`<ha-icon icon="mdi:lightning-bolt"></ha-icon>${watts(m.power)}`:'';
+ const scene=hero.querySelector('mirador-printer-scene'),label=hero.querySelector('.scene-label'),picture=hero.querySelector('img'),placeholder=hero.querySelector('.placeholder');
+ const motion=this.getAttribute?.('data-mirador-motion');const allowMotion=motion!=='off'&&(motion==='on'||!this._motionMedia?.matches);
+ const customAnimation=m.status==='printing'&&allowMotion&&!!c.image_printing;
+ const animated=['printing','paused'].includes(m.status)&&!c.image_printing;
+ scene.hidden=!animated;label.hidden=!(animated||customAnimation);scene.setModel(animated?m:{...m,status:'off'},this.getAttribute?.('data-mirador-motion'));
+ if(animated){picture.hidden=true;placeholder.hidden=true;this._src='';}
+ let src=(m.status==='off'?c.image_off:customAnimation?c.image_printing:null)||c.image||c.image_off||DEFAULT_PRINTER_ART;if(this.preview){const art=customAnimation?this.previewPrintingArt||this.previewArt:this.previewArt;if(typeof art==='string'&&/^data:image\/(png|jpeg|webp|gif);base64,/.test(art))src=art;}
+ if(!animated&&(src!==this._src||(src.startsWith('media-source://')&&!this._mediaRequested&&this._hass?.callWS))){this._src=src;this._mediaRequested=!!this._hass?.callWS;const img=hero.querySelector('img'),placeholder=hero.querySelector('.placeholder');img.hidden=true;placeholder.hidden=false;const assign=url=>{if(this._src!==src||!url)return;img.onload=()=>{if(this._src!==src)return;img.hidden=false;placeholder.hidden=true;};img.onerror=()=>{if(this._src!==src)return;img.hidden=true;placeholder.hidden=false;};img.src=url;};if(src.startsWith('media-source://'))this._hass?.callWS?.({type:'media_source/resolve_media',media_content_id:src}).then(v=>assign(this._hass.hassUrl?this._hass.hassUrl(v.url):v.url)).catch(()=>{});else if(src)assign(src);}
  const job=r.querySelector('[data-job]');const eta=(printerETA(m.eta)!=='—'?m.eta:null)||(m.status==='printing'&&m.time!==null?new Date(Date.now()+m.time*60000).toISOString():null);const timings=m.showJob&&(c.time_left||c.eta)?`<div class="jobtimes">${c.time_left?`<span class="jobtime"><small>Tiempo restante</small><strong>${esc(printerMinutes(m.time))}</strong></span>`:''}${c.eta||m.time!==null?`<span class="jobtime"><small>Fin previsto</small><strong>${esc(printerETA(eta))}</strong></span>`:''}</div>`:'';job.innerHTML=m.showJob?`<div class="jobline"><span class="file">${esc(m.filename||'Trabajo actual')}</span>${c.progress?`<strong class="progress">${m.progress===null?'—':fmt.format(m.progress)+'%'}</strong>`:''}</div>${m.progress!==null?`<div class="track"><span style="width:${m.progress}%"></span></div>`:''}${timings}`:'';
  const metric=(label,icon,value,secondary='')=>`<div class="metric"><small><ha-icon icon="${icon}"></ha-icon>${esc(label)}</small><strong>${esc(value)}</strong>${secondary?`<em>${esc(secondary)}</em>`:''}</div>`;
  const temp=(value,target)=>reading(value,'°C'),goal=(v,configured)=>configured?'Objetivo '+reading(v,'°C'):'';
  r.querySelector('[data-metrics]').innerHTML=[c.bed?metric('Cama','mdi:heating-coil',temp(m.bed,m.bed_target),goal(m.bed_target,c.bed_target)):'',c.chamber?metric('Recinto','mdi:thermometer',temp(m.chamber,m.chamber_target),goal(m.chamber_target,c.chamber_target)):'',m.showJob&&c.layer?metric('Capa','mdi:layers-triple',m.layer===null?'—':fmt.format(m.layer)+(m.totalLayer===null?'':' / '+fmt.format(m.totalLayer))):'',m.status==='printing'&&c.speed?metric('Velocidad','mdi:speedometer',reading(m.speed,'mm/s')):''].join('');
  r.querySelector('[data-tools]').innerHTML=m.items.map(i=>`<div class="tool" data-selected="${i.selected}" data-warming="${i.heater!==null&&i.heater>0}" title="${esc(i.selected?'Herramienta activa':i.heater!==null&&i.heater>0?'Calentador activo':i.name)}"><span class="nozzle"><ha-icon icon="mdi:printer-3d-nozzle"></ha-icon>${i.color?`<span class="led" style="--led:${i.color}"></span>`:''}</span><span><small>${esc(i.name)}${i.selected?' · Activo':''}</small><strong>${esc(reading(i.actual,'°'))}</strong><small>${i.targetConfigured?'Obj. '+esc(reading(i.target,'°')):''}</small></span>${i.heater!==null?`<div class="heatbar" title="Calentador ${i.heater}%"><span style="width:${i.heater}%"></span></div>`:''}</div>`).join('');
  const piece=r.querySelector('[data-piece]');piece.hidden=!c.thumbnail||!m.showJob;preventControl(this,piece);piece.onclick=()=>this._info(c.thumbnail);}
- _updateCameras(m,states){const cams=this.shadowRoot.querySelector('[data-cameras]');if(!cams)return;const entries=[['camera','Vista general'],['camera_detail','Detalle']].filter(([k])=>m.c[k]).map(([k,label])=>{const id=m.c[k],state=states[id],picture=state?.attributes?.entity_picture;const available=m.status!=='off'&&known(state)&&state.state!=='off';const path=available&&typeof picture==='string'&&picture.startsWith('/api/camera_proxy/')&&!picture.includes('\\')?picture:null;return {id,label,path,available};});const key=JSON.stringify([m.status==='off',entries]);if(key!==this._camKey){this._camKey=key;cams.innerHTML=entries.map(e=>`<button data-info="${esc(e.id)}" aria-label="${esc(e.label)}"><img class="cam-image" alt="" hidden><span class="cam-placeholder"><ha-icon icon="mdi:cctv"></ha-icon>${m.status==='off'?'Impresora apagada':e.path?'Cargando imagen':'Sin señal'}</span><span class="cam-label"><ha-icon icon="mdi:cctv"></ha-icon>${esc(e.label)}</span></button>`).join('');cams.querySelectorAll('button').forEach(el=>{preventControl(this,el);el.onclick=()=>this._info(el.dataset.info);});this._camTick=-1;}const tick=Math.floor(Date.now()/15000);if(tick===this._camTick)return;this._camTick=tick;entries.forEach((e,i)=>{if(!e.path)return;const el=cams.children[i],img=el.querySelector('img'),placeholder=el.querySelector('.cam-placeholder');img.onload=()=>{img.hidden=false;placeholder.hidden=true;};img.onerror=()=>{img.hidden=true;placeholder.hidden=false;placeholder.lastChild.textContent='Sin imagen';};img.src=e.path+(e.path.includes('?')?'&':'?')+'_v='+tick;});}
+ _updateCameras(m,states){
+  const cams=this.shadowRoot.querySelector('[data-cameras]');if(!cams)return;
+  const entries=[['camera','Vista general'],['camera_detail','Detalle']].filter(([k])=>validId(m.c[k])).map(([k,label])=>{
+   const id=m.c[k],state=states[id],picture=state?.attributes?.entity_picture;
+   const available=m.status!=='off'&&known(state)&&state.state!=='off';
+   const path=available&&typeof picture==='string'&&/^\/api\/(camera_proxy|image_proxy)\//.test(picture)&&safeImagePath(picture)?picture:null;
+   return {id,label,path,available,native:available&&id.startsWith('camera.')&&!this.preview};
+  });
+  const key=JSON.stringify([m.status==='off',m.c.camera_view,controlsLocked(this),entries.map(({path,...e})=>e)]);
+  if(key!==this._camKey){
+   this._camKey=key;this._camGeneration=(this._camGeneration||0)+1;this._camPending=null;this._camRetryAt=0;this._camTick=-1;
+   cams.innerHTML=entries.map(e=>`<div class="cam-frame"><div class="cam-live"></div><button class="cam-fallback" data-info="${esc(e.id)}" aria-label="${esc(e.label)}"><img class="cam-image" alt="" hidden><span class="cam-placeholder"><ha-icon icon="mdi:cctv"></ha-icon><span>${m.status==='off'?'Impresora apagada':e.native?'Conectando cámara…':e.path?'Cargando imagen':'Sin señal'}</span></span></button><span class="cam-label"><span><ha-icon icon="mdi:cctv"></ha-icon>${esc(e.label)}</span><span class="cam-mode"></span></span></div>`).join('');
+   cams.querySelectorAll('button').forEach(el=>{preventControl(this,el);el.onclick=()=>this._info(el.dataset.info);});
+  }
+  const tick=Math.floor(Date.now()/15000);
+  entries.forEach((e,i)=>{
+   const el=cams.children[i],live=el.querySelector('.cam-live'),fallback=el.querySelector('.cam-fallback'),mode=el.querySelector('.cam-mode');
+   if(live.firstElementChild){live.firstElementChild.hass=this._hass;return;}
+   if(!e.path)return;const img=fallback.querySelector('img'),placeholder=fallback.querySelector('.cam-placeholder');
+   if(tick!==this._camTick||!img.getAttribute('src')){
+    img.onload=()=>{if(!el.isConnected||live.firstElementChild)return;img.hidden=false;placeholder.hidden=true;mode.textContent='Imagen actualizada';};
+    img.onerror=()=>{if(!el.isConnected||live.firstElementChild)return;img.hidden=true;placeholder.hidden=false;placeholder.querySelector('span').textContent='Sin imagen';mode.textContent='';};
+    img.src=e.path+(e.path.includes('?')?'&':'?')+'_v='+tick;
+   }
+  });
+  this._camTick=tick;
+  if(this.preview||!this.isConnected||this._hass?.connected===false||this._hass?.connection?.connected===false||!window.loadCardHelpers||this._camPending||Date.now()<(this._camRetryAt||0))return;
+  const missing=entries.map((e,i)=>({e,el:cams.children[i]})).filter(({e,el})=>e.native&&!el.querySelector('.cam-live').firstElementChild);
+  if(!missing.length)return;
+  const gen=this._camGeneration,token={};this._camPending=token;
+  Promise.resolve().then(()=>window.loadCardHelpers()).then(helpers=>{
+   if(gen!==this._camGeneration||!this.isConnected)return;
+   for(const {e,el} of missing){
+    if(!el.isConnected||gen!==this._camGeneration)continue;const live=el.querySelector('.cam-live');
+    if(live.firstElementChild)continue;
+    try{const locked=controlsLocked(this);const card=helpers.createCardElement({type:'picture-entity',entity:e.id,camera_view:m.c.camera_view,aspect_ratio:'16:9',fit_mode:'contain',show_name:false,show_state:false,tap_action:{action:locked?'none':'more-info'},hold_action:{action:'none'},double_tap_action:{action:'none'}});card.hass=this._hass;live.replaceChildren(card);el.querySelector('.cam-fallback').hidden=true;el.querySelector('.cam-mode').textContent=m.c.camera_view==='live'?'Modo directo':'Automática';}catch{this._camRetryAt=Date.now()+10000;}
+   }
+  }).catch(()=>{this._camRetryAt=Date.now()+10000;}).finally(()=>{if(this._camPending===token)this._camPending=null;});
+ }
+
 
 }
 

@@ -1,5 +1,13 @@
 # Cambios
 
+## 0.37.5-preview — impresora 3D (28 de diciembre de 2026)
+
+- Simulación visual CoreXY del cabezal y la pieza por capas, vinculada al progreso real; pausa y preferencias de movimiento respetadas. No representa coordenadas ni geometría reales.
+- Imagen completa sin recortes, proporción constante 1400:788 y progreso/tiempos separados de la imagen. Admite GIF personalizado solo mientras imprime.
+- Mando de alimentación opcional para una entidad switch: encender/apagar con confirmación, aviso al interrumpir una impresión, y bloqueo de mandos respetado. No se habilita automáticamente en configuraciones existentes.
+- Cámaras con reproductor nativo de HA en modo directo por defecto y alternativa de imagen actualizada, cuando el proveedor no admite directo. Sin recrear los reproductores al actualizar sensores.
+- 160 comprobaciones lógicas y 21 comprobaciones de navegador con cámaras simuladas. El vídeo real queda pendiente de prueba.
+
 ## 0.37.4-preview — anchura adaptable (27 de diciembre de 2026)
 
 - Panel principal sin límite fijo de anchura; las filas incompletas crecen hasta ocupar el espacio disponible, respetando la proporción preferida mientras cabe.

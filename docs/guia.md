@@ -30,7 +30,7 @@ Si ya usas otra edición, no la sobrescribas para probar esta. Usa una instancia
 | Luces encendidas | Solo luces activas, acción de apagado. |
 | Interruptores | Selección individual, imagen y estado. |
 | Plano 3D | Plantas, habitaciones, muros, muebles, dispositivos, imagen guía y editor visual. |
-| Impresora 3D | Estado, progreso, hora prevista/restante, temperaturas, cámaras, cabezales configurables e imagen personalizada. |
+| Impresora 3D | Estado, progreso, hora prevista/restante, temperaturas, cabezales configurables, imagen personalizada y animación ilustrativa del cabezal y de la pieza. Las cámaras usan modo directo nativo por defecto (requiere que el proveedor admita vídeo); se puede seleccionar Automática. |
 
 El asistente comienza sin entidades seleccionadas, ofrece búsqueda y sugerencias conservadoras. No asigna automáticamente mandos de puertas ni interruptores. Las operaciones de edición son borradores y solo se aplican si se guarda la tarjeta. No crea automatizaciones.
 
@@ -67,6 +67,10 @@ Comprobación visual realizada en Chrome local: maqueta ficticia con dos plantas
 
 ### Prueba de estabilidad en móvil
 Ejecuta `python3 tests/build_scroll_test.py` y abre `tests/scroll-browser.html` en un navegador. Simula 24 actualizaciones de estado con un contenedor de 390 × 660 px y verifica la identidad de la tarjeta y sus botones, la carga de fachada, el RGB, los eventos de pulsación corta/larga y la posición de desplazamiento. No conecta a Home Assistant ni ejecuta servicios reales. El ensayo no sustituye una prueba en iOS/Android físicos.
+
+## Alimentación de impresora 3D
+
+En el editor de la tarjeta, elige el enchufe en **Enchufe / alimentación** y activa **Permitir encender/apagar con confirmación**. Solo se permite una entidad switch con estado conocido; cada orden requiere confirmación. Al apagar una impresión activa se avisa de que se interrumpe el trabajo y la refrigeración. Las configuraciones existentes siguen en solo lectura hasta activar esta opción. La imagen fija, opcional de apagado y GIF personalizado se muestran en un marco de proporción 1400:788, sin recortes.
 
 ## Animaciones y accesibilidad
 
