@@ -1,5 +1,12 @@
 # Cambios
 
+## 0.37.6-preview — tamaños de impresora (28 de diciembre de 2026)
+
+- Corrige la anchura de la tarjeta de impresora: en pantallas amplias la selección Pequeña, Media, Grande y Completa se respeta aunque sea la única tarjeta de la sección. En móvil la tarjeta ocupa todo el ancho para mantener la legibilidad. El resto de módulos mantiene el ajuste flexible.
+- Selectores independientes de tamaño de la ilustración/GIF y cámaras: 100 %, 85 %, 70 % y 55 %. Conservan proporción, calidad original y el ancho de los sensores; disponibles en el editor de tarjeta independiente e integrada. Las configuraciones existentes conservan el tamaño de los medios al 100 %.
+- El editor de impresora refleja correctamente los valores predeterminados del vídeo y del mando opcional.
+- 161 pruebas lógicas, 27 comprobaciones de impresora (incluidas mediciones visuales de los tamaños y controles simulados) y 90 comprobaciones adaptables, sin conectar con dispositivos reales.
+
 ## 0.37.5-preview — impresora 3D (28 de diciembre de 2026)
 
 - Simulación visual CoreXY del cabezal y la pieza por capas, vinculada al progreso real; pausa y preferencias de movimiento respetadas. No representa coordenadas ni geometría reales.

@@ -10,7 +10,7 @@ Si Mirador te resulta útil, puedes apoyar voluntariamente su desarrollo con una
 
 Mirador reúne los dispositivos de Home Assistant en tarjetas visuales, con ilustraciones, animaciones, un plano interactivo y un asistente de configuración. Úsalo como un panel integrado o elige las tarjetas que necesites.
 
-> **0.37.5-preview** · Tarjeta de impresora con animación ilustrativa CoreXY, progreso por capas y modo directo nativo para las cámaras. Imagen/GIF de proporción constante y control de enchufe opcional con confirmación. Candidata local: queda por validar el vídeo con cámaras reales tras actualizar desde Marketplace.
+> **0.37.6-preview** · Tamaños independientes para la ilustración/GIF y las cámaras de la impresora, sin reducir sensores. Corregida la anchura de la tarjeta de impresora en Mirador principal. Mantiene el vídeo directo y el mando con confirmación. Candidata local, validada con datos simulados.
 
 ![Mirador: ejemplo de inicio integrado con energía, luces y equipos activos](docs/capturas/inicio.png)
 
@@ -53,7 +53,7 @@ Añade el repositorio como repositorio personalizado. En el menú de Mirador, ac
 **Antes:** guarda una copia de Home Assistant. Si ya tienes Mirador, exporta la configuración y conserva el recurso anterior; no cargues dos versiones a la vez.
 
 1. Copia `dist/mirador-dashboard.js` a `/config/www/mirador-dashboard/mirador-dashboard.js`.
-2. En Ajustes → Paneles de control → Recursos, registra `/local/mirador-dashboard/mirador-dashboard.js?v=0.37.5-preview` como módulo JavaScript (activa modo avanzado si fuera necesario).
+2. En Ajustes → Paneles de control → Recursos, registra `/local/mirador-dashboard/mirador-dashboard.js?v=0.37.6-preview` como módulo JavaScript (activa modo avanzado si fuera necesario).
 3. Recarga el navegador y añade **Mirador · Tarjeta principal** a un panel nuevo.
 4. Abre el asistente y selecciona las entidades. Comprueba los estados, unidades, cámaras y controles antes de habilitarlos.
 

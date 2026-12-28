@@ -19,6 +19,20 @@ try{
  card.remove();check(!staticScene.frame,'Sin animación residual al retirar la tarjeta');
  // The main dashboard must instantiate the identical independent class.
  states['switch.demo']=state('on');states['sensor.job']=state('printing');const main=document.createElement('mirador-main-card');main.setConfig({type:'custom:mirador-main-card',sections:[{id:'printer',name:'Impresora 3D',cards:[cfg]}]});main.hass=hass();fixture.append(main);await sleep(200);const child=main.shadowRoot.querySelector('mirador-printer-card');check(child?.constructor===customElements.get('mirador-printer-card'),'Modo integrado usa exactamente la misma tarjeta');check(!child.shadowRoot.querySelector('mirador-printer-scene').hidden,'Animación disponible en modo integrado');check(physicalCalls===0,'Sin órdenes a dispositivos reales');
+ // Width controls measured in pixels for integrated and standalone cards.
+ const widthHost=document.createElement('div');widthHost.style.width='1100px';fixture.append(widthHost);
+ const sized=document.createElement('mirador-printer-card');sized.preview=true;widthHost.append(sized);
+ const widths=async(extra={})=>{sized.setConfig({...cfg,...extra});sized.hass=hass();await sleep(50);const q=sized.shadowRoot;return ['.printer-picture','.cameras','.metrics'].map(sel=>q.querySelector(sel).getBoundingClientRect().width);};
+ const full=await widths(),medium=await widths({illustration_size:'85',printer_camera_size:'85'}),small=await widths({illustration_size:'55',printer_camera_size:'55'});
+ check(medium[0]<full[0]*.87&&medium[1]<full[1]*.87&&small[0]<medium[0]&&small[1]<medium[1]&&Math.abs(full[2]-small[2])<2,'Reducir ilustración y cámaras conserva ancho de sensores');
+ const independent=await widths({illustration_size:'70'});check(independent[0]<full[0]*.72&&Math.abs(independent[1]-full[1])<2,'Ilustración ajustable sin cambiar cámaras');
+ const independentCam=await widths({printer_camera_size:'70'});check(independentCam[1]<full[1]*.72&&Math.abs(independentCam[0]-full[0])<2,'Cámaras ajustables sin cambiar ilustración');
+ const hostMain=document.createElement('mirador-main-card');hostMain.preview=true;widthHost.append(hostMain);
+ const spanWidth=async(span)=>{hostMain.setConfig({sections:[{id:'p',name:'Impresora',cards:[{...cfg,span,illustration_size:'85',printer_camera_size:'70'}]}]});hostMain.hass=hass();await sleep(50);return hostMain.shadowRoot.querySelector('.printer-cell').getBoundingClientRect().width;};
+ const spans=[];for(const span of ['small','half','large','full'])spans.push(await spanWidth(span));check(spans.every((w,i)=>!i||w>spans[i-1]+10),'Cuatro anchuras distintas en tarjeta integrada');
+ const integrated=hostMain.shadowRoot.querySelector('mirador-printer-card');check(integrated.shadowRoot.querySelector('.cameras').dataset.size==='70','Opciones de medios llegan a tarjeta integrada');
+ widthHost.style.width='380px';const mobile=await widths({illustration_size:'85',printer_camera_size:'70'});check(mobile[0]<mobile[2]&&mobile[1]<mobile[2]&&sized.shadowRoot.querySelector('.printer-top').scrollWidth<=sized.shadowRoot.querySelector('.printer-top').clientWidth+1,'Móvil respeta tamaños sin desbordar');
+ widthHost.remove();
  const control=document.createElement('mirador-printer-card');const calls=[];let confirms=[],allow=false;
  const oldConfirm=window.confirm;window.confirm=msg=>{confirms.push(msg);return allow;};
  const mocked=()=>({...hass(),callService:(domain,service,data)=>{calls.push({domain,service,data});states['switch.demo']=state(service==='turn_off'?'off':'on');control.hass=mocked();return Promise.resolve();}});

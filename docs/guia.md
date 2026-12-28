@@ -68,6 +68,12 @@ Comprobación visual realizada en Chrome local: maqueta ficticia con dos plantas
 ### Prueba de estabilidad en móvil
 Ejecuta `python3 tests/build_scroll_test.py` y abre `tests/scroll-browser.html` en un navegador. Simula 24 actualizaciones de estado con un contenedor de 390 × 660 px y verifica la identidad de la tarjeta y sus botones, la carga de fachada, el RGB, los eventos de pulsación corta/larga y la posición de desplazamiento. No conecta a Home Assistant ni ejecuta servicios reales. El ensayo no sustituye una prueba en iOS/Android físicos.
 
+## Tamaños de impresora 3D
+
+Abre el editor de la tarjeta independiente, o el editor de Mirador → Secciones → Impresora 3D → selecciona la tarjeta. Configura **Tamaño de la ilustración y animación** y **Tamaño de las cámaras** por separado: Completo (100 %), Grande (85 %), Mediano (70 %) o Pequeño (55 %). Las imágenes mantienen sus proporciones; se reduce el tamaño de visualización, no la resolución de los archivos ni el tamaño de las temperaturas. En móvil se adapta la distribución.
+
+En la tarjeta principal, **Anchura** cambia el tamaño de toda la tarjeta de impresora en pantallas amplias. En móviles, la tarjeta ocupa el ancho disponible. Los tamaños de los medios pueden seguir ajustándose. Las tarjetas existentes conservan los medios al 100 % si no se elige otro tamaño.
+
 ## Alimentación de impresora 3D
 
 En el editor de la tarjeta, elige el enchufe en **Enchufe / alimentación** y activa **Permitir encender/apagar con confirmación**. Solo se permite una entidad switch con estado conocido; cada orden requiere confirmación. Al apagar una impresión activa se avisa de que se interrumpe el trabajo y la refrigeración. Las configuraciones existentes siguen en solo lectura hasta activar esta opción. La imagen fija, opcional de apagado y GIF personalizado se muestran en un marco de proporción 1400:788, sin recortes.
