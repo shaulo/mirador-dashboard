@@ -1,5 +1,12 @@
 # Cambios
 
+## 0.37.7-preview — distribución adaptable (28 de diciembre de 2026)
+
+- La sección con una sola tarjeta usa todo el ancho disponible; los tamaños ajustan el contenido interior.
+- La impresora redistribuye los medios y los datos en pantallas amplias, y se adapta a móvil sin reducir la legibilidad. Las opciones de cámara e ilustración permanecen independientes.
+- Revisión de luces, clima, consumos, interruptores, cámaras, plano e Inicio: cuadrículas adaptables y filas completas; se evitan huecos y desbordamientos con nombres largos.
+- 275 comprobaciones responsive y 36 de impresora en navegador, con datos y servicios simulados.
+
 ## 0.37.6-preview — tamaños de impresora (28 de diciembre de 2026)
 
 - Corrige la anchura de la tarjeta de impresora: en pantallas amplias la selección Pequeña, Media, Grande y Completa se respeta aunque sea la única tarjeta de la sección. En móvil la tarjeta ocupa todo el ancho para mantener la legibilidad. El resto de módulos mantiene el ajuste flexible.

@@ -18,8 +18,8 @@
       "sha256": "63a20361e547bd1604d291716c339c21e13a66930db0a561c84e95d6bcf56ca1"
     },
     "CHANGELOG.md": {
-      "bytes": 5103,
-      "sha256": "8df74fa3f6412a4944c979c3f381de0511b5ffef237f00238fd4548c5d610dcc"
+      "bytes": 5749,
+      "sha256": "fea2b1b63a265e4fce414e3adbe4804c50c57d5fafc54db377d0948ee2c6e051"
     },
     "LICENSE": {
       "bytes": 35149,
@@ -30,8 +30,8 @@
       "sha256": "61d25cc8e36e67906e11e1c09a7e46e6c1fb8d9c8fdb1a4345d9f2101e371794"
     },
     "README.md": {
-      "bytes": 7361,
-      "sha256": "d1f73bf1a3e3fba147459b42f67acc5723abe900010ea95d6e430152bea6e043"
+      "bytes": 7435,
+      "sha256": "e17fc366f75bce417fbb6b45089bc16d1722793ab6d64a1ab3b480398f68cc55"
     },
     "SECURITY.md": {
       "bytes": 728,
@@ -42,8 +42,8 @@
       "sha256": "b346882d2a4487b2457572128bab1deda54f59b1ef0bb962b5070143940482fd"
     },
     "demo.html": {
-      "bytes": 2967120,
-      "sha256": "4c3c76daabc0564b071379c430c8622916527d12c6e7a33faef6780e11f4946c"
+      "bytes": 2971270,
+      "sha256": "bc3adc50383b3de86f0a74716508f856b52686973d234164a1e4864e3b4e4398"
     },
     "dist/assets/luces-mirador.jpg": {
       "bytes": 337992,
@@ -78,8 +78,8 @@
       "sha256": "e8f88f0093621734c3de7dd10ecef8919ee08b2715eb5ad91dc0b427a7d9a484"
     },
     "dist/mirador-dashboard.js": {
-      "bytes": 2951032,
-      "sha256": "18c1459a55df241169243ed097be0d9a231ed6b6423cc91f87b32a2f9be0b0c7"
+      "bytes": 2955182,
+      "sha256": "48c98c1bdc478fb26781b190ae71388182b5205cec9ae84f430c29aedbb91f8c"
     },
     "docs/capturas/README.md": {
       "bytes": 916,
@@ -106,8 +106,8 @@
       "sha256": "6f033748de0747aead160b07abfb173ce585f6e6227cd47f97a894cd2355ba9e"
     },
     "docs/guia.md": {
-      "bytes": 25905,
-      "sha256": "b317c9b3bfb109fb1fcb46f3b78a97dd7ac5eceb2a793dbea5fcb04ac2bb59bc"
+      "bytes": 26605,
+      "sha256": "d1659fa73651f033c12f7dea34188baccfa47d8d0ea35906a02be61e1ad2c81b"
     },
     "docs/migracion.md": {
       "bytes": 1436,
@@ -154,8 +154,8 @@
       "sha256": "c584a39f89fc8f3c87a7d6f6352398909d68ae0c470f7cf5a1cf3074fdd06f64"
     },
     "src/mirador-dashboard.js": {
-      "bytes": 377402,
-      "sha256": "f1e606260ee98186effab23e6222925e0b6b22f151efdee683b0157def5c90b7"
+      "bytes": 381552,
+      "sha256": "bec21f05903d3c348e39297a9651ee8b1dec6cb5c429924525cd25621531c2ce"
     },
     "tests/backup-browser.js": {
       "bytes": 16303,
@@ -226,12 +226,12 @@
       "sha256": "baadf389ae1264ae3412e2a9a5ba964f0eacc8a6a938b1669ef5550b6b2f656d"
     },
     "tests/printer-browser.js": {
-      "bytes": 8555,
-      "sha256": "72780a05cb42aa5840f777dbc8a3627b94fe40f064d2275c5786700c7c0eaadc"
+      "bytes": 9427,
+      "sha256": "9f4fa18c6f29aeb80ee6c215f67d790c40a57feaaa1fd492f9a9e3fd4d1fdd08"
     },
     "tests/responsive-browser.js": {
-      "bytes": 3067,
-      "sha256": "07b1bf6539e133058a7751b9e2e6d9f205bd4278f6322416558005bf95b8a9ca"
+      "bytes": 5960,
+      "sha256": "7d28ca379497fe80cbec2924cdb62d57be7b2fe1b45abfa6d41a1df74f874f21"
     },
     "tests/scroll-browser.js": {
       "bytes": 4593,
@@ -253,5 +253,5 @@
   "format": "mirador-release",
   "resource": "dist/mirador-dashboard.js",
   "schema": 1,
-  "version": "0.37.6-preview"
+  "version": "0.37.7-preview"
 }

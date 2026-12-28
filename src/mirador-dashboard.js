@@ -1,13 +1,13 @@
 /*
- * Mirador Dashboard v0.37.6-preview — Energy and modular cards.
+ * Mirador Dashboard v0.37.7-preview — Energy and modular cards.
  * Copyright (C) 2026 Shaulo (to the extent of applicable rights).
  * SPDX-License-Identifier: GPL-3.0-only
  * Distributed under the GNU General Public License, version 3 only.
- * License and notices: https://github.com/shaulo/mirador-dashboard/tree/v0.37.6-preview
+ * License and notices: https://github.com/shaulo/mirador-dashboard/tree/v0.37.7-preview
  * Corresponding source, bundled assets and build instructions:
- * https://github.com/shaulo/mirador-dashboard/tree/v0.37.6-preview
+ * https://github.com/shaulo/mirador-dashboard/tree/v0.37.7-preview
  */
-const VERSION = '0.37.6-preview';
+const VERSION = '0.37.7-preview';
 const ATLAS = new URL('./assets/power-atlas.png', import.meta.url).href;
 const MICRO_ART = new URL('./assets/microinverter.png', import.meta.url).href;
 const POWER_FIELDS = ['solar','battery','grid','home','inverter_power','generator'];
@@ -557,16 +557,16 @@ ${customDecorCSS}
 ha-card{container-type:inline-size}
 .climate-dock{display:flex;flex-wrap:wrap;gap:10px}
 .climate-average,.temperature-section{flex:1 1 100%;min-width:0}
-.climate-unit{flex:1 1 min(300px,100%)}
+.climate-unit{flex:1 1 min(var(--climate-min,300px),100%)}
 .climate-average{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border:1px solid var(--edge);border-radius:11px;background:color-mix(in srgb,var(--surface),var(--accent) 10%)}
 .climate-average strong{font-size:clamp(23px,4cqi,31px);color:var(--accent);white-space:nowrap;line-height:1.15}
 .climate-average small{display:block;color:var(--muted)}
 .climate-unit{min-width:0;background:var(--surface);border:1px solid var(--edge);border-radius:12px;overflow:hidden}
-.climate-picture{height:clamp(118px,19cqi,188px);background-repeat:no-repeat;background-color:color-mix(in srgb,var(--surface),var(--accent) 6%);position:relative;display:grid;place-items:center}
+.climate-picture{height:clamp(var(--climate-pic-min,118px),var(--climate-pic-height,19cqi),var(--climate-pic-max,188px));background-repeat:no-repeat;background-color:color-mix(in srgb,var(--surface),var(--accent) 6%);position:relative;display:grid;place-items:center}
 .climate-picture img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}.climate-picture ha-icon{--mdc-icon-size:58px;color:var(--accent)}
 .climate-body{padding:9px 11px 11px}.climate-heading{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
 .climate-heading h3{margin:0;color:inherit;font-size:16px;font-weight:650}.climate-body p{color:var(--muted);font-size:12px;margin:4px 0 0}.climate-quick{margin-top:8px}.climate-quick button{flex:0 1 auto;padding:5px 10px}
-.temperature-section h3{margin:2px 0 5px;color:var(--muted);font-size:12px}.temperature-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(122px,100%),1fr));gap:6px}
+.temperature-section h3{margin:2px 0 5px;color:var(--muted);font-size:12px}.temperature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(var(--temperature-min,122px),100%),1fr));gap:6px}
 .temperature-tile{min-width:0;text-align:left;background:var(--surface);border:1px solid var(--edge);border-radius:9px;padding:7px 9px;color:inherit;font:inherit;cursor:pointer}.temperature-tile span,.temperature-tile strong{display:block;overflow-wrap:anywhere}.temperature-tile span{font-size:11px;color:var(--muted)}.temperature-tile strong{font-size:15px;font-variant-numeric:tabular-nums}
 
 
@@ -582,7 +582,7 @@ ${integratedCardCSS}
 .light .caption .details{flex:none;padding:2px 4px;border-radius:6px;color:#fff4db;background:#1a1c20d9;font-size:10px;white-space:nowrap}
 .light[data-active=true][data-rgb=true] .visual:after{background:radial-gradient(ellipse at 50% 40%,var(--light),color-mix(in srgb,var(--light),transparent 50%) 55%,transparent 100%);mix-blend-mode:color}
 .light[data-active=true]{box-shadow:0 0 8px color-mix(in srgb,var(--light),transparent 55%)}
-.lights-grid{--light-min:156px;grid-template-columns:repeat(auto-fill,minmax(min(var(--light-min),100%),1fr));gap:7px}
+.lights-grid{--light-min:156px;grid-template-columns:repeat(auto-fit,minmax(min(var(--light-min),100%),1fr));gap:7px}
 .lights-grid[data-light-density=small]{--light-min:100px}
 .lights-grid[data-light-density=half]{--light-min:132px}
 .lights-grid[data-light-density=large]{--light-min:170px}
@@ -599,14 +599,14 @@ ${integratedCardCSS}
 
 .pin ha-icon{--mdc-icon-size:20px}.pin[data-active=true]{background:#e8a64d;color:#181d25;box-shadow:0 0 13px #fbbf24}
 .consumption-layout{display:flex;flex-wrap:wrap;gap:8px}
-.consumption-layout>section{flex:1 1 min(320px,100%);min-width:0}
+.consumption-layout>section{flex:1 1 min(var(--consumption-min,320px),100%);min-width:0}
 .consumption-layout>.consumption-wide{flex-basis:100%}
 .consumption-group{min-width:0;padding:8px 10px 4px;border:1px solid var(--edge);border-radius:11px;background:var(--surface)}
-.consumption-group h3{margin:0 0 4px}.power-bubbles{display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:8px;margin:9px 0 7px}
-.power-bubble{display:grid;justify-items:center;align-content:start;gap:4px;padding:3px 1px;border:0;background:none;color:inherit;font:inherit;font-size:11px;text-align:center;cursor:pointer}
-.power-circle{position:relative;display:grid;place-items:center;align-content:center;gap:2px;width:72px;height:72px;border:1px solid var(--edge);border-radius:50%;overflow:hidden;background:color-mix(in srgb,var(--surface),var(--accent) 5%)}
+.consumption-group h3{margin:0 0 4px}.power-bubbles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(var(--bubble-min,76px),100%),1fr));gap:8px;margin:9px 0 7px}
+.power-bubble{min-width:0;display:grid;justify-items:center;align-content:start;gap:4px;padding:3px 1px;border:0;background:none;color:inherit;font:inherit;font-size:11px;text-align:center;cursor:pointer}
+.power-circle{position:relative;display:grid;place-items:center;align-content:center;gap:2px;width:min(var(--bubble-size,72px),100%);aspect-ratio:1;border:1px solid var(--edge);border-radius:50%;overflow:hidden;background:color-mix(in srgb,var(--surface),var(--accent) 5%)}
 .power-circle .atlas,.power-circle img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background-repeat:no-repeat;filter:saturate(.75) brightness(.75)}
-.power-circle strong{font-size:11px;z-index:1;white-space:nowrap}.power-circle.illustrated strong{position:absolute;bottom:4px;padding:2px 6px;border-radius:20px;background:#151d2bef;color:#fff}
+.power-bubble>span:last-child{min-width:0;max-width:100%;overflow-wrap:anywhere}.power-circle strong{font-size:11px;z-index:1;white-space:nowrap}.power-circle.illustrated strong{position:absolute;bottom:4px;padding:2px 6px;border-radius:20px;background:#151d2bef;color:#fff}
 [data-drawing=true] .power-circle{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent),transparent 65%)}
 [data-drawing=true] .power-circle img,[data-drawing=true] .power-circle .atlas{filter:none}
 .daily-reading{display:flex;align-items:center;justify-content:space-between;gap:6px;flex:1;min-width:0;text-align:left}
@@ -615,7 +615,7 @@ ${integratedCardCSS}
 .consumption-switch::before{content:'';width:13px;height:13px;border-radius:50%;background:var(--muted)}
 .consumption-switch[aria-checked=true]{justify-items:end;border-color:var(--accent);background:color-mix(in srgb,var(--surface),var(--accent) 22%)}
 .consumption-switch[aria-checked=true]::before{background:var(--accent)}.consumption-switch:disabled{opacity:.5;cursor:default}
-@container(min-width:900px){.consumption-layout>section.consumption-wide{flex-basis:320px}}
+@container(min-width:900px){.consumption-layout>section.consumption-wide{flex-basis:var(--consumption-min,320px)}}
 :host([data-mirador-overview]) ha-card>h2{font-size:12px;margin:0 0 6px}
 :host([data-mirador-overview]) ha-card:has(.summarychips),:host([data-mirador-overview]) ha-card:has(.empty){padding:9px 10px!important;border:1px solid var(--edge)!important;border-radius:11px!important;background:color-mix(in srgb,var(--surface),var(--accent) 4%)!important}
 :host([data-mirador-overview]) .summarychips{gap:4px}
@@ -643,6 +643,13 @@ ${integratedCardCSS}
 ${motionRules(`.tank-assembly .liquid{transition:none}.tank-assembly .liquid::before{animation:none}`)}
 .birdseye-frame{display:block;width:100%;overflow:hidden;border-radius:10px}.birdseye-frame:not(:has(advanced-camera-card)){display:none}.birdseye-frame:has(advanced-camera-card)+.camera-grid{display:none}
 
+:host([data-mirador-density=small]){--temperature-min:95px;--climate-min:210px;--climate-pic-min:92px;--climate-pic-height:12cqi;--climate-pic-max:120px;--consumption-min:235px;--bubble-min:62px;--bubble-size:56px;--switch-min:100px}
+:host([data-mirador-density=half]){--switch-min:126px}
+:host([data-mirador-density=large]){--temperature-min:150px;--climate-min:350px;--climate-pic-max:210px;--consumption-min:365px;--bubble-min:88px;--bubble-size:82px;--switch-min:170px}
+:host([data-mirador-density=full]){--temperature-min:174px;--climate-min:420px;--climate-pic-max:230px;--consumption-min:420px;--bubble-min:100px;--bubble-size:94px;--switch-min:196px}
+:host([data-mirador-density]) .grid:has(.switch-tile){grid-template-columns:repeat(auto-fit,minmax(min(var(--switch-min,126px),100%),1fr))}
+:host([data-mirador-density=small]) .climate-body{padding:7px 9px}
+:host([data-mirador-density=small]) .temperature-tile{padding:5px 7px}
 .camera-grid{display:grid;--camera-min:260px;grid-template-columns:repeat(auto-fit,minmax(min(var(--camera-min),100%),1fr));gap:8px;align-items:start}
 .camera-grid[data-camera-size=compact]{--camera-min:180px}
 .camera-grid[data-camera-size=large]{--camera-min:380px}
@@ -1553,6 +1560,11 @@ export function furnitureFaces(o){
 const planCSS=`
 :host{display:block;color:var(--primary-text-color,#edf0f5);font:14px/1.35 system-ui,sans-serif;--surface:var(--ha-card-background,var(--card-background-color,#17212a));--edge:var(--divider-color,#8294a840);--accent:var(--primary-color,#53aee6);--muted:var(--secondary-text-color,#9ba9b7)}
 *{box-sizing:border-box}ha-card{display:block;container-type:inline-size;border:1px solid var(--ha-card-border-color,var(--edge));background:var(--surface);border-radius:var(--ha-card-border-radius,17px);padding:12px;overflow:hidden}header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}h2{font-size:17px;margin:0}button,select,input{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--edge);background:var(--surface);border-radius:9px;padding:7px 10px}button:focus-visible{outline:2px solid var(--accent)}button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:color-mix(in srgb,var(--surface),var(--accent) 10%)}.floors,.tools{display:flex;gap:5px;flex-wrap:wrap}.stage{position:relative;min-height:290px;aspect-ratio:1.35;max-height:680px;background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--surface),#7799b5 13%),var(--surface));border:1px solid var(--edge);border-radius:14px;overflow:hidden}.stage canvas{width:100%;height:100%;display:block;touch-action:pan-y}.markers{position:absolute;inset:0;pointer-events:none}.pin{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;display:flex;align-items:center;gap:4px;padding:4px 7px;background:#1a2535eb;color:#f4f7fc;box-shadow:0 2px 6px #0005;font-size:10px;font-weight:650;white-space:nowrap;border:1px solid #e6eef27a;max-width:145px;overflow:hidden;text-overflow:ellipsis}.pin ha-icon{--mdc-icon-size:16px;flex:none}.pin[data-on=true]{color:#fff;border-color:var(--glow,#f3bd68);box-shadow:0 0 11px var(--glow,#f3bd68);animation:planPulse 2.4s ease-in-out infinite}.pin[data-unknown=true]{opacity:.66}.pin span{overflow:hidden;text-overflow:ellipsis}.devices{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.devices button{font-size:12px;display:flex;align-items:center;gap:5px}.devices ha-icon{--mdc-icon-size:17px}.devices [data-on=true]{border-color:var(--glow,#f3bd68);color:var(--primary-text-color)}.tools button{padding:5px 8px;font-size:12px}.empty{padding:25px;text-align:center;color:var(--muted)}@keyframes planPulse{50%{box-shadow:0 0 4px var(--glow,#f3bd68)}}${motionRules(`.pin[data-on=true]{animation:none}`)}@container(max-width:450px){.stage{min-height:325px;aspect-ratio:.96}.pin{padding:3px 4px;font-size:9px}.pin ha-icon{--mdc-icon-size:13px}}
+@container(min-width:451px){
+ :host([data-mirador-density=small]) .stage{max-height:360px;aspect-ratio:2}
+ :host([data-mirador-density=half]) .stage{max-height:480px;aspect-ratio:1.75}
+ :host([data-mirador-density=large]) .stage{max-height:580px;aspect-ratio:1.5}
+}
 ${integratedCardCSS}
 `;
 const planIcon=id=>({light:'mdi:lightbulb',switch:'mdi:power',sensor:'mdi:thermometer',binary_sensor:'mdi:door',camera:'mdi:cctv',climate:'mdi:thermostat',media_player:'mdi:television',cover:'mdi:garage'}[id.split('.')[0]]||'mdi:circle-small');
@@ -1691,6 +1703,7 @@ export function normalizePrinter(input={}){
  c.camera_view=input.camera_view==='auto'?'auto':'live';
  c.illustration_size=printerMediaSize(input.illustration_size);
  c.printer_camera_size=printerMediaSize(input.printer_camera_size);
+ c.layout_density=['small','half','large','full'].includes(input.layout_density)?input.layout_density:'full';
  if(input.power_control===true)c.power_control=true;
  c.items=arr(input.items,16).filter(o=>validId(o.entity)).map((o,i)=>({name:planText(o.name,'T'+i),entity:o.entity,target:validId(o.target)?o.target:undefined,heater:validId(o.heater)?o.heater:undefined,led:validId(o.led)?o.led:undefined,tool_id:planText(o.tool_id)}));
  return c;
@@ -1826,15 +1839,37 @@ const printerCss=`
 .cam-frame .cam-image{object-fit:contain}.cam-frame .cam-label{position:relative;display:flex;justify-content:space-between;align-items:center;padding:6px 9px;background:#14212b;gap:5px}.cam-mode{font-size:10px;color:#a6c4ca;font-weight:400}
 @container(max-width:600px){.printer-top{grid-template-columns:minmax(0,1fr)}.printer-top .hero{min-height:0;aspect-ratio:auto}.printer-top .cameras{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}.printer-top .cameras:has(.cam-frame:only-child){grid-template-columns:minmax(0,1fr)}.cam-frame .cam-fallback{min-height:0}}
 @container(max-width:330px){.printer-top .cameras{grid-template-columns:1fr}}
-.printer-top{justify-content:center;grid-template-columns:minmax(0,calc((100% - 10px) * var(--printer-art-track,.642857))) minmax(0,calc((100% - 10px) * var(--printer-cam-track,.357143)))}
-.printer-top:not(:has(.cam-frame)){grid-template-columns:minmax(0,calc(100% * var(--printer-art-scale,1)))}
+.printer-top{justify-content:stretch;grid-template-areas:"art cams" "details details";grid-template-columns:minmax(0,var(--printer-art-track,.642857fr)) minmax(0,var(--printer-cam-track,.357143fr))}
+.printer-top .hero{grid-area:art;min-width:0}
+.printer-top .cameras{grid-area:cams}
+.printer-details{grid-area:details;min-width:0}.printer-details:not(:has(.metric,.tool,.piece-link:not([hidden]))){display:none}
+.printer-top:not(:has(.cam-frame)){grid-template-columns:minmax(0,1fr);grid-template-areas:"art" "details"}
 .printer-top:not(:has(.cam-frame)) .cameras{display:none}
-.printer-top .hero{min-width:0}
+.printer-top .jobline .file{min-width:0;flex:1}
+.printer-top .jobline .progress{flex:none}
+.printer-top .cam-label{flex-wrap:wrap}
+@container(min-width:850px){
+ .printer-top[data-compact=true]:has(.cam-frame):has(.job:not(:empty),.metric,.tool){grid-template-columns:minmax(0,var(--printer-art-track)) minmax(0,var(--printer-cam-track)) minmax(245px,var(--printer-stats-track));grid-template-areas:"art cams job" "art cams details";grid-template-rows:auto 1fr}
+ .printer-top[data-compact=true]:not(:has(.cam-frame)):has(.job:not(:empty),.metric,.tool){grid-template-columns:minmax(0,var(--printer-alone-track)) minmax(245px,var(--printer-alone-stats));grid-template-areas:"art job" "art details";grid-template-rows:auto 1fr}
+ .printer-top[data-compact=true]:has(.job:not(:empty),.metric,.tool) .hero{display:contents}
+ .printer-top[data-compact=true]:has(.job:not(:empty),.metric,.tool) .printer-picture{grid-area:art;align-self:start;border-radius:13px}
+ .printer-top[data-compact=true]:has(.job:not(:empty),.metric,.tool) .hero .job{grid-area:job;border-radius:12px;min-width:0}
+ .printer-top[data-compact=true] .progress{font-size:clamp(22px,3cqi,35px)}
+ .printer-top[data-compact=true] .jobline{flex-wrap:wrap}
+ .printer-top[data-compact=true] .jobtime strong{font-size:17px}
+ .printer-top[data-compact=true] .printer-details .metrics{margin-top:0}
+ .printer-top[data-compact=true] .printer-details .toolbank{margin-top:6px}
+}
+@container(min-width:601px) and (max-width:849px){
+ .printer-top[data-compact=true]:has(.cam-frame){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .printer-top[data-compact=true] .progress{font-size:clamp(22px,4cqi,35px)}
+}
 @container(max-width:600px){
- .printer-top,.printer-top:not(:has(.cam-frame)){grid-template-columns:minmax(0,1fr)}
- .printer-top .hero{width:calc(100% * var(--printer-art-scale,1));justify-self:center}
- .printer-top .cameras{width:calc(100% * var(--printer-cam-scale,1));justify-self:center}
- .printer-top .cameras[data-size=55]{grid-template-columns:minmax(0,1fr)}
+ .printer-top,.printer-top:not(:has(.cam-frame)){grid-template-columns:minmax(0,1fr);grid-template-areas:"art" "cams" "details"}
+ .printer-top:not(:has(.cam-frame)){grid-template-areas:"art" "details"}
+ .printer-top .hero,.printer-top .cameras{width:100%}
+ .printer-top .jobline{flex-wrap:wrap}
+ .printer-top .progress{font-size:clamp(22px,7cqi,34px)}
 }
 ${integratedCardCSS}
 `;
@@ -1844,7 +1879,7 @@ class MiradorPrinter extends HTMLElement{
  static getStubConfig(){return {type:'custom:mirador-printer-card',title:'Impresora 3D',items:[]};}
  getCardSize(){return 5;}
  getGridOptions(){return {columns:12,min_columns:6,rows:'auto'};}
- setConfig(c){this._c=normalizePrinter(c);setMotion(this,c.motion);this._sig='';this._src='';this._camKey='';this._camGeneration=(this._camGeneration||0)+1;this._camPending=null;this.shadowRoot.innerHTML=`<style>${printerCss}</style><ha-card><header><h2>${esc(this._c.title)}</h2><div class="printer-power-actions"><span class="power" data-power></span><button type="button" class="printer-power-button" data-power-control hidden></button></div></header><div class="printer-power-feedback" role="status" data-power-feedback></div><div class="printer-top" style="--printer-art-scale:${Number(this._c.illustration_size)/100};--printer-cam-scale:${Number(this._c.printer_camera_size)/100};--printer-art-track:${Number(this._c.illustration_size)/100*9/14};--printer-cam-track:${Number(this._c.printer_camera_size)/100*5/14}"><div class="hero" data-status="unknown"><div class="printer-picture"><span class="placeholder"><ha-icon icon="mdi:printer-3d-nozzle"></ha-icon></span><img alt="" hidden><mirador-printer-scene hidden></mirador-printer-scene><span class="scene-label" hidden>Simulación visual</span><span class="badge" data-badge></span></div><div class="job" data-job></div></div><div class="cameras" data-cameras data-size="${this._c.printer_camera_size}"></div></div><div class="metrics" data-metrics></div><div class="toolbank" data-tools></div><button class="piece-link" data-piece hidden><ha-icon icon="mdi:cube-outline"></ha-icon>Ver pieza</button></ha-card>`;this._update();}
+ setConfig(c){this._c=normalizePrinter(c);const density={small:.55,half:.70,large:.85,full:1}[this._c.layout_density],art=Number(this._c.illustration_size)/100*density,cam=Number(this._c.printer_camera_size)/100*density,a=art*9/14,b=cam*5/14,alone=art*.8;setMotion(this,c.motion);this._sig='';this._src='';this._camKey='';this._camGeneration=(this._camGeneration||0)+1;this._camPending=null;this.shadowRoot.innerHTML=`<style>${printerCss}</style><ha-card><header><h2>${esc(this._c.title)}</h2><div class="printer-power-actions"><span class="power" data-power></span><button type="button" class="printer-power-button" data-power-control hidden></button></div></header><div class="printer-power-feedback" role="status" data-power-feedback></div><div class="printer-top" data-compact="${art<1||cam<1}" style="--printer-art-track:${100*a}fr;--printer-cam-track:${100*b}fr;--printer-stats-track:${100*Math.max(.26,1-a-b)}fr;--printer-alone-track:${100*alone}fr;--printer-alone-stats:${100*Math.max(.26,1-alone)}fr"><div class="hero" data-status="unknown"><div class="printer-picture"><span class="placeholder"><ha-icon icon="mdi:printer-3d-nozzle"></ha-icon></span><img alt="" hidden><mirador-printer-scene hidden></mirador-printer-scene><span class="scene-label" hidden>Simulación visual</span><span class="badge" data-badge></span></div><div class="job" data-job></div></div><div class="cameras" data-cameras data-size="${this._c.printer_camera_size}"></div><div class="printer-details"><div class="metrics" data-metrics></div><div class="toolbank" data-tools></div><button class="piece-link" data-piece hidden><ha-icon icon="mdi:cube-outline"></ha-icon>Ver pieza</button></div></div></ha-card>`;this._update();}
  set hass(h){this._hass=h;this._update();}
  connectedCallback(){this._motionMedia=window.matchMedia?.('(prefers-reduced-motion: reduce)');this._motionChange=()=>{this._sig='';this._update();};this._motionMedia?.addEventListener?.('change',this._motionChange);this._sig='';this._update();}
  disconnectedCallback(){this._motionMedia?.removeEventListener?.('change',this._motionChange);this._camGeneration=(this._camGeneration||0)+1;this._camPending=null;this._camKey='';}
@@ -1943,6 +1978,9 @@ const MAIN_TYPES = {
 const MAIN_ICONS={inicio:'mdi:home-outline',lights:'mdi:lightbulb-outline',climate:'mdi:thermometer',consumption:'mdi:flash-outline',cameras:'mdi:cctv',printer:'mdi:printer-3d',plan:'mdi:floor-plan'};
 const mainType=k=>'custom:mirador-'+k+'-card';
 const mainKind=c=>typeof c?.type==='string'?c.type.replace(/^custom:mirador-/,'').replace(/-card$/,''):'';
+const SINGLE_DENSITY_KINDS=new Set(['lights','climate','consumption','switches','printer','plan']);
+const singleSizeKind=(card,section)=>!card.pinned&&section.cards.filter(x=>!x.pinned).length===1?(SINGLE_DENSITY_KINDS.has(mainKind(card))?mainKind(card):mainKind(card)==='cameras'&&(card.items||[]).length?'cameras':'width'):'width';
+const densityLabel=k=>({lights:'Tamaño de luces',climate:'Tamaño de clima',consumption:'Tamaño de consumos',switches:'Tamaño de interruptores',printer:'Tamaño de impresora',plan:'Altura del plano',cameras:'Tamaño de las cámaras'}[k]||'Anchura');
 // Only reorganize a recognizable overview; arbitrary combinations keep their chosen grid.
 export function overviewColumns(cards,layout='auto'){
  if(layout==='grid'||!cards.length||cards.some(c=>c.span&&c.span!=='half'))return null;
@@ -2120,11 +2158,6 @@ nav button:focus-visible{outline:2px solid var(--primary-color);outline-offset:-
 .grid{display:flex;flex-wrap:wrap;gap:var(--grid-gap,12px);align-items:flex-start;min-width:0}
 [data-pinned]{align-items:center}.cell{min-width:0;max-width:100%}.grid:not(.overview-columns)>.cell{flex:1 1 100%}.grid:not(.overview-columns)>.cell.small{flex-basis:calc((100% - 2 * var(--grid-gap,12px)) / 3)}.grid:not(.overview-columns)>.cell.half{flex-basis:calc((100% - var(--grid-gap,12px)) / 2)}.grid:not(.overview-columns)>.cell.large{flex-basis:calc((100% - 2 * var(--grid-gap,12px)) * 2 / 3 + var(--grid-gap,12px))}.grid:not(.overview-columns)>.cell.full{flex-basis:100%}.cell>*{display:block;width:100%;min-width:0}
 @container(max-width:980px){.grid:not(.overview-columns)>.cell:is(.small,.half){flex-basis:calc((100% - var(--grid-gap,12px)) / 2)}.grid:not(.overview-columns)>.cell.large{flex-basis:100%}}
-.grid:not(.overview-columns)>.cell.printer-cell{flex-grow:0}
-@container(min-width:681px) and (max-width:980px){
- .grid:not(.overview-columns)>.cell.printer-cell.small{flex-basis:calc((100% - 2 * var(--grid-gap,12px)) / 3)}
- .grid:not(.overview-columns)>.cell.printer-cell.large{flex-basis:calc((100% - 2 * var(--grid-gap,12px)) * 2 / 3 + var(--grid-gap,12px))}
-}
 .empty{padding:24px;text-align:center;border-radius:16px;background:var(--card-background-color);color:var(--secondary-text-color)}.review-lock{margin:0;padding:9px 12px;border:1px solid var(--divider-color,#8886);border-radius:10px;color:var(--primary-text-color);display:flex;align-items:center;gap:8px;font-size:13px}
 @container(max-width:680px){.grid:not(.overview-columns)>.cell:is(.small,.half,.large,.full){flex-basis:100%}nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}nav button{flex:0 0 auto;padding:10px 12px;min-height:44px}}
 .shell.integrated{width:100%;min-width:0;gap:9px;padding:clamp(12px,2.4cqi,24px);background:radial-gradient(ellipse at 32% 28%,color-mix(in srgb,var(--ha-card-background,var(--card-background-color,#151719)),var(--primary-text-color,#eee) 5%),var(--ha-card-background,var(--card-background-color,#151719)) 77%);border:1px solid var(--ha-card-border-color,var(--divider-color,#42403b));border-radius:var(--ha-card-border-radius,20px);overflow:hidden}
@@ -2152,7 +2185,7 @@ class MiradorMain extends HTMLElement{
   _render(){const c=this._c;if(!c)return;const s=c.sections.find(x=>x.id===this._active);const pinned=c.sections.flatMap(x=>x.cards.filter(y=>y.pinned));const current=s?.cards.filter(x=>!x.pinned)||[];this._children=[];
     this.shadowRoot.innerHTML=`<style>${mainCss}</style><div class="shell ${c.presentation}">${c.title?'<h2>'+esc(c.title)+'</h2>':''}${c.controls_locked===true?'<p class="review-lock" role="status"><ha-icon icon="mdi:lock-outline"></ha-icon> Mandos bloqueados · revisa la copia en el editor</p>':''}${pinned.length?'<div class="grid" data-pinned></div>':''}<nav aria-label="Secciones de Mirador">${c.sections.map((x,i)=>`<button data-section="${i}" aria-pressed="${x.id===this._active}"><ha-icon icon="${esc(x.icon)}"></ha-icon>${esc(x.name)}</button>`).join('')}</nav><div class="grid" data-current>${current.length||s?.cards.length?'':'<div class="empty cell full">Añade tarjetas a esta sección desde el editor.</div>'}</div></div>`;
     
-    const renderCards=(grid,cards,section,list,compact=false)=>{if(!grid)return;for(const cfg of cards){const cell=document.createElement('div');const singleLights=!cfg.pinned&&list.length===1&&mainKind(cfg)==='lights';cell.className='cell '+(singleLights?'full':cfg.span)+(mainKind(cfg)==='printer'?' printer-cell':'');try{const child=document.createElement(cfg.type.slice(7));child.preview=this.preview;child.controlsLocked=c.controls_locked===true;child.setAttribute('data-mirador-parent-motion',c.motion);if(c.presentation==='integrated'){child.setAttribute('data-mirador-integrated','');if(!cfg.pinned&&list.length===1&&['lights','climate','consumption','cameras'].includes(mainKind(cfg))&&(!cfg.title||cfg.title===section?.name))child.setAttribute('data-mirador-hide-title','');}const {span,pinned,...inner}=cfg;if(singleLights)inner.light_density=span;if(child.hasAttribute('data-mirador-hide-title'))inner.title='';if(compact)child.setAttribute('data-mirador-overview','');child.setConfig(inner);cell.append(child);grid.append(cell);this._children.push(child);if(this._hass)child.hass=this._hass;}catch(err){cell.textContent='No se pudo cargar '+(MAIN_TYPES[mainKind(cfg)]||'la tarjeta');grid.append(cell);console.warn('Mirador main:',err);}}};renderCards(this.shadowRoot.querySelector('[data-pinned]'),pinned,s,current);const pinnedChildren=this._children.slice();
+    const renderCards=(grid,cards,section,list,compact=false)=>{if(!grid)return;for(const cfg of cards){const cell=document.createElement('div');const single=!cfg.pinned&&list.length===1,kind=mainKind(cfg);cell.className='cell '+(single?'full':cfg.span)+(kind==='printer'?' printer-cell':'');try{const child=document.createElement(cfg.type.slice(7));child.preview=this.preview;child.controlsLocked=c.controls_locked===true;child.setAttribute('data-mirador-parent-motion',c.motion);if(c.presentation==='integrated'){child.setAttribute('data-mirador-integrated','');if(!cfg.pinned&&list.length===1&&['lights','climate','consumption','cameras'].includes(mainKind(cfg))&&(!cfg.title||cfg.title===section?.name))child.setAttribute('data-mirador-hide-title','');}const {span,pinned,...inner}=cfg;if(single&&kind==='lights')inner.light_density=span;if(single&&kind==='printer')inner.layout_density=span;if(single&&['climate','consumption','switches','plan'].includes(kind))child.setAttribute('data-mirador-density',span);if(child.hasAttribute('data-mirador-hide-title'))inner.title='';if(compact)child.setAttribute('data-mirador-overview','');child.setConfig(inner);cell.append(child);grid.append(cell);this._children.push(child);if(this._hass)child.hass=this._hass;}catch(err){cell.textContent='No se pudo cargar '+(MAIN_TYPES[mainKind(cfg)]||'la tarjeta');grid.append(cell);console.warn('Mirador main:',err);}}};renderCards(this.shadowRoot.querySelector('[data-pinned]'),pinned,s,current);const pinnedChildren=this._children.slice();
     const updateCurrent=()=>{const section=c.sections.find(x=>x.id===this._active),list=section?.cards.filter(x=>!x.pinned)||[],target=this.shadowRoot.querySelector('[data-current]');if(!target)return;this._children=pinnedChildren.slice();target.replaceChildren();target.hidden=false;target.classList.remove('overview-columns');target.style.removeProperty('--overview-cols');
       const columns=c.presentation==='integrated'?overviewColumns(list,section?.layout):null;
       if(columns){target.classList.add('overview-columns');target.style.setProperty('--overview-cols',String(columns.length));for(const group of columns){const col=document.createElement('div');col.className='overview-column '+group.key;target.append(col);renderCards(col,group.cards,section,list,true);}}
@@ -2418,7 +2451,7 @@ class MiradorMainEditor extends HTMLElement{
     r.innerHTML=`<style>${editorCss} .rowedit{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0}.rowedit button{min-height:36px}.rowedit button[data-pick],.rowedit button[data-card]{text-align:left;flex:1 1 112px;min-width:100px}.rowedit select{width:auto;max-width:160px}.rowedit[data-sort-row]{padding:7px;border:1px solid var(--divider-color,#8883);border-radius:9px}.rowedit .drag-handle{cursor:grab;touch-action:none;user-select:none;color:var(--secondary-text-color);font-size:19px;border:0;padding:5px 7px;background:transparent}.rowedit .drag-handle:active{cursor:grabbing}.rowedit.dragging{opacity:.45}.rowedit.drop-target{outline:2px solid var(--primary-color)}.rowedit .copy{font-size:13px}.rowedit strong{flex:1}.selected{outline:2px solid var(--primary-color)}.nested{border:1px solid var(--divider-color,#8883);padding:10px;border-radius:10px;margin-top:8px}input,select{min-width:0}.wide{width:100%}</style>
     <section><h3>Tarjeta principal</h3><button data-wizard-start>Asistente de configuración</button> <button data-backup-open>Copia y restauración</button><label>Título (opcional)<input class="wide" data-title value="${esc(d.title)}" placeholder="Sin título"></label><label>Presentación<select class="wide" data-presentation><option value="integrated" ${d.presentation==='integrated'?'selected':''}>Integrada · sin separaciones</option><option value="independent" ${d.presentation==='independent'?'selected':''}>Independiente · tarjetas separadas</option></select></label><label>Animaciones<select class="wide" data-motion>${motionChoices.map(([k,v])=>`<option value="${k}" ${d.motion===k?'selected':''}>${esc(v)}</option>`).join('')}</select></label><p>Automático respeta los ajustes de movimiento del dispositivo.</p><label><input type="checkbox" data-controls-lock ${d.controls_locked===true?'checked':''}> Bloquear mandos (modo de revisión)</label><p>Al importar una copia se activa automáticamente. Comprueba uno por uno los mandos y las entidades en esta instalación antes de desbloquear.</p></section>
     <section><h3>Secciones</h3>${d.sections.map((x,i)=>`<div class="rowedit" data-sort-row="section:${i}"><button type="button" class="drag-handle" data-drag="section:${i}" title="Arrastrar sección" aria-label="Arrastrar sección">⠿</button><button class="${i===this._selection?'selected':''}" data-pick="${i}">${esc(x.name)}</button><button data-section-move="${i},-1" aria-label="Subir sección" ${i===0?'disabled':''}>↑</button><button data-section-move="${i},1" aria-label="Bajar sección" ${i===d.sections.length-1?'disabled':''}>↓</button><button class="copy" data-copy-section="${i}" aria-label="Duplicar sección" title="Duplicar sección">Duplicar</button><button data-section-remove="${i}" aria-label="Quitar sección">✕</button></div>`).join('')}<button data-add-section>＋ Añadir sección</button></section>
-    ${s?`<section><h3>Editar sección</h3><label>Nombre<input class="wide" data-name value="${esc(s.name)}"></label><label>Icono MDI<input class="wide" data-icon value="${esc(s.icon)}"></label><label>Distribución<select class="wide" data-layout><option value="auto" ${s.layout!=='grid'?'selected':''}>Automática · Inicio compacto</option><option value="grid" ${s.layout==='grid'?'selected':''}>Cuadrícula · conservar orden</option></select></label><h3>Tarjetas</h3>${s.cards.map((c,i)=>`<div class="rowedit" data-sort-row="card:${i}"><button type="button" class="drag-handle" data-drag="card:${i}" title="Arrastrar tarjeta" aria-label="Arrastrar tarjeta">⠿</button><button class="${i===this._card?'selected':''}" data-card="${i}">${esc(c.title||MAIN_TYPES[mainKind(c)])}</button><select data-span="${i}" aria-label="${!c.pinned&&s.cards.filter(x=>!x.pinned).length===1&&mainKind(c)==='lights'?'Tamaño de luces':'Anchura'}"><option value="small" ${c.span==='small'?'selected':''}>${!c.pinned&&s.cards.filter(x=>!x.pinned).length===1&&mainKind(c)==='lights'?'Pequeñas':'Pequeña (⅓)'}</option><option value="half" ${c.span==='half'?'selected':''}>${!c.pinned&&s.cards.filter(x=>!x.pinned).length===1&&mainKind(c)==='lights'?'Medianas':'Media (½)'}</option><option value="large" ${c.span==='large'?'selected':''}>${!c.pinned&&s.cards.filter(x=>!x.pinned).length===1&&mainKind(c)==='lights'?'Grandes':'Grande (⅔)'}</option><option value="full" ${c.span==='full'?'selected':''}>${!c.pinned&&s.cards.filter(x=>!x.pinned).length===1&&mainKind(c)==='lights'?'Muy grandes':'Completa'}</option></select><label><input type="checkbox" data-pin="${i}" ${c.pinned?'checked':''}> Siempre visible</label><button data-card-move="${i},-1" aria-label="Subir tarjeta" ${i===0?'disabled':''}>↑</button><button data-card-move="${i},1" aria-label="Bajar tarjeta" ${i===s.cards.length-1?'disabled':''}>↓</button><button class="copy" data-copy-card="${i}" aria-label="Duplicar tarjeta" title="Duplicar tarjeta">Duplicar</button><button data-card-remove="${i}" aria-label="Quitar tarjeta">✕</button></div>`).join('')}<div class="rowedit"><select data-kind aria-label="Tipo de tarjeta">${Object.entries(MAIN_TYPES).map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join('')}</select><button data-add-card>＋ Añadir tarjeta</button></div>${this._card>=0&&s.cards[this._card]?`<div class="nested"><div class="rowedit"><strong>${esc(s.cards[this._card].title||MAIN_TYPES[mainKind(s.cards[this._card])])}</strong></div>${d.sections.length>1?`<div class="rowedit"><select data-destination aria-label="Sección de destino">${d.sections.map((sec,i)=>i===this._selection?'':`<option value="${i}">${esc(sec.name)}</option>`).join('')}</select><button data-transfer> Mover a sección</button><button data-transfer-copy>Copiar a sección</button></div>`:''}<div data-nested></div></div>`:''}</section>`:''}`;
+    ${s?`<section><h3>Editar sección</h3><label>Nombre<input class="wide" data-name value="${esc(s.name)}"></label><label>Icono MDI<input class="wide" data-icon value="${esc(s.icon)}"></label><label>Distribución<select class="wide" data-layout><option value="auto" ${s.layout!=='grid'?'selected':''}>Automática · Inicio compacto</option><option value="grid" ${s.layout==='grid'?'selected':''}>Cuadrícula · conservar orden</option></select></label><h3>Tarjetas</h3>${s.cards.map((c,i)=>`<div class="rowedit" data-sort-row="card:${i}"><button type="button" class="drag-handle" data-drag="card:${i}" title="Arrastrar tarjeta" aria-label="Arrastrar tarjeta">⠿</button><button class="${i===this._card?'selected':''}" data-card="${i}">${esc(c.title||MAIN_TYPES[mainKind(c)])}</button><select ${singleSizeKind(c,s)==='cameras'?'data-camera-density':'data-span'}="${i}" aria-label="${densityLabel(singleSizeKind(c,s))}">${singleSizeKind(c,s)==='cameras'?[['compact','Pequeñas'],['original','Medianas'],['large','Grandes'],['maximum','Muy grandes']].map(([key,label])=>`<option value="${key}" ${cameraGridSize(c.camera_size)===key?'selected':''}>${label}</option>`).join(''):[['small','Pequeña (⅓)','Pequeño'],['half','Media (½)','Mediano'],['large','Grande (⅔)','Grande'],['full','Completa','Completo']].map(([key,width,density])=>`<option value="${key}" ${c.span===key?'selected':''}>${singleSizeKind(c,s)==='width'?width:density}</option>`).join('')}</select><label><input type="checkbox" data-pin="${i}" ${c.pinned?'checked':''}> Siempre visible</label><button data-card-move="${i},-1" aria-label="Subir tarjeta" ${i===0?'disabled':''}>↑</button><button data-card-move="${i},1" aria-label="Bajar tarjeta" ${i===s.cards.length-1?'disabled':''}>↓</button><button class="copy" data-copy-card="${i}" aria-label="Duplicar tarjeta" title="Duplicar tarjeta">Duplicar</button><button data-card-remove="${i}" aria-label="Quitar tarjeta">✕</button></div>`).join('')}<div class="rowedit"><select data-kind aria-label="Tipo de tarjeta">${Object.entries(MAIN_TYPES).map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join('')}</select><button data-add-card>＋ Añadir tarjeta</button></div>${this._card>=0&&s.cards[this._card]?`<div class="nested"><div class="rowedit"><strong>${esc(s.cards[this._card].title||MAIN_TYPES[mainKind(s.cards[this._card])])}</strong></div>${d.sections.length>1?`<div class="rowedit"><select data-destination aria-label="Sección de destino">${d.sections.map((sec,i)=>i===this._selection?'':`<option value="${i}">${esc(sec.name)}</option>`).join('')}</select><button data-transfer> Mover a sección</button><button data-transfer-copy>Copiar a sección</button></div>`:''}<div data-nested></div></div>`:''}</section>`:''}`;
     const q=x=>r.querySelector(x),all=x=>r.querySelectorAll(x);
     this._bindDrag();q('[data-controls-lock]').onchange=e=>{if(!e.target.checked&&!window.confirm('¿Has revisado uno por uno los mandos y las entidades de esta instalación? Al guardar se habilitarán los mandos de Mirador.')){e.target.checked=true;return;}this._change(d=>{if(e.target.checked)d.controls_locked=true;else delete d.controls_locked;});};q('[data-backup-open]').onclick=()=>{this._backup=true;this._render();};
     q('[data-wizard-start]').onclick=()=>{const scan=scanWizardEntities(this._hass?.states||{});this._wizard={lights:[],temperature:[],climate:[],cameras:[],power:[],active_lights:true,home_camera:true,sun:scan.sun.length===1?scan.sun[0].id:'',weather:scan.weather.length===1?scan.weather[0].id:''};this._render();};
@@ -2433,6 +2466,7 @@ class MiradorMainEditor extends HTMLElement{
     q('[data-icon]').onchange=e=>this._change(d=>d.sections[this._selection].icon=e.target.value);q('[data-layout]').onchange=e=>this._change(d=>d.sections[this._selection].layout=e.target.value,false);
     for(const b of all('[data-card]'))b.onclick=()=>{this._card=Number(b.dataset.card);this._render();};
     for(const b of all('[data-span]'))b.onchange=e=>this._change(d=>d.sections[this._selection].cards[Number(b.dataset.span)].span=e.target.value,false);
+    for(const b of all('[data-camera-density]'))b.onchange=e=>this._change(d=>d.sections[this._selection].cards[Number(b.dataset.cameraDensity)].camera_size=cameraGridSize(e.target.value),false);
     for(const b of all('[data-pin]'))b.onchange=e=>this._change(d=>d.sections[this._selection].cards[Number(b.dataset.pin)].pinned=e.target.checked,false);
     for(const b of all('[data-card-move]'))b.onclick=()=>{const [i,j]=b.dataset.cardMove.split(',').map(Number);this._change(d=>{this._card=this._move(d.sections[this._selection].cards,i,j);});};
     for(const b of all('[data-copy-card]'))b.onclick=()=>{const i=Number(b.dataset.copyCard);this._change(d=>{const cards=d.sections[this._selection].cards;cards.splice(i+1,0,copyMainCard(cards[i]));this._card=i+1;});};
