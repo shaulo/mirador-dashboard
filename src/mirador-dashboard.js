@@ -1,13 +1,13 @@
 /*
- * Mirador Dashboard v0.37.8-preview — Energy and modular cards.
+ * Mirador Dashboard v0.37.9-preview — Energy and modular cards.
  * Copyright (C) 2026 Shaulo (to the extent of applicable rights).
  * SPDX-License-Identifier: GPL-3.0-only
  * Distributed under the GNU General Public License, version 3 only.
- * License and notices: https://github.com/shaulo/mirador-dashboard/tree/v0.37.8-preview
+ * License and notices: https://github.com/shaulo/mirador-dashboard/tree/v0.37.9-preview
  * Corresponding source, bundled assets and build instructions:
- * https://github.com/shaulo/mirador-dashboard/tree/v0.37.8-preview
+ * https://github.com/shaulo/mirador-dashboard/tree/v0.37.9-preview
  */
-const VERSION = '0.37.8-preview';
+const VERSION = '0.37.9-preview';
 const ATLAS = new URL('./assets/power-atlas.png', import.meta.url).href;
 const MICRO_ART = new URL('./assets/microinverter.png', import.meta.url).href;
 const POWER_FIELDS = ['solar','battery','grid','home','inverter_power','generator'];
@@ -1695,7 +1695,7 @@ if(!window.customCards.some(c=>c.type==='mirador-plan-card'))window.customCards.
 const PRINTER_FIELDS=[['power_switch','Enchufe / alimentación'],['printer_state','Estado Klipper'],['print_state','Estado de impresión'],['progress','Progreso (%)'],['filename','Archivo activo'],['time_left','Tiempo restante'],['eta','Hora estimada'],['layer','Capa actual'],['total_layer','Total de capas'],['speed','Velocidad'],['power','Consumo W'],['bed','Temperatura cama'],['bed_target','Objetivo cama'],['chamber','Temperatura recinto'],['chamber_target','Objetivo recinto'],['active_tool','Herramienta seleccionada (opcional)'],['camera','Cámara principal'],['camera_detail','Segunda cámara (opcional)'],['thumbnail','Imagen de pieza (opcional)']];
 const PRINTER_MEDIA_SIZES=[['100','Completo · 100 %'],['85','Grande · 85 %'],['70','Mediano · 70 %'],['55','Pequeño · 55 %']];
 export function printerMediaSize(value){return PRINTER_MEDIA_SIZES.some(([k])=>k===String(value))?String(value):'100';}
-MODULES.printer={name:'Impresora 3D',list:'items',fields:[...PRINTER_FIELDS.map(([k,l])=>[k,l,'entity']),['power_control','Permitir encender/apagar con confirmación','optbool'],['camera_view','Visualización de las cámaras','camera-view'],['illustration_size','Tamaño de la ilustración y animación','printer-media-size'],['printer_camera_size','Tamaño de las cámaras','printer-media-size'],['image','Ilustración de la impresora','image'],['image_off','Imagen apagada (opcional)','image'],['image_printing','Imagen o GIF imprimiendo (opcional)','image']],item:[['name','Nombre del cabezal','text'],['entity','Temperatura del extrusor','entity'],['target','Temperatura objetivo','entity'],['heater','Potencia calentador (%)','entity'],['led','LED del cabezal (opcional)','entity'],['tool_id','Valor exacto de herramienta activa (opcional)','text']]};
+MODULES.printer={name:'Impresora 3D',list:'items',fields:[...PRINTER_FIELDS.map(([k,l])=>[k,l,'entity']),['power_control','Permitir encender/apagar con confirmación','optbool'],['camera_view','Visualización de las cámaras','camera-view'],['illustration_size','Tamaño de la ilustración y animación','printer-media-size'],['printer_camera_size','Tamaño de las cámaras','printer-media-size'],['printer_sensor_size','Tamaño de los datos (respecto a la ilustración)','printer-media-size'],['image','Ilustración de la impresora','image'],['image_off','Imagen apagada (opcional)','image'],['image_printing','Imagen o GIF imprimiendo (opcional)','image']],item:[['name','Nombre del cabezal','text'],['entity','Temperatura del extrusor','entity'],['target','Temperatura objetivo','entity'],['heater','Potencia calentador (%)','entity'],['led','LED del cabezal (opcional)','entity'],['tool_id','Valor exacto de herramienta activa (opcional)','text']]};
 export function normalizePrinter(input={}){
  const c={type:'custom:mirador-printer-card',title:planText(input.title,'Impresora 3D'),...motionValue(input.motion)};
  for(const [k] of PRINTER_FIELDS)if(validId(input[k]))c[k]=input[k];
@@ -1703,6 +1703,7 @@ export function normalizePrinter(input={}){
  c.camera_view=input.camera_view==='auto'?'auto':'live';
  c.illustration_size=printerMediaSize(input.illustration_size);
  c.printer_camera_size=printerMediaSize(input.printer_camera_size);
+ c.printer_sensor_size=printerMediaSize(input.printer_sensor_size);
  c.layout_density=['small','half','large','full'].includes(input.layout_density)?input.layout_density:'full';
  if(input.power_control===true)c.power_control=true;
  c.items=arr(input.items,16).filter(o=>validId(o.entity)).map((o,i)=>({name:planText(o.name,'T'+i),entity:o.entity,target:validId(o.target)?o.target:undefined,heater:validId(o.heater)?o.heater:undefined,led:validId(o.led)?o.led:undefined,tool_id:planText(o.tool_id)}));
@@ -1839,24 +1840,28 @@ const printerCss=`
 .cam-frame .cam-image{object-fit:contain}.cam-frame .cam-label{position:relative;display:flex;justify-content:space-between;align-items:center;padding:6px 9px;background:#14212b;gap:5px}.cam-mode{font-size:10px;color:#a6c4ca;font-weight:400}
 @container(max-width:600px){.printer-top{grid-template-columns:minmax(0,1fr)}.printer-top .hero{min-height:0;aspect-ratio:auto}.printer-top .cameras{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}.printer-top .cameras:has(.cam-frame:only-child){grid-template-columns:minmax(0,1fr)}.cam-frame .cam-fallback{min-height:0}}
 @container(max-width:330px){.printer-top .cameras{grid-template-columns:1fr}}
-/* Keep the visual row compact and put all readings below it at full width. */
-.printer-top{justify-content:stretch;column-gap:0;row-gap:8px;grid-template-areas:". art . cams ." "job job job job job" "details details details details details";grid-template-columns:minmax(0,1fr) minmax(0,var(--printer-art-track)) 10px minmax(0,var(--printer-cam-track)) minmax(0,1fr)}
+/* Readings stay under the illustration; cameras occupy their own column. */
+.printer-top{justify-content:stretch;column-gap:0;row-gap:8px;grid-template-areas:". art . cams ." ". job . cams ." ". details . cams .";grid-template-rows:min-content min-content 1fr;grid-template-columns:minmax(0,1fr) minmax(0,var(--printer-art-track)) 10px minmax(0,var(--printer-cam-track)) minmax(0,1fr)}
 .printer-top .hero{display:contents}
 .printer-top .printer-picture{grid-area:art;min-width:0;border-radius:13px}
 .printer-top .hero .job{grid-area:job;border-radius:12px;min-width:0}
 .printer-top .cameras{grid-area:cams}
-.printer-details{grid-area:details;min-width:0}.printer-details:not(:has(.metric,.tool,.piece-link:not([hidden]))){display:none}
-.printer-top:not(:has(.cam-frame)){grid-template-columns:minmax(0,1fr);grid-template-areas:"art" "job" "details"}
+.printer-details{grid-area:details;min-width:0}
+.printer-top .hero .job,.printer-top .printer-details{width:var(--printer-sensors-width);min-width:min(230px,100%);max-width:100%;justify-self:center}
+.printer-top .jobtimes{gap:6px}.printer-top .jobtime{flex:1 1 105px}.printer-top .jobtime strong,.printer-top .metric strong,.printer-top .metric small,.printer-top .metric em,.printer-top .tool strong{white-space:normal;overflow-wrap:anywhere}.printer-details:not(:has(.metric,.tool,.piece-link:not([hidden]))){display:none}
+.printer-top:not(:has(.cam-frame)){grid-template-columns:minmax(0,1fr);grid-template-areas:"art" "job" "details";grid-template-rows:auto auto auto}
 .printer-top:not(:has(.cam-frame)) .printer-picture{width:var(--printer-alone-width);justify-self:center}
+.printer-top:not(:has(.cam-frame)) .hero .job,.printer-top:not(:has(.cam-frame)) .printer-details{width:var(--printer-alone-sensor-width);min-width:min(230px,var(--printer-alone-width));max-width:var(--printer-alone-width)}
 .printer-top:not(:has(.cam-frame)) .cameras{display:none}
 .printer-top .jobline .file{min-width:0;flex:1}
 .printer-top .jobline .progress{flex:none}
 .printer-top .cam-label{flex-wrap:wrap}
 .printer-top .printer-details .metrics{margin-top:0}
 @container(max-width:600px){
- .printer-top,.printer-top:not(:has(.cam-frame)){grid-template-columns:minmax(0,1fr);grid-template-areas:"art" "cams" "job" "details"}
+ .printer-top,.printer-top:not(:has(.cam-frame)){grid-template-columns:minmax(0,1fr);grid-template-areas:"art" "cams" "job" "details";grid-template-rows:auto auto auto auto}
  .printer-top:not(:has(.cam-frame)){grid-template-areas:"art" "job" "details"}
  .printer-top .printer-picture,.printer-top:not(:has(.cam-frame)) .printer-picture,.printer-top .cameras{width:100%}
+ .printer-top:not(:has(.cam-frame)) .hero .job,.printer-top:not(:has(.cam-frame)) .printer-details{width:var(--printer-sensors-width);min-width:min(230px,100%);max-width:100%}
  .printer-top .jobline{flex-wrap:wrap}
  .printer-top .progress{font-size:clamp(22px,7cqi,34px)}
 }
@@ -1868,7 +1873,7 @@ class MiradorPrinter extends HTMLElement{
  static getStubConfig(){return {type:'custom:mirador-printer-card',title:'Impresora 3D',items:[]};}
  getCardSize(){return 5;}
  getGridOptions(){return {columns:12,min_columns:6,rows:'auto'};}
- setConfig(c){this._c=normalizePrinter(c);const density={small:.55,half:.70,large:.85,full:1}[this._c.layout_density],art=Number(this._c.illustration_size)/100*density,cam=Number(this._c.printer_camera_size)/100*density,a=art*9/14,b=cam*5/14;setMotion(this,c.motion);this._sig='';this._src='';this._camKey='';this._camGeneration=(this._camGeneration||0)+1;this._camPending=null;this.shadowRoot.innerHTML=`<style>${printerCss}</style><ha-card><header><h2>${esc(this._c.title)}</h2><div class="printer-power-actions"><span class="power" data-power></span><button type="button" class="printer-power-button" data-power-control hidden></button></div></header><div class="printer-power-feedback" role="status" data-power-feedback></div><div class="printer-top" style="--printer-art-track:calc(${100*a}% - ${10*a}px);--printer-cam-track:calc(${100*b}% - ${10*b}px);--printer-alone-width:${100*art}%"><div class="hero" data-status="unknown"><div class="printer-picture"><span class="placeholder"><ha-icon icon="mdi:printer-3d-nozzle"></ha-icon></span><img alt="" hidden><mirador-printer-scene hidden></mirador-printer-scene><span class="scene-label" hidden>Simulación visual</span><span class="badge" data-badge></span></div><div class="job" data-job></div></div><div class="cameras" data-cameras data-size="${this._c.printer_camera_size}"></div><div class="printer-details"><div class="metrics" data-metrics></div><div class="toolbank" data-tools></div><button class="piece-link" data-piece hidden><ha-icon icon="mdi:cube-outline"></ha-icon>Ver pieza</button></div></div></ha-card>`;this._update();}
+ setConfig(c){this._c=normalizePrinter(c);const density={small:.55,half:.70,large:.85,full:1}[this._c.layout_density],art=Number(this._c.illustration_size)/100*density,cam=Number(this._c.printer_camera_size)/100*density,a=art*9/14,b=cam*5/14,sensors=Number(this._c.printer_sensor_size)/100;setMotion(this,c.motion);this._sig='';this._src='';this._camKey='';this._camGeneration=(this._camGeneration||0)+1;this._camPending=null;this.shadowRoot.innerHTML=`<style>${printerCss}</style><ha-card><header><h2>${esc(this._c.title)}</h2><div class="printer-power-actions"><span class="power" data-power></span><button type="button" class="printer-power-button" data-power-control hidden></button></div></header><div class="printer-power-feedback" role="status" data-power-feedback></div><div class="printer-top" style="--printer-art-track:calc(${100*a}% - ${10*a}px);--printer-cam-track:calc(${100*b}% - ${10*b}px);--printer-alone-width:${100*art}%;--printer-sensors-width:${100*sensors}%;--printer-alone-sensor-width:${100*art*sensors}%"><div class="hero" data-status="unknown"><div class="printer-picture"><span class="placeholder"><ha-icon icon="mdi:printer-3d-nozzle"></ha-icon></span><img alt="" hidden><mirador-printer-scene hidden></mirador-printer-scene><span class="scene-label" hidden>Simulación visual</span><span class="badge" data-badge></span></div><div class="job" data-job></div></div><div class="cameras" data-cameras data-size="${this._c.printer_camera_size}"></div><div class="printer-details"><div class="metrics" data-metrics></div><div class="toolbank" data-tools></div><button class="piece-link" data-piece hidden><ha-icon icon="mdi:cube-outline"></ha-icon>Ver pieza</button></div></div></ha-card>`;this._update();}
  set hass(h){this._hass=h;this._update();}
  connectedCallback(){this._motionMedia=window.matchMedia?.('(prefers-reduced-motion: reduce)');this._motionChange=()=>{this._sig='';this._update();};this._motionMedia?.addEventListener?.('change',this._motionChange);this._sig='';this._update();}
  disconnectedCallback(){this._motionMedia?.removeEventListener?.('change',this._motionChange);this._camGeneration=(this._camGeneration||0)+1;this._camPending=null;this._camKey='';}

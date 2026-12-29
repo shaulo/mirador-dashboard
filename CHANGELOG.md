@@ -1,5 +1,11 @@
 # Cambios
 
+## 0.37.9-preview — sensores compactos (29 de diciembre de 2026)
+
+- El progreso y los sensores se alinean debajo de la ilustración; las cámaras conservan su columna e independencia.
+- Nuevo tamaño de datos relativo a la ilustración (100 %, 85 %, 70 % o 55 %), con adaptación para pantallas estrechas.
+- 37 comprobaciones específicas de impresora y 161 pruebas generales superadas con datos simulados.
+
 ## 0.37.8-preview — impresora, datos debajo (29 de diciembre de 2026)
 
 - La imagen de la impresora y las cámaras se mantienen arriba; progreso, tiempos, temperaturas y cabezales quedan debajo a todo ancho, incluso con medios reducidos.

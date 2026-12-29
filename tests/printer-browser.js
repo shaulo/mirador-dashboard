@@ -25,8 +25,9 @@ try{
  const widths=async(extra={})=>{sized.setConfig({...cfg,...extra});sized.hass=hass();await sleep(50);const q=sized.shadowRoot;return ['.printer-picture','.cameras','.printer-details','.printer-top','.job'].map(sel=>q.querySelector(sel).getBoundingClientRect());};
  const full=await widths(),medium=await widths({illustration_size:'85',printer_camera_size:'85'}),small=await widths({illustration_size:'55',printer_camera_size:'55'});
  check(medium[0].width<full[0].width&&medium[1].width<full[1].width&&small[0].width<medium[0].width&&small[1].width<medium[1].width,'Los tamaños reducen realmente ambos medios');
- const below=m=>m[4].top>=Math.max(m[0].bottom,m[1].bottom)-1&&m[2].top>=m[4].bottom-1&&[m[2],m[4]].every(x=>Math.abs(x.left-m[3].left)<2&&Math.abs(x.right-m[3].right)<2);
- check([full,medium,small].every(below),'Trabajo y sensores debajo de ambos medios, a todo ancho');
+ const below=(m,mobile=false)=>m[4].top>=Math.max(m[0].bottom,mobile?m[1].bottom:0)-1&&m[2].top>=m[4].bottom-1&&[m[2],m[4]].every(x=>Math.abs(x.left-m[0].left)<2&&Math.abs(x.right-m[0].right)<2);
+ check([full,medium,small].every(m=>below(m)),'Trabajo y sensores de la misma anchura debajo de la ilustración');
+ const compactSensor=await widths({printer_sensor_size:'55'});check(compactSensor[2].width<full[2].width&&Math.abs(compactSensor[0].width-full[0].width)<2&&Math.abs(compactSensor[1].width-full[1].width)<2&&Math.abs((compactSensor[2].left+compactSensor[2].right)/2-(compactSensor[0].left+compactSensor[0].right)/2)<2,'Sensores reducidos de forma independiente, centrados bajo la imagen');
  const independent=await widths({illustration_size:'70'});check(independent[0].width<full[0].width&&independent[0].width<independent[1].width*1.8,'Ilustración ajustable por separado');
  const independentCam=await widths({printer_camera_size:'70'});check(independentCam[1].width<full[1].width&&independentCam[0].width>independentCam[1].width*1.8,'Cámaras ajustables por separado');
  const hostMain=document.createElement('mirador-main-card');hostMain.preview=true;widthHost.append(hostMain);
@@ -35,8 +36,8 @@ try{
  check(spans.every(w=>Math.abs(w.width-w.available)<2),'Las cuatro opciones ocupan todo el ancho de la sección');
  check(spans.every((w,i)=>!i||w.media>spans[i-1].media+5),'Las cuatro densidades cambian el tamaño de la ilustración');
  const integrated=hostMain.shadowRoot.querySelector('mirador-printer-card');check(integrated.shadowRoot.querySelector('.cameras').dataset.size==='70','Opciones de medios llegan a tarjeta integrada');
- const noCam=await widths({camera:undefined,camera_detail:undefined,illustration_size:'55'});check(below(noCam)&&noCam[0].width<noCam[3].width,'Sin cámaras: imagen reducida y sensores debajo a todo ancho');
- for(const w of [320,380,560,720,850,1000,1600]){widthHost.style.width=w+'px';const m=await widths({illustration_size:'85',printer_camera_size:'70'});const q=sized.shadowRoot,top=q.querySelector('.printer-top');check([m[0],m[1],m[2]].every(x=>x.left>=m[3].left-1&&x.right<=m[3].right+1)&&top.scrollWidth<=top.clientWidth+1&&below(m),'Ancho '+w+'px sin medios ni datos fuera de tarjeta');}
+ const noCam=await widths({camera:undefined,camera_detail:undefined,illustration_size:'55'});check(below(noCam)&&noCam[0].width<noCam[3].width,'Sin cámaras: imagen reducida y sensores debajo con la misma anchura');
+ for(const w of [320,380,560,720,850,1000,1600]){widthHost.style.width=w+'px';const m=await widths({illustration_size:'85',printer_camera_size:'70'});const q=sized.shadowRoot,top=q.querySelector('.printer-top');check([m[0],m[1],m[2]].every(x=>x.left>=m[3].left-1&&x.right<=m[3].right+1)&&top.scrollWidth<=top.clientWidth+1&&below(m,top.clientWidth<=600),'Ancho '+w+'px sin medios ni datos fuera de tarjeta');}
  widthHost.remove();
  const control=document.createElement('mirador-printer-card');const calls=[];let confirms=[],allow=false;
  const oldConfirm=window.confirm;window.confirm=msg=>{confirms.push(msg);return allow;};
