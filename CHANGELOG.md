@@ -1,5 +1,11 @@
 # Cambios
 
+## 0.37.8-preview — impresora, datos debajo (29 de diciembre de 2026)
+
+- La imagen de la impresora y las cámaras se mantienen arriba; progreso, tiempos, temperaturas y cabezales quedan debajo a todo ancho, incluso con medios reducidos.
+- Se conservan tamaños independientes, vídeo continuo y confirmación de alimentación. El mismo diseño se usa en las tarjetas integradas e independientes.
+- 36 comprobaciones específicas de impresora y 161 pruebas generales superadas con datos simulados.
+
 ## 0.37.7-preview — distribución adaptable (28 de diciembre de 2026)
 
 - La sección con una sola tarjeta usa todo el ancho disponible; los tamaños ajustan el contenido interior.

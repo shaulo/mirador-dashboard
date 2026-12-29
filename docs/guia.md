@@ -72,7 +72,7 @@ Ejecuta `python3 tests/build_scroll_test.py` y abre `tests/scroll-browser.html` 
 
 Abre el editor de la tarjeta independiente, o el editor de Mirador → Secciones → Impresora 3D → selecciona la tarjeta. Configura **Tamaño de la ilustración y animación** y **Tamaño de las cámaras** por separado: Completo (100 %), Grande (85 %), Mediano (70 %) o Pequeño (55 %). Las imágenes mantienen sus proporciones; se reduce el tamaño de visualización, no la resolución de los archivos ni el tamaño de las temperaturas. En móvil se adapta la distribución.
 
-En la tarjeta principal, cuando la impresora es la única tarjeta de su sección, **Tamaño de impresora** cambia la densidad interna sin reducir el ancho exterior. En pantallas amplias los datos pueden ocupar una columna junto a las imágenes y cámaras reducidas; en móvil se redistribuyen en filas. Los tamaños de los medios pueden seguir ajustándose independientemente. Las configuraciones existentes conservan los tamaños de medios seleccionados.
+En la tarjeta principal, cuando la impresora es la única tarjeta de su sección, **Tamaño de impresora** cambia la densidad interna sin reducir el ancho exterior. En pantallas amplias la ilustración y las cámaras se centran en una fila con sus tamaños seleccionados. El progreso, los tiempos, los sensores y los cabezales ocupan siempre todo el ancho debajo de ambos medios. En móvil se redistribuyen en filas. Los tamaños de los medios pueden seguir ajustándose independientemente. Las configuraciones existentes conservan los tamaños de medios seleccionados.
 
 ## Distribución adaptable de las secciones
 
