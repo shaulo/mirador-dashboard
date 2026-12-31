@@ -10,7 +10,7 @@ Si Mirador te resulta útil, puedes apoyar voluntariamente su desarrollo con una
 
 Mirador reúne los dispositivos de Home Assistant en tarjetas visuales, con ilustraciones, animaciones, un plano interactivo y un asistente de configuración. Úsalo como un panel integrado o elige las tarjetas que necesites.
 
-> **0.37.9-preview** · Impresora 3D: progreso, temperaturas y cabezales alineados debajo de la ilustración, con tamaño independiente respecto a ella. Cámaras a la derecha y adaptables a móvil. Se conservan los mandos con confirmación.
+> **0.37.10-preview** · Consumos: ilustraciones cuadradas con esquinas redondeadas, potencia superpuesta y borde activo. Se conservan la distribución adaptable y los tamaños de las tarjetas de impresora.
 
 ![Mirador: ejemplo de inicio integrado con energía, luces y equipos activos](docs/capturas/inicio.png)
 
@@ -53,7 +53,7 @@ Añade el repositorio como repositorio personalizado. En el menú de Mirador, ac
 **Antes:** guarda una copia de Home Assistant. Si ya tienes Mirador, exporta la configuración y conserva el recurso anterior; no cargues dos versiones a la vez.
 
 1. Copia `dist/mirador-dashboard.js` a `/config/www/mirador-dashboard/mirador-dashboard.js`.
-2. En Ajustes → Paneles de control → Recursos, registra `/local/mirador-dashboard/mirador-dashboard.js?v=0.37.9-preview` como módulo JavaScript (activa modo avanzado si fuera necesario).
+2. En Ajustes → Paneles de control → Recursos, registra `/local/mirador-dashboard/mirador-dashboard.js?v=0.37.10-preview` como módulo JavaScript (activa modo avanzado si fuera necesario).
 3. Recarga el navegador y añade **Mirador · Tarjeta principal** a un panel nuevo.
 4. Abre el asistente y selecciona las entidades. Comprueba los estados, unidades, cámaras y controles antes de habilitarlos.
 

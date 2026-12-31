@@ -22,7 +22,7 @@ Si ya usas otra edición, no la sobrescribas para probar esta. Usa una instancia
 | Fachada | Fotos día/noche, sol, meteorología, contactos, contornos de apertura, mandos de impulso y decoración LED sobre la imagen. |
 | Luces | Ilustración propia o de catálogo, color RGB real cuando se proporciona, brillo y menú de detalles. |
 | Clima | Temperatura por estancia, media si se selecciona, acciones de calefacción y aire preconfiguradas. |
-| Consumos | W actuales, kWh del día, total y mando individual opcional. Grupos e ilustraciones. |
+| Consumos | W actuales, kWh del día, total y mando individual opcional. Grupos e ilustraciones cuadradas con esquinas redondeadas, potencia visible y borde activo. |
 | Cámaras | Tamaños y modo automático / vídeo en directo configurables y Birdseye opcional (requiere Frigate/Advanced Camera Card según configuración). |
 | Frigate | Último evento e imagen cuando se seleccionan las entidades correspondientes. |
 | Depósito | Litros, porcentaje y umbrales de aviso configurables. |

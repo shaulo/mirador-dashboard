@@ -1,13 +1,13 @@
 /*
- * Mirador Dashboard v0.37.9-preview — Energy and modular cards.
+ * Mirador Dashboard v0.37.10-preview — Energy and modular cards.
  * Copyright (C) 2026 Shaulo (to the extent of applicable rights).
  * SPDX-License-Identifier: GPL-3.0-only
  * Distributed under the GNU General Public License, version 3 only.
- * License and notices: https://github.com/shaulo/mirador-dashboard/tree/v0.37.9-preview
+ * License and notices: https://github.com/shaulo/mirador-dashboard/tree/v0.37.10-preview
  * Corresponding source, bundled assets and build instructions:
- * https://github.com/shaulo/mirador-dashboard/tree/v0.37.9-preview
+ * https://github.com/shaulo/mirador-dashboard/tree/v0.37.10-preview
  */
-const VERSION = '0.37.9-preview';
+const VERSION = '0.37.10-preview';
 const ATLAS = new URL('./assets/power-atlas.png', import.meta.url).href;
 const MICRO_ART = new URL('./assets/microinverter.png', import.meta.url).href;
 const POWER_FIELDS = ['solar','battery','grid','home','inverter_power','generator'];
@@ -604,7 +604,7 @@ ${integratedCardCSS}
 .consumption-group{min-width:0;padding:8px 10px 4px;border:1px solid var(--edge);border-radius:11px;background:var(--surface)}
 .consumption-group h3{margin:0 0 4px}.power-bubbles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(var(--bubble-min,76px),100%),1fr));gap:8px;margin:9px 0 7px}
 .power-bubble{min-width:0;display:grid;justify-items:center;align-content:start;gap:4px;padding:3px 1px;border:0;background:none;color:inherit;font:inherit;font-size:11px;text-align:center;cursor:pointer}
-.power-circle{position:relative;display:grid;place-items:center;align-content:center;gap:2px;width:min(var(--bubble-size,72px),100%);aspect-ratio:1;border:1px solid var(--edge);border-radius:50%;overflow:hidden;background:color-mix(in srgb,var(--surface),var(--accent) 5%)}
+.power-circle{position:relative;display:grid;place-items:center;align-content:center;gap:2px;width:min(var(--bubble-size,72px),100%);aspect-ratio:1;border:1px solid var(--edge);border-radius:12%;overflow:hidden;background:color-mix(in srgb,var(--surface),var(--accent) 5%)}
 .power-circle .atlas,.power-circle img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background-repeat:no-repeat;filter:saturate(.75) brightness(.75)}
 .power-bubble>span:last-child{min-width:0;max-width:100%;overflow-wrap:anywhere}.power-circle strong{font-size:11px;z-index:1;white-space:nowrap}.power-circle.illustrated strong{position:absolute;bottom:4px;padding:2px 6px;border-radius:20px;background:#151d2bef;color:#fff}
 [data-drawing=true] .power-circle{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent),transparent 65%)}

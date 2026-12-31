@@ -1,5 +1,10 @@
 # Cambios
 
+## 0.37.10-preview — consumos ilustrados cuadrados (31 de diciembre de 2026)
+
+- Las imágenes de consumo se muestran en cuadrados de esquinas suavemente redondeadas, en tarjetas independientes e integradas.
+- Se conservan el indicador de potencia, el borde activo, los nombres y los tamaños adaptables a la pantalla. Sin cambios en entidades, energía diaria ni mandos.
+
 ## 0.37.9-preview — sensores compactos (29 de diciembre de 2026)
 
 - El progreso y los sensores se alinean debajo de la ilustración; las cámaras conservan su columna e independencia.

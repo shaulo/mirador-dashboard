@@ -32,4 +32,18 @@ for(const width of [560,1100,1600]){
  check(rows([...r.children]).every(row=>Math.abs(row.right-right)<2),width+' inicio combinado con impresora: filas completas');
  f.remove();
 }
+// Consumos: cuadrado redondeado compartido por la tarjeta independiente y la integrada.
+for(const width of [320,560,1100])for(const mode of ['standalone','integrated']){
+ const items=[{entity:'sensor.square_active',name:'Calefactor oficina',art:'2-8'},{entity:'sensor.square_idle',name:'USB6T',art:'3-2'},{entity:'sensor.square_plain',name:'Sin ilustración'}];
+ const st={'sensor.square_active':{state:'125',attributes:{unit_of_measurement:'W'}},'sensor.square_idle':{state:'0',attributes:{unit_of_measurement:'W'}},'sensor.square_plain':{state:'4',attributes:{unit_of_measurement:'W'}}};
+ const f=document.createElement('div');f.style.width=width+'px';document.body.append(f);
+ const main=document.createElement(mode==='integrated'?'mirador-main-card':'mirador-consumption-card');
+ if(mode==='integrated'){main.preview=true;main.setConfig({type:type('main'),presentation:'integrated',controls_locked:true,sections:[{id:'demo',name:'Demo',cards:[cfg('consumption','full',{items})]}]});}else main.setConfig(cfg('consumption','full',{items}));
+ f.append(main);main.hass={...hass,states:st};await wait();
+ const card=mode==='integrated'?main.shadowRoot.querySelector('mirador-consumption-card'):main; const q=card.shadowRoot;const tiles=[...q.querySelectorAll('.power-circle')];
+ check(tiles.length===3&&tiles.every(t=>{const r=t.getBoundingClientRect();return Math.abs(r.width-r.height)<2&&getComputedStyle(t).borderTopLeftRadius==='12%'}),width+' '+mode+' tres cuadrados redondeados');
+ const active=q.querySelector('[data-drawing=true]'),idle=q.querySelector('[data-info="sensor.square_idle"]');
+ check(active?.textContent.includes('125 W')&&idle?.textContent.includes('0 W')&&idle.dataset.drawing==='false'&&getComputedStyle(active.querySelector('.power-circle')).boxShadow!=='none',width+' '+mode+' potencia y borde activo conservados');
+ check(q.querySelector('.power-bubbles').scrollWidth<=q.querySelector('.power-bubbles').clientWidth+1,width+' '+mode+' sin desbordamiento de imágenes');f.remove();
+}
 document.getElementById('summary').textContent='Resultado: '+pass+' correctas, '+fail+' fallidas';document.getElementById('failures').textContent=out.textContent.split('\n').filter(l=>l.startsWith('FAIL')).join('\n');
