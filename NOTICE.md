@@ -18,6 +18,6 @@ El archivo `docs/capturas/fachada-climatologia.gif` utiliza la imagen de día y 
 
 El recurso generado incorpora las ilustraciones en base64. El código fuente modificable está en `src/`, las imágenes originales de catálogo en `dist/assets/`, y el script reproducible en `build.py`. Cada versión debe conservar su código fuente, sus avisos y la licencia.
 
-Para la release prevista `v0.37.2-preview`, el código fuente correspondiente y las instrucciones estarán disponibles en https://github.com/shaulo/mirador-dashboard/tree/v0.37.2-preview, una vez se publique dicha etiqueta. No se debe distribuir una release cuyo enlace de fuente correspondiente no esté accesible.
+El código fuente correspondiente a cada release publicada está disponible en su etiqueta GitHub; para `v0.37.10-preview`, véase https://github.com/shaulo/mirador-dashboard/tree/v0.37.10-preview. No se debe distribuir una release cuyo enlace de fuente correspondiente no esté accesible.
 
 Este aviso no autoriza por sí solo la redistribución de imágenes de la vivienda fuera de esta presentación.

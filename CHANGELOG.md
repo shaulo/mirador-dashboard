@@ -1,5 +1,12 @@
 # Cambios
 
+## 1.0.0 — propuesta de primera edición estable
+
+- Base funcional de 0.37.10-preview, con el mismo formato de configuración y copias.
+- Validación de actualización, retirada y reinstalación desde Marketplace en una VM; verificación de recuperación de Birdseye nativo tras ajuste del latido y reinicio de Frigate.
+- Documentación actualizada: migración, diagnóstico de cámaras y canal privado de informes de vulnerabilidades.
+- Sin cambios funcionales en las tarjetas; identificador de versión actualizado. Las once suites de navegador pasaron de nuevo (datos simulados). La compilación local 1.0.0 se verificó en Home Assistant OS 2026.12.4: versión visible en el editor, lectura de entidades reales, navegación y bloqueo de mandos. Pendiente comprobar la instalación de 1.0.0 desde Marketplace tras su publicación y observar la estabilidad prolongada del vídeo.
+
 ## 0.37.10-preview — consumos ilustrados cuadrados (31 de diciembre de 2026)
 
 - Las imágenes de consumo se muestran en cuadrados de esquinas suavemente redondeadas, en tarjetas independientes e integradas.

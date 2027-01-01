@@ -1,12 +1,23 @@
-# Mirador Dashboard — 0.37.2-preview (edición genérica)
+# Mirador Dashboard — 0.37.10-preview (edición genérica)
 
 Colección de tarjetas visuales para Home Assistant: 13 módulos y una tarjeta principal que los organiza. Es un recurso de frontend (tarjetas Lovelace), no una integración Python. No necesita escribir YAML para configurar las tarjetas.
 
-**Candidato local de pruebas.** No publicado; instalación manual validada en Home Assistant OS. La distribución mediante catálogo comunitario/Marketplace está pendiente de validación. No debe cargarse junto con una edición anterior de Mirador: ambas registran los mismos nombres de tarjetas.
+**Versión preliminar publicada.** Disponible como repositorio personalizado en Marketplace. Probada la actualización a 0.37.10-preview en Home Assistant OS 2026.12.4. Todavía no figura en el catálogo general. No cargues dos versiones estándar a la vez: registran los mismos nombres de tarjetas.
 
-## Instalar en una instancia de pruebas
+## Instalación recomendada desde Marketplace
+
+1. Como administrador, abre Ajustes → Marketplace → Añadir desde enlace. Si se solicita, conecta tu cuenta de GitHub a Marketplace desde Home Assistant.
+2. Introduce `shaulo/mirador-dashboard` y elige Panel de control (plugin) si te pide la categoría. Abre el repositorio.
+3. En el menú del repositorio activa Incluir versiones preliminares. Selecciona la release publicada `v0.37.10-preview`, no un identificador de commit.
+4. Instala y recarga el navegador. No añadas un segundo recurso manual si Marketplace ya lo registró.
+5. En un panel nuevo, crea una vista de tipo Panel para que la tarjeta principal aproveche todo el ancho. Añade Mirador · Tarjeta principal, abre el asistente, elige dispositivos, revisa las propuestas y guarda.
+6. Comprueba los estados y las referencias. Deja los mandos bloqueados durante las pruebas y habilítalos únicamente tras verificar la configuración y las protecciones físicas.
+
+La tarjeta también puede añadirse individualmente en cualquier vista compatible. Consulta [migración y actualización segura](migracion.md) antes de importar copias o actualizar.
+
+## Instalación manual alternativa en una instancia de pruebas
 1. Copia `dist/mirador-dashboard.js` a `/config/www/mirador-dashboard/mirador-dashboard.js`. Las ilustraciones están incluidas en el recurso.
-2. En Ajustes → Paneles de control → Recursos, añade `/local/mirador-dashboard/mirador-dashboard.js?v=0.37.2-preview` como módulo JavaScript (activa modo avanzado si es necesario).
+2. En Ajustes → Paneles de control → Recursos, añade `/local/mirador-dashboard/mirador-dashboard.js?v=0.37.10-preview` como módulo JavaScript (activa modo avanzado si es necesario).
 3. Si acabas de crear `www`, reinicia Home Assistant para servir los recursos locales. Recarga el navegador, edita un panel nuevo y añade **Mirador · Tarjeta principal** o cualquiera de las tarjetas individuales.
 4. Abre el editor y pulsa **Asistente de configuración**. Selecciona únicamente los dispositivos y sensores que quieras mostrar. Revisa las secciones y confirma; guarda la tarjeta desde Home Assistant.
 5. Comprueba los estados, unidades y dirección de flujos antes de confiar en las lecturas. El recurso no controla el flujo eléctrico ni sustituye las protecciones físicas.
@@ -26,7 +37,7 @@ Si ya usas otra edición, no la sobrescribas para probar esta. Usa una instancia
 | Cámaras | Tamaños y modo automático / vídeo en directo configurables y Birdseye opcional (requiere Frigate/Advanced Camera Card según configuración). |
 | Frigate | Último evento e imagen cuando se seleccionan las entidades correspondientes. |
 | Depósito | Litros, porcentaje y umbrales de aviso configurables. |
-| En marcha | Equipos seleccionados expresamente con estado activo. |
+| En marcha | Equipos seleccionados expresamente, por estado activo o umbral de potencia; W actuales si existe sensor de potencia. |
 | Luces encendidas | Solo luces activas, acción de apagado. |
 | Interruptores | Selección individual, imagen y estado. |
 | Plano 3D | Plantas, habitaciones, muros, muebles, dispositivos, imagen guía y editor visual. |
@@ -102,14 +113,24 @@ Para llevarte las imágenes, abre **Descargar imágenes propias** en el origen y
 
 - **Primero:** guarda una copia completa de Home Assistant y, a partir de 0.29.0-preview, una copia JSON de cada tarjeta principal de Mirador. Comprueba también dónde están tus imágenes.
 - Descomprime la versión nueva en una carpeta local independiente. `python3 verify_release.py` (opcional, ejecutado localmente) verifica tamaños y SHA-256 de los archivos del paquete, no escribe ni conecta a Home Assistant. Comprueba que no hay errores.
-- Copia exclusivamente `dist/mirador-dashboard.js` al directorio dedicado de `www`, con nombre nuevo por versión, p. ej. `mirador-dashboard-v0.37.2-preview.js`. En Recursos sustituye la URL antigua por `/local/mirador-dashboard/mirador-dashboard-v0.37.2-preview.js?v=0.37.2-preview` como módulo JavaScript. **No añadas un segundo recurso Mirador**: los nombres de los elementos se registran una sola vez. Conserva el recurso anterior. Recarga el navegador.
+- Copia exclusivamente `dist/mirador-dashboard.js` al directorio dedicado de `www`, con nombre nuevo por versión, p. ej. `mirador-dashboard-v0.37.10-preview.js`. En Recursos sustituye la URL antigua por `/local/mirador-dashboard/mirador-dashboard-v0.37.10-preview.js?v=0.37.10-preview` como módulo JavaScript. **No añadas un segundo recurso Mirador**: los nombres de los elementos se registran una sola vez. Conserva el recurso anterior. Recarga el navegador.
 - La configuración Lovelace se conserva en Home Assistant al cambiar un recurso. Verifica las tarjetas y sus estados (sin accionar mandos físicos), imágenes, tamaños, acciones, modo móvil y ausencia de errores. Si algo falla, vuelve a la URL anterior y recarga; si guardaste un nuevo formato de configuración incompatible, recupera tu copia anterior.
 - Para retirar Mirador, guarda antes tus copias y quita las tarjetas de Mirador desde sus paneles. No borres entidades, automatizaciones ni imágenes compartidas. Quita el recurso de Mirador solo cuando no queden tarjetas que lo utilicen, y recarga. Conserva los archivos para una instalación posterior si lo deseas.
-- La instalación, actualización reversible y retirada manual se comprobaron en HAOS 2026.12.3. La instalación mediante Marketplace permanece pendiente. No se ha publicado ni se solicita ningún cambio de credenciales.
+- La instalación, actualización reversible y retirada manual se comprobaron en HAOS. La actualización y reinstalación mediante Marketplace (repositorio personalizado) también se han comprobado con 0.37.10-preview, conservando la configuración y el bloqueo de mandos; no hace falta cambiar credenciales.
 
 ## Cámaras y Frigate
 
 En cada tarjeta de cámaras o en Detalles → Cámaras del asistente, elige **Automática · imagen actualizada** (predeterminada) o **En directo · vídeo continuo**. La opción se aplica a las cámaras nativas de la tarjeta y no cambia la configuración de Frigate, MQTT o las cámaras. El vídeo continuo puede consumir más ancho de banda y recursos; depende de la compatibilidad de Home Assistant, la red y el navegador. Para Birdseye, activa su restream en Frigate, habilita la entidad de cámara que expone la integración, selecciónala como cualquier otra cámara y elige En directo. No requiere Advanced Camera Card. Las configuraciones antiguas que lo usaban mantienen compatibilidad; el selector antiguo solo aparece si estaba activado. En Último evento de Frigate, el selector muestra solo cámaras detectadas por el identificador de instancia de Frigate; una referencia anterior que no se detecta permanece visible para revisarla.
+
+
+### Si Birdseye no inicia el vídeo
+
+1. Comprueba primero la misma entidad en **Medios → Camera** o en el diálogo nativo de la cámara de Home Assistant. Si tampoco reproduce, revisa el flujo en Frigate antes de atribuir el fallo a Mirador. Si la cámara sí funciona de forma nativa, revisa el modo En directo y prueba Reconectar en Mirador.
+2. En Frigate comprueba que Birdseye está habilitado y que su retransmisión RTSP está activa. El modo Movimiento u Objetos es compatible con Mirador: no es necesario elegir Continuo.
+3. Si tarda en conectar tras periodos sin movimiento, Frigate recomienda un latido en reposo reducido (por ejemplo, `birdseye.idle_heartbeat_fps: 1` o `2`), que reenvía el último fotograma compuesto sin cambiar qué cámaras entran en Birdseye. Algunas versiones requieren reiniciar Frigate; planifica la interrupción de detección y grabación y conserva una copia antes. No cambies esta opción automáticamente.
+4. Comprueba que Home Assistant puede acceder al restream RTSP de Birdseye y que el vídeo vuelve al detectar actividad. No expongas RTSP a Internet ni compartas URL con credenciales en incidencias.
+
+Referencias: [Birdseye de Frigate](https://docs.frigate.video/configuration/birdseye/) y [Retransmisión RTSP](https://docs.frigate.video/configuration/restream/).
 
 
 ## Mejoras del editor de plano y reconexión (0.32.0)

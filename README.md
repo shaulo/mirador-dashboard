@@ -10,7 +10,7 @@ Si Mirador te resulta útil, puedes apoyar voluntariamente su desarrollo con una
 
 Mirador reúne los dispositivos de Home Assistant en tarjetas visuales, con ilustraciones, animaciones, un plano interactivo y un asistente de configuración. Úsalo como un panel integrado o elige las tarjetas que necesites.
 
-> **0.37.10-preview** · Consumos: ilustraciones cuadradas con esquinas redondeadas, potencia superpuesta y borde activo. Se conservan la distribución adaptable y los tamaños de las tarjetas de impresora.
+> **1.0.0** · Primera edición estable propuesta, basada en la última versión preliminar 0.37.10-preview. Conserva todos los módulos, el asistente visual y las opciones de migración.
 
 ![Mirador: ejemplo de inicio integrado con energía, luces y equipos activos](docs/capturas/inicio.png)
 
@@ -46,14 +46,14 @@ No se asignan mandos peligrosos automáticamente. Al importar una copia se activ
 
 [![Abrir Mirador Dashboard en Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=shaulo&repository=mirador-dashboard&category=plugin)
 
-Añade el repositorio como repositorio personalizado. En el menú de Mirador, activa **Incluir versiones preliminares** si deseas instalar una preview. Todavía no figura en el catálogo público de Marketplace.
+Añade el repositorio como repositorio personalizado. Selecciona la release publicada correspondiente; solo activa **Incluir versiones preliminares** si deseas probar una preview. Mirador todavía no figura en el catálogo público de Marketplace.
 
 ## Instalación manual de pruebas
 
 **Antes:** guarda una copia de Home Assistant. Si ya tienes Mirador, exporta la configuración y conserva el recurso anterior; no cargues dos versiones a la vez.
 
 1. Copia `dist/mirador-dashboard.js` a `/config/www/mirador-dashboard/mirador-dashboard.js`.
-2. En Ajustes → Paneles de control → Recursos, registra `/local/mirador-dashboard/mirador-dashboard.js?v=0.37.10-preview` como módulo JavaScript (activa modo avanzado si fuera necesario).
+2. En Ajustes → Paneles de control → Recursos, registra `/local/mirador-dashboard/mirador-dashboard.js?v=1.0.0` como módulo JavaScript (activa modo avanzado si fuera necesario).
 3. Recarga el navegador y añade **Mirador · Tarjeta principal** a un panel nuevo.
 4. Abre el asistente y selecciona las entidades. Comprueba los estados, unidades, cámaras y controles antes de habilitarlos.
 
@@ -81,7 +81,9 @@ python3 tests/build_cameras_test.py
 python3 tests/build_responsive_test.py
 ```
 
-Abre `tests/cameras-browser.html` en un navegador para la prueba de cámaras sin conexión. El JS incluido ha superado 160 comprobaciones lógicas en JavaScriptCore y 21 comprobaciones de impresora en Chrome con datos simulados. Las pruebas de distribución y luces anteriores se realizaron en 0.37.4. Ejecuta `python3 tests/build_printer_test.py` y abre el HTML generado para comprobar ambas modalidades de tarjeta. La versión anterior superó 58 comprobaciones de cámaras y eventos; incluye validación real de instalación manual, Birdseye y actualización de eventos con Frigate. No se ha certificado compatibilidad con otras versiones de HAOS ni estabilidad durante horas. El validador automático de Marketplace superó las comprobaciones en la versión anterior; también se verificó la instalación, retirada y reinstalación desde Marketplace. Queda por probar la actualización de esta nueva versión.
+Las páginas de pruebas ejecutan las tarjetas reales en un navegador con entidades, imágenes y servicios simulados. A fecha de 1 de enero de 2027, la versión 0.37.10-preview ha superado las 11 suites de navegador (copias, cámaras, fachada, garaje, luces, movimiento/plano, impresora, tamaños, scroll, meteorología y asistente), incluidas 293 comprobaciones de distribución y 37 de impresora. Las comprobaciones de GitHub `verify-bundle` y `validate-marketplace` también pasaron. Se ha instalado y actualizado mediante Marketplace como repositorio personalizado en Home Assistant real. En la VM de pruebas, la migración de 0.37.2-preview a 0.37.10-preview conservó exactamente la configuración anterior y el asistente creó una vista nueva con cinco secciones y mandos bloqueados. Se recuperó el vídeo real Birdseye nativo y en Mirador tras ajustar el latido en reposo de Frigate y reiniciar; la guía contiene pasos de diagnóstico. No se afirma compatibilidad con todas las versiones ni estabilidad prolongada; se comprobó también la desinstalación completa del recurso y reinstalación de la misma versión en la VM, sin perder configuración ni duplicar el recurso.
+
+La compilación candidata 1.0.0 (solo cambio de identificador en el JavaScript) superó de nuevo las once suites de navegador con datos simulados. La compilación local 1.0.0 también se comprobó en Home Assistant OS 2026.12.4: carga con un único recurso, navegación, lectura de entidades reales y editor de copias con la versión correcta, manteniendo los mandos bloqueados. Las pruebas de instalación y actualización mediante Marketplace, restauración de copias y reproducción real de vídeo corresponden a 0.37.10-preview. La instalación de 1.0.0 desde Marketplace y la estabilidad prolongada del vídeo aún no están verificadas.
 
 ## English summary
 
@@ -91,4 +93,4 @@ Mirador Dashboard is a collection of visual Lovelace cards for Home Assistant: e
 
 El titular ha elegido **GNU General Public License, versión 3 (GPL-3.0-only)** para el código original de Mirador. Consulta el [texto de la licencia](LICENSE) y el [alcance y avisos](NOTICE.md).
 
-Las ocho ilustraciones de catálogo y las animaciones fueron generadas con ChatGPT para Mirador. Shaulo ha elegido GPL-3.0-only para el código y las ilustraciones genéricas, en la medida en que dispone de derechos para concederla. Las fotografías, configuraciones y señales de cámara de los usuarios quedan excluidas de la licencia de Mirador. El GIF de fachada es una excepción de presentación, con derechos separados (ver NOTICE.md). Esta versión no está aprobada para el catálogo de Marketplace; queda pendiente de candidatura al catálogo y prueba de actualización.
+Las ocho ilustraciones de catálogo y las animaciones fueron generadas con ChatGPT para Mirador. Shaulo ha elegido GPL-3.0-only para el código y las ilustraciones genéricas, en la medida en que dispone de derechos para concederla. Las fotografías, configuraciones y señales de cámara de los usuarios quedan excluidas de la licencia de Mirador. El GIF de fachada es una excepción de presentación, con derechos separados (ver NOTICE.md). Esta versión no está aprobada para el catálogo de Marketplace; queda pendiente de candidatura al catálogo; la reinstalación del paquete ya se ha comprobado en la VM de pruebas.
